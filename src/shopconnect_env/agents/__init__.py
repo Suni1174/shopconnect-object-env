@@ -12,6 +12,10 @@ from shopconnect_env.agents.base import (
 from shopconnect_env.agents.condition_a_agent import ConditionAAgent
 from shopconnect_env.agents.condition_b_agent import ConditionBAgent
 from shopconnect_env.agents.condition_c_agent import ConditionCAgent
+from shopconnect_env.agents.interaction_budget import (
+    InteractionBudget,
+    TelemetryCounters,
+)
 from shopconnect_env.agents.mock_agent import MockAgent
 from shopconnect_env.agents.providers import (
     AuthenticationError,
@@ -51,6 +55,7 @@ __all__ = [
     "ConnectionError",
     "GeminiProvider",
     "GroqProvider",
+    "InteractionBudget",
     "LLMCompletionResult",
     "LLMMessage",
     "LLMProvider",
@@ -64,6 +69,7 @@ __all__ = [
     "OpenRouterProvider",
     "ProviderError",
     "RateLimitError",
+    "TelemetryCounters",
     "TimeoutError",
     "aggregate_usages",
     "convert_to_chat_completions_messages",

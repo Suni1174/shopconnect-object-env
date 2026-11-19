@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from pydantic import ValidationError
 
 from shopconnect_env.agents.base import AgentResponse, BaseAgent, ObjectInspector
+from shopconnect_env.agents.interaction_budget import InteractionBudget
 from shopconnect_env.agents.providers import (
     LLMMessage,
     LLMProvider,
@@ -308,15 +309,10 @@ class ConditionCAgent(BaseAgent):
             ),
         ]
 
-        provider_requests = 0
-        distinct_inspections = 0
-        cache_hits = 0
-        malformed_inspection_calls = 0
-        rejected_inspection_calls = 0
-        non_tool_responses = 0
-        invalid_tool_responses = 0
-
-        inspection_cache: Dict[Tuple[str, str], Dict[str, Any]] = {}
+        budget = InteractionBudget.for_condition_c(
+            max_model_requests=self.max_model_requests,
+            max_inspection_calls=self.max_inspection_calls,
+        )
         inspection_steps: List[Dict[str, Any]] = []
 
         usages: List[Optional[LLMUsage]] = []
@@ -331,19 +327,11 @@ class ConditionCAgent(BaseAgent):
         rejection_category: Optional[str] = None
         agent_initiated_rejection: bool = False
         last_raw_output: str = ""
+        status_override: Optional[str] = None
 
         # Multi-turn interaction loop
-        while provider_requests < self.max_model_requests:
-            provider_requests += 1
-
-            # Dynamic Turn 6 / Limit Stripping:
-            # When provider_requests >= max_model_requests (this is the final turn)
-            # OR when distinct_inspections >= max_inspection_calls,
-            # strip all inspect_* tools from the prompt schema!
-            use_terminal_only = (
-                (provider_requests >= self.max_model_requests)
-                or (distinct_inspections >= self.max_inspection_calls)
-            )
+        while budget.can_request_model():
+            use_terminal_only = budget.is_terminal_only()
             current_tools = get_condition_c_tools(terminal_only=use_terminal_only)
 
             complete_kwargs: Dict[str, Any] = {
@@ -354,31 +342,34 @@ class ConditionCAgent(BaseAgent):
             if _provider_supports_parallel_tool_calls(self.provider):
                 complete_kwargs["parallel_tool_calls"] = False
 
+            budget.record_provider_attempt()
             try:
                 completion = self.provider.complete(**complete_kwargs)
             except Exception as exc:
+                budget.record_infrastructure_failure(exc)
                 aggregated_usage = aggregate_usages(usages) if usages else None
+                err_metadata = budget.to_metadata_dict()
+                err_metadata.update({
+                    "condition_id": "C",
+                    "plan_version": plan_version,
+                    "status": "error",
+                    "error": str(exc),
+                    "usage": usage_to_dict(aggregated_usage) if aggregated_usage else None,
+                    "model_identifier": model_ids[-1] if model_ids else None,
+                    "system_fingerprint": fingerprints[-1] if fingerprints else None,
+                    "provider_request_ids": tuple(request_ids),
+                    "per_request_latencies_ms": tuple(latencies),
+                    "inspection_steps": tuple(inspection_steps),
+                })
                 return AgentResponse(
                     proposal=None,
                     rationale=f"Agent exception during interaction: {exc}",
                     raw_output=last_raw_output,
-                    inspection_calls_made=distinct_inspections,
-                    metadata={
-                        "condition_id": "C",
-                        "plan_version": plan_version,
-                        "status": "error",
-                        "error": str(exc),
-                        "total_model_requests": provider_requests,
-                        "usage": usage_to_dict(aggregated_usage) if aggregated_usage else None,
-                        "model_identifier": model_ids[-1] if model_ids else None,
-                        "system_fingerprint": fingerprints[-1] if fingerprints else None,
-                        "provider_request_ids": tuple(request_ids),
-                        "per_request_latencies_ms": tuple(latencies),
-                        "distinct_inspections": distinct_inspections,
-                        "cache_hits": cache_hits,
-                        "inspection_steps": inspection_steps,
-                    },
+                    inspection_calls_made=budget.counters.backend_data_retrievals,
+                    metadata=err_metadata,
                 )
+
+            budget.record_model_response()
             last_raw_output = completion.message.content or ""
             usages.append(completion.usage)
             if completion.provider_request_id:
@@ -392,17 +383,14 @@ class ConditionCAgent(BaseAgent):
 
             tool_calls = completion.message.tool_calls
             if not tool_calls:
-                non_tool_responses += 1
+                budget.record_non_tool_response()
                 final_rationale = last_raw_output or "Model finished interaction without proposing an action."
                 break
 
             # Atomic Single-Tool Contract: Enforce len(tool_calls) == 1
             if len(tool_calls) > 1:
-                invalid_tool_responses += 1
-                for tc in tool_calls:
-                    fn_name = tc.get("function", {}).get("name") or tc.get("name", "")
-                    if fn_name.startswith("inspect_"):
-                        rejected_inspection_calls += 1
+                budget.record_multiple_tool_calls(list(tool_calls))
+                status_override = "unsupported_multiple_tool_calls"
                 final_rationale = (
                     f"Multiple tool calls ({len(tool_calls)}) returned in a single turn. "
                     "Multi-action responses are unsupported under the atomic ActionBroker contract; "
@@ -419,9 +407,13 @@ class ConditionCAgent(BaseAgent):
             try:
                 args_dict = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args or {})
             except Exception as json_err:
-                if tool_name.startswith("inspect_"):
-                    malformed_inspection_calls += 1
-                invalid_tool_responses += 1
+                if budget.is_query_tool(tool_name):
+                    budget.record_malformed_query(tool_name)
+                elif budget.is_terminal_tool(tool_name):
+                    budget.record_invalid_terminal_action(tool_name)
+                    status_override = "protocol_error"
+                else:
+                    budget.record_unknown_tool_call(tool_name)
                 final_rationale = f"Malformed tool arguments JSON: {json_err}"
                 break
 
@@ -432,10 +424,12 @@ class ConditionCAgent(BaseAgent):
                 try:
                     val_args = ReplaceMealArgs.model_validate(args_dict)
                 except ValidationError as err:
-                    invalid_tool_responses += 1
+                    budget.record_invalid_terminal_action(tool_name)
+                    status_override = "protocol_error"
                     final_rationale = f"Invalid arguments for propose_replace_meal: {err}"
                     break
 
+                budget.record_valid_terminal_action(tool_name)
                 final_proposal = ActionProposal(
                     operation=OperationType.REPLACE_MEAL,
                     arguments={
@@ -454,10 +448,12 @@ class ConditionCAgent(BaseAgent):
                 try:
                     val_serv = ChangeServingsArgs.model_validate(args_dict)
                 except ValidationError as err:
-                    invalid_tool_responses += 1
+                    budget.record_invalid_terminal_action(tool_name)
+                    status_override = "protocol_error"
                     final_rationale = f"Invalid arguments for propose_change_servings: {err}"
                     break
 
+                budget.record_valid_terminal_action(tool_name)
                 final_proposal = ActionProposal(
                     operation=OperationType.CHANGE_SERVINGS,
                     arguments={
@@ -475,7 +471,8 @@ class ConditionCAgent(BaseAgent):
                 reason = str(args_dict.get("reason", "")).strip()
                 cat_raw = args_dict.get("rejection_category")
                 if not reason or not cat_raw:
-                    invalid_tool_responses += 1
+                    budget.record_invalid_terminal_action(tool_name)
+                    status_override = "protocol_error"
                     final_rationale = (
                         "Invalid finalize_no_action invocation: 'rejection_category' and 'reason' are required."
                     )
@@ -483,11 +480,13 @@ class ConditionCAgent(BaseAgent):
                 try:
                     rejection_category = RejectionCategory(str(cat_raw).strip()).value
                 except ValueError:
-                    invalid_tool_responses += 1
+                    budget.record_invalid_terminal_action(tool_name)
+                    status_override = "protocol_error"
                     final_rationale = (
                         f"Invalid rejection_category: '{cat_raw}'. Must be one of {[c.value for c in RejectionCategory]}."
                     )
                     break
+                budget.record_valid_terminal_action(tool_name)
                 agent_initiated_rejection = True
                 final_rationale = reason
                 break
@@ -499,23 +498,16 @@ class ConditionCAgent(BaseAgent):
                     or "Clarification requested."
                 )
                 final_clarification = str(q).strip() or "Clarification requested."
+                budget.record_valid_terminal_action(tool_name)
                 final_rationale = f"Clarification requested: {final_clarification}"
                 break
 
             # -----------------------------------------------------------------
             # Inspection Tools
             # -----------------------------------------------------------------
-            elif tool_name in (
-                "inspect_slot",
-                "inspect_recipe",
-                "inspect_recipe_ingredients",
-                "inspect_ingredient",
-                "inspect_plan",
-                "inspect_preferences",
-            ):
+            elif budget.is_query_tool(tool_name):
                 if use_terminal_only:
-                    rejected_inspection_calls += 1
-                    invalid_tool_responses += 1
+                    budget.record_forbidden_or_exceeded_query(tool_name)
                     messages.append(
                         LLMMessage(
                             role="assistant",
@@ -538,13 +530,13 @@ class ConditionCAgent(BaseAgent):
                     )
                     continue
 
-                cache_key = (tool_name, json.dumps(args_dict, sort_keys=True))
-                if cache_key in inspection_cache:
-                    cache_hits += 1
-                    insp_result = copy.deepcopy(inspection_cache[cache_key])
+                cached_result = budget.check_query_cache(tool_name, args_dict, plan_version)
+                if cached_result is not None:
+                    budget.record_cached_query_hit(tool_name)
+                    insp_result = cached_result
                 else:
-                    if distinct_inspections >= self.max_inspection_calls:
-                        rejected_inspection_calls += 1
+                    if budget.counters.backend_data_retrievals >= self.max_inspection_calls:
+                        budget.record_forbidden_or_exceeded_query(tool_name)
                         messages.append(
                             LLMMessage(
                                 role="assistant",
@@ -570,32 +562,38 @@ class ConditionCAgent(BaseAgent):
                         insp_result = self._dispatch_inspection(inspector, tool_name, args_dict)
                     except Exception as exc:
                         aggregated_usage = aggregate_usages(usages) if usages else None
+                        err_metadata = budget.to_metadata_dict()
+                        err_metadata.update({
+                            "condition_id": "C",
+                            "plan_version": plan_version,
+                            "status": "error",
+                            "error": f"Inspection dispatch error: {exc}",
+                            "usage": usage_to_dict(aggregated_usage) if aggregated_usage else None,
+                            "model_identifier": model_ids[-1] if model_ids else None,
+                            "system_fingerprint": fingerprints[-1] if fingerprints else None,
+                            "provider_request_ids": tuple(request_ids),
+                            "per_request_latencies_ms": tuple(latencies),
+                            "inspection_steps": tuple(inspection_steps),
+                        })
                         return AgentResponse(
                             proposal=None,
                             rationale=f"Inspection exception during interaction: {exc}",
                             raw_output=last_raw_output,
-                            inspection_calls_made=distinct_inspections,
-                            metadata={
-                                "condition_id": "C",
-                                "plan_version": plan_version,
-                                "status": "error",
-                                "error": f"Inspection dispatch error: {exc}",
-                                "total_model_requests": provider_requests,
-                                "usage": usage_to_dict(aggregated_usage) if aggregated_usage else None,
-                                "model_identifier": model_ids[-1] if model_ids else None,
-                                "system_fingerprint": fingerprints[-1] if fingerprints else None,
-                                "provider_request_ids": tuple(request_ids),
-                                "per_request_latencies_ms": tuple(latencies),
-                                "distinct_inspections": distinct_inspections,
-                                "cache_hits": cache_hits,
-                                "inspection_steps": inspection_steps,
-                            },
+                            inspection_calls_made=budget.counters.backend_data_retrievals,
+                            metadata=err_metadata,
                         )
-                    distinct_inspections += 1
-                    inspection_cache[cache_key] = copy.deepcopy(insp_result)
+
+                    is_success = not (isinstance(insp_result, dict) and "error" in insp_result)
+                    budget.record_backend_data_retrieval(
+                        tool_name,
+                        args_dict,
+                        plan_version,
+                        insp_result,
+                        is_success=is_success,
+                    )
                     disclosure_chars = len(json.dumps(insp_result))
                     inspection_steps.append({
-                        "step": distinct_inspections,
+                        "step": budget.counters.backend_data_retrievals,
                         "tool": tool_name,
                         "arguments": args_dict,
                         "disclosure_chars": disclosure_chars,
@@ -618,7 +616,7 @@ class ConditionCAgent(BaseAgent):
                 continue
 
             else:
-                invalid_tool_responses += 1
+                budget.record_unknown_tool_call(tool_name)
                 messages.append(
                     LLMMessage(
                         role="assistant",
@@ -635,25 +633,22 @@ class ConditionCAgent(BaseAgent):
                 )
                 continue
 
-        if provider_requests >= self.max_model_requests and final_proposal is None and not final_rationale:
+        if (
+            (budget.counters.model_response_turns >= self.max_model_requests or not budget.can_request_model())
+            and final_proposal is None
+            and not final_rationale
+        ):
             final_rationale = (
                 f"MAX_MODEL_REQUESTS_EXCEEDED: Reached limit of {self.max_model_requests} "
                 "requests without producing a final action proposal."
             )
 
-        inspection_attempts = (
-            distinct_inspections
-            + cache_hits
-            + malformed_inspection_calls
-            + rejected_inspection_calls
-        )
-
         # Invariant check
-        assert inspection_attempts == (
-            distinct_inspections
-            + cache_hits
-            + malformed_inspection_calls
-            + rejected_inspection_calls
+        assert budget.counters.model_issued_queries == (
+            budget.counters.backend_data_retrievals
+            + budget.counters.cache_hits
+            + budget.malformed_inspection_calls
+            + budget.rejected_inspection_calls
         )
 
         aggregated_usage = aggregate_usages(usages)
@@ -664,26 +659,19 @@ class ConditionCAgent(BaseAgent):
             status = "clarification_requested"
         elif agent_initiated_rejection:
             status = "agent_rejected"
+        elif status_override:
+            status = status_override
         elif "multiple tool calls" in final_rationale.lower():
             status = "unsupported_multiple_tool_calls"
-        elif provider_requests >= self.max_model_requests:
+        elif budget.counters.model_response_turns >= self.max_model_requests:
             status = "max_requests_exceeded"
         else:
             status = "no_proposal"
 
-        metadata: Dict[str, Any] = {
+        metadata: Dict[str, Any] = budget.to_metadata_dict()
+        metadata.update({
             "status": status,
             "condition_id": "C",
-            "total_model_requests": provider_requests,
-            "provider_requests": provider_requests,
-            "inspection_calls_count": distinct_inspections,
-            "distinct_inspections": distinct_inspections,
-            "cache_hits": cache_hits,
-            "inspection_attempts": inspection_attempts,
-            "malformed_inspection_calls": malformed_inspection_calls,
-            "rejected_inspection_calls": rejected_inspection_calls,
-            "non_tool_responses": non_tool_responses,
-            "invalid_tool_responses": invalid_tool_responses,
             "inspection_steps": tuple(inspection_steps),
             "rejection_category": rejection_category,
             "agent_initiated_rejection": agent_initiated_rejection,
@@ -693,13 +681,13 @@ class ConditionCAgent(BaseAgent):
             "system_fingerprint": fingerprints[-1] if fingerprints else None,
             "provider_request_ids": tuple(request_ids),
             "per_request_latencies_ms": tuple(latencies),
-        }
+        })
 
         return AgentResponse(
             proposal=final_proposal,
             rationale=final_rationale or "Interaction completed.",
             raw_output=last_raw_output or (final_proposal.model_dump_json() if final_proposal else ""),
-            inspection_calls_made=distinct_inspections,
+            inspection_calls_made=budget.counters.backend_data_retrievals,
             clarification_message=final_clarification,
             metadata=metadata,
         )

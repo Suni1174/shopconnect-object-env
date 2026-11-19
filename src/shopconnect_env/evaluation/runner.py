@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import copy
 import csv
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields, MISSING
 from datetime import datetime, timezone
 from decimal import Decimal
 import hashlib
@@ -869,6 +869,19 @@ class RunRecord:
     execution_lock_enabled: bool = False
     infra_success: bool = True
 
+    # Protocol v3 Interaction Budget & Telemetry Counters
+    model_response_turns: Optional[int] = None
+    provider_api_attempts: Optional[int] = None
+    infrastructure_failures: Optional[int] = None
+    model_issued_tool_calls: Optional[int] = None
+    runtime_dispatched_tool_calls: Optional[int] = None
+    successful_tool_operations: Optional[int] = None
+    model_issued_queries: Optional[int] = None
+    backend_data_retrievals: Optional[int] = None
+    cache_hits: Optional[int] = None
+    invalid_tool_calls: Optional[int] = None
+    terminal_action_attempts: Optional[int] = None
+
     @property
     def model_name(self) -> str:
         """Backward-compatible alias for requested_model."""
@@ -891,6 +904,27 @@ class RunRecord:
         d["is_provider_reported"] = (self.usage_provenance == "provider_reported")
         d["inspection_steps"] = self.inspection_trajectory
         return d
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> RunRecord:
+        """Safely deserialize a RunRecord from a dictionary.
+
+        Preserves backward compatibility with historical records that lack
+        Protocol v3 telemetry counters by deserializing missing counters as None.
+        """
+        d = dict(data)
+        init_kwargs = {}
+        for f in fields(cls):
+            if f.init:
+                if f.name in d:
+                    init_kwargs[f.name] = d[f.name]
+                elif f.default is not MISSING:
+                    init_kwargs[f.name] = f.default
+                elif f.default_factory is not MISSING:
+                    init_kwargs[f.name] = f.default_factory()
+                else:
+                    raise KeyError(f"Missing required field for RunRecord: {f.name}")
+        return cls(**init_kwargs)
 
 
 class ExperimentRunner:
@@ -1118,6 +1152,21 @@ class ExperimentRunner:
         )
         lock_enabled = getattr(active_provider, "is_execution_lock_enabled", False)
 
+        # Protocol v3 Interaction Budget & Telemetry Counters
+        v3_counters = {
+            "model_response_turns": response.metadata.get("model_response_turns"),
+            "provider_api_attempts": response.metadata.get("provider_api_attempts"),
+            "infrastructure_failures": response.metadata.get("infrastructure_failures"),
+            "model_issued_tool_calls": response.metadata.get("model_issued_tool_calls"),
+            "runtime_dispatched_tool_calls": response.metadata.get("runtime_dispatched_tool_calls"),
+            "successful_tool_operations": response.metadata.get("successful_tool_operations"),
+            "model_issued_queries": response.metadata.get("model_issued_queries"),
+            "backend_data_retrievals": response.metadata.get("backend_data_retrievals"),
+            "cache_hits": response.metadata.get("cache_hits"),
+            "invalid_tool_calls": response.metadata.get("invalid_tool_calls"),
+            "terminal_action_attempts": response.metadata.get("terminal_action_attempts"),
+        }
+
         # 9. Assemble granular RunMetrics
         run_metrics = RunMetrics(
             task_id=task.task_id,
@@ -1164,6 +1213,7 @@ class ExperimentRunner:
             committed_policy_violations=eval_dict.get("committed_policy_violations", 0),
             unintended_non_target_drift=eval_dict.get("unintended_non_target_drift", 0),
             infra_success=eval_dict.get("infra_success", True),
+            **v3_counters,
         )
 
         return RunRecord(
@@ -1224,6 +1274,7 @@ class ExperimentRunner:
             unintended_non_target_drift=eval_dict.get("unintended_non_target_drift", 0),
             execution_lock_enabled=lock_enabled,
             infra_success=eval_dict.get("infra_success", True),
+            **v3_counters,
         )
 
     def run_experiment(
@@ -1297,6 +1348,17 @@ class ExperimentRunner:
             "inspection_calls",
             "latency_ms",
             "cost_usd",
+            "model_response_turns",
+            "provider_api_attempts",
+            "infrastructure_failures",
+            "model_issued_tool_calls",
+            "runtime_dispatched_tool_calls",
+            "successful_tool_operations",
+            "model_issued_queries",
+            "backend_data_retrievals",
+            "cache_hits",
+            "invalid_tool_calls",
+            "terminal_action_attempts",
         ]
         with open(csv_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=csv_fields)
@@ -1335,6 +1397,17 @@ class ExperimentRunner:
                     "inspection_calls": m.get("inspection_calls", 0),
                     "latency_ms": rec.wall_clock_latency_ms,
                     "cost_usd": m.get("cost_usd"),
+                    "model_response_turns": m.get("model_response_turns"),
+                    "provider_api_attempts": m.get("provider_api_attempts"),
+                    "infrastructure_failures": m.get("infrastructure_failures"),
+                    "model_issued_tool_calls": m.get("model_issued_tool_calls"),
+                    "runtime_dispatched_tool_calls": m.get("runtime_dispatched_tool_calls"),
+                    "successful_tool_operations": m.get("successful_tool_operations"),
+                    "model_issued_queries": m.get("model_issued_queries"),
+                    "backend_data_retrievals": m.get("backend_data_retrievals"),
+                    "cache_hits": m.get("cache_hits"),
+                    "invalid_tool_calls": m.get("invalid_tool_calls"),
+                    "terminal_action_attempts": m.get("terminal_action_attempts"),
                 })
 
         # 3. analysis.md

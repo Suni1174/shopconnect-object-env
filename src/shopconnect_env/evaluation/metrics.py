@@ -528,6 +528,19 @@ class RunMetrics:
     per_request_latencies_ms: List[float] = field(default_factory=list)
     cost_usd: Optional[Decimal] = None
 
+    # Protocol v3 Interaction Budget & Telemetry Counters
+    model_response_turns: Optional[int] = None
+    provider_api_attempts: Optional[int] = None
+    infrastructure_failures: Optional[int] = None
+    model_issued_tool_calls: Optional[int] = None
+    runtime_dispatched_tool_calls: Optional[int] = None
+    successful_tool_operations: Optional[int] = None
+    model_issued_queries: Optional[int] = None
+    backend_data_retrievals: Optional[int] = None
+    cache_hits: Optional[int] = None
+    invalid_tool_calls: Optional[int] = None
+    terminal_action_attempts: Optional[int] = None
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert metrics to a clean, JSON-serializable dictionary."""
         d = asdict(self)
