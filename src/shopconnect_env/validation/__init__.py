@@ -13,6 +13,7 @@ from shopconnect_env.validation.schemas import (
     ActionResult,
     ActionStatus,
     ChangeServingsArgs,
+    FailureStage,
     InspectObjectArgs,
     OperationType,
     ReplaceMealArgs,
@@ -21,6 +22,7 @@ from shopconnect_env.validation.schemas import (
 __all__ = [
     "OperationType",
     "ActionStatus",
+    "FailureStage",
     "ReplaceMealArgs",
     "ChangeServingsArgs",
     "InspectObjectArgs",

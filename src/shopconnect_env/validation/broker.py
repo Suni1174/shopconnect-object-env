@@ -20,6 +20,7 @@ from shopconnect_env.domain.models import (
     Ingredient,
     MealPlan,
     Recipe,
+    RejectionCategory,
     make_slot_key,
 )
 from shopconnect_env.operations.basket_calculator import calculate_grocery_basket
@@ -33,6 +34,7 @@ from shopconnect_env.validation.schemas import (
     ActionResult,
     ActionStatus,
     ChangeServingsArgs,
+    FailureStage,
     OperationType,
     ReplaceMealArgs,
 )
@@ -139,6 +141,7 @@ class ActionBroker:
                     message=f"Unsupported proposal input type: {type(proposal_input).__name__}.",
                     rejection_reason="Invalid proposal input format.",
                     start_time=start_time,
+                    failure_stage=FailureStage.SCHEMA_VALIDATION,
                 )
         except (ValidationError, json.JSONDecodeError, ValueError) as err:
             return self._reject(
@@ -147,6 +150,8 @@ class ActionBroker:
                 message=f"Schema validation error: {err}",
                 rejection_reason=str(err),
                 start_time=start_time,
+                failure_stage=FailureStage.SCHEMA_VALIDATION,
+                details={"validation_error": str(err)},
             )
 
         operation_name = proposal.operation.value
@@ -161,6 +166,7 @@ class ActionBroker:
                 message="inspect_object is a read-only query and does not perform state mutations.",
                 rejection_reason="Mutation broker rejected read-only action.",
                 start_time=start_time,
+                failure_stage=FailureStage.OPERATION_EXECUTION,
             )
 
         # -------------------------------------------------------------
@@ -179,6 +185,7 @@ class ActionBroker:
                 ),
                 rejection_reason="Stale plan version.",
                 start_time=start_time,
+                failure_stage=FailureStage.STALE_STATE,
                 details={
                     "expected_version": proposal.expected_plan_version,
                     "current_version": version_before,
@@ -217,14 +224,23 @@ class ActionBroker:
                     message=f"Unsupported operation: '{proposal.operation}'.",
                     rejection_reason="Unsupported operation.",
                     start_time=start_time,
+                    failure_stage=FailureStage.OPERATION_EXECUTION,
                 )
         except (KeyError, ValueError) as err:
+            err_msg = str(err).lower()
+            cat = (
+                RejectionCategory.INVALID_RECIPE
+                if ("recipe" in err_msg or "catalog" in err_msg)
+                else None
+            )
             return self._reject(
                 operation=operation_name,
                 version_before=version_before,
                 message=f"Deterministic operation failed: {err}",
                 rejection_reason=str(err),
                 start_time=start_time,
+                rejection_category=cat,
+                failure_stage=FailureStage.OPERATION_EXECUTION,
             )
 
         # -------------------------------------------------------------
@@ -243,6 +259,8 @@ class ActionBroker:
                 message=f"Policy rejection ({decision.rule_name}): {decision.reason}",
                 rejection_reason=decision.reason,
                 start_time=start_time,
+                rejection_category=decision.rejection_category,
+                failure_stage=None,
                 details=decision.details,
             )
 
@@ -262,6 +280,7 @@ class ActionBroker:
                 message=f"Derived grocery basket calculation failed: {err}",
                 rejection_reason=str(err),
                 start_time=start_time,
+                failure_stage=FailureStage.OPERATION_EXECUTION,
             )
 
         # -------------------------------------------------------------
@@ -277,6 +296,7 @@ class ActionBroker:
                 ),
                 rejection_reason="Plan version increment postcondition failed.",
                 start_time=start_time,
+                failure_stage=FailureStage.POSTCONDITION_VALIDATION,
             )
 
         if candidate_basket.basket_version != candidate_plan.plan_version:
@@ -289,6 +309,7 @@ class ActionBroker:
                 ),
                 rejection_reason="Basket version mismatch postcondition.",
                 start_time=start_time,
+                failure_stage=FailureStage.POSTCONDITION_VALIDATION,
             )
 
         # -------------------------------------------------------------
@@ -325,9 +346,17 @@ class ActionBroker:
         rejection_reason: str,
         start_time: float,
         details: Optional[Dict[str, Any]] = None,
+        rejection_category: Optional[RejectionCategory] = None,
+        failure_stage: Optional[FailureStage] = None,
     ) -> ActionResult:
         """Create a rejected ActionResult with precise timing, preserving state."""
         duration_ms = (time.perf_counter() - start_time) * 1000.0
+        merged_details = copy.deepcopy(details) if details is not None else {}
+        if rejection_category is not None and "rejection_category" not in merged_details:
+            merged_details["rejection_category"] = rejection_category.value
+        if failure_stage is not None and "failure_stage" not in merged_details:
+            merged_details["failure_stage"] = failure_stage.value
+
         return ActionResult(
             status=ActionStatus.REJECTED,
             operation=operation,
@@ -335,6 +364,8 @@ class ActionBroker:
             plan_version_after=version_before,  # Never increments on rejection
             message=message,
             rejection_reason=rejection_reason,
+            rejection_category=rejection_category,
+            failure_stage=failure_stage,
             execution_duration_ms=round(duration_ms, 3),
-            details=copy.deepcopy(details) if details is not None else None,
+            details=merged_details if merged_details else None,
         )

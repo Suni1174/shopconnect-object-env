@@ -112,7 +112,7 @@ class ToolContextBuilder(BaseContextBuilder):
         "You are an AI meal planning assistant operating under Condition B (Conventional Tool Agent).\n"
         "You have access to defined tools to perform operations on the weekly meal plan.\n\n"
         "Available Tools:\n"
-        "1. replace_meal(day, meal_type, recipe_id, servings=None)\n"
+        "1. replace_meal(day, meal_type, recipe_id, servings)\n"
         "2. change_servings(day, meal_type, servings)\n"
         "3. request_clarification(question)\n"
         "4. decline_request(rejection_category, reason)\n\n"

@@ -321,3 +321,18 @@ def test_recalculate_basket_after_replacement(catalog_data):
     # Basket version must match the updated plan version (2)
     assert updated_basket.basket_version == updated_plan.plan_version
     assert updated_plan.plan_version == 2
+
+
+def test_m1_basket_calculation_canonical_delegation_equivalence(catalog_data):
+    """M1 Contract: calculate_grocery_basket delegates to GroceryBasket.from_meal_plan."""
+    ingredients, recipes = catalog_data
+    plan = MealPlan(plan_id="plan_delegation_test", plan_version=3)
+    plan.set_meal(Meal(day="Tuesday", meal_type="breakfast", recipe_id="rec_berry_oatmeal", servings=4))
+    plan.set_meal(Meal(day="Tuesday", meal_type="dinner", recipe_id="rec_red_lentil_dahl", servings=2))
+
+    via_domain = GroceryBasket.from_meal_plan(plan, recipes, ingredients)
+    via_operations = calculate_grocery_basket(plan, recipes, ingredients)
+
+    assert via_domain == via_operations
+    assert via_domain.items == via_operations.items
+    assert list(via_domain.items.keys()) == sorted(via_domain.items.keys())

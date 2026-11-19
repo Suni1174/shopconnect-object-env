@@ -112,7 +112,7 @@ Supported Operations:
       day: str             # 'Monday'..'Sunday'
       meal_type: str       # 'breakfast', 'lunch', or 'dinner'
       recipe_id: str       # Canonical ID from catalog (e.g. 'rec_berry_oatmeal')
-      servings: int | None # Target portions (defaults to recipe default_servings)
+      servings: int        # Target portion count between 1 and 20 (required)
     Execution:
       Stages candidate via apply_replace_meal(), runs policy checks, and commits atomically.
 

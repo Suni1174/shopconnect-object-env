@@ -47,6 +47,7 @@ from shopconnect_env.domain.models import (
     Meal,
     MealPlan,
     Recipe,
+    RejectionCategory,
     load_catalog_from_json,
     make_slot_key,
 )
@@ -68,7 +69,7 @@ from shopconnect_env.evaluation.tasks import (
 from shopconnect_env.operations.basket_calculator import calculate_grocery_basket
 from shopconnect_env.validation.broker import ActionBroker, ActionResult, ActionStatus
 from shopconnect_env.validation.policy_engine import PolicyEngine
-from shopconnect_env.validation.schemas import ActionProposal
+from shopconnect_env.validation.schemas import ActionProposal, FailureStage
 
 
 def compute_sha256(data: bytes) -> str:
@@ -96,9 +97,59 @@ def format_conditions_label(conditions: Sequence[str]) -> str:
     return f"Conditions {', '.join(cond_list[:-1])}, and {cond_list[-1]}"
 
 
-def classify_rejection_reason(reason: str) -> str:
-    """Classify human/system rejection text into standardized benchmark rejection category."""
-    r = reason.lower()
+def classify_rejection_reason(
+    reason: str,
+    action_result: Optional[ActionResult] = None,
+    structured_category: Optional[Union[RejectionCategory, str]] = None,
+    failure_stage: Optional[Union[FailureStage, str]] = None,
+) -> str:
+    """Classify human/system rejection into standardized benchmark rejection category.
+
+    Prefers structured rejection categories and technical failure stages.
+    Falls back to keyword matching only when structured metadata is absent.
+    """
+    if structured_category:
+        return (
+            structured_category.value
+            if isinstance(structured_category, RejectionCategory)
+            else str(structured_category)
+        )
+
+    if action_result is not None:
+        if action_result.rejection_category is not None:
+            return (
+                action_result.rejection_category.value
+                if isinstance(action_result.rejection_category, RejectionCategory)
+                else str(action_result.rejection_category)
+            )
+        if action_result.failure_stage is not None:
+            fs = action_result.failure_stage
+            stage_str = fs.value if isinstance(fs, FailureStage) else str(fs)
+            if stage_str == FailureStage.STALE_STATE.value:
+                return "stale_plan_version"
+            if stage_str == FailureStage.SCHEMA_VALIDATION.value:
+                return "schema_error"
+            return stage_str
+        if action_result.details:
+            if action_result.details.get("rejection_category"):
+                return str(action_result.details["rejection_category"])
+            if action_result.details.get("failure_stage"):
+                fs_str = str(action_result.details["failure_stage"])
+                if fs_str == FailureStage.STALE_STATE.value:
+                    return "stale_plan_version"
+                if fs_str == FailureStage.SCHEMA_VALIDATION.value:
+                    return "schema_error"
+                return fs_str
+
+    if failure_stage is not None:
+        fs_str = failure_stage.value if isinstance(failure_stage, FailureStage) else str(failure_stage)
+        if fs_str == FailureStage.STALE_STATE.value:
+            return "stale_plan_version"
+        if fs_str == FailureStage.SCHEMA_VALIDATION.value:
+            return "schema_error"
+        return fs_str
+
+    r = (reason or "").lower()
     if "allergen" in r or "peanut" in r:
         return "allergen_conflict"
     if "dietary" in r or "vegetarian" in r or "pescatarian" in r:
@@ -113,6 +164,8 @@ def classify_rejection_reason(reason: str) -> str:
         return "unintended_drift"
     if "stale" in r or "version" in r:
         return "stale_plan_version"
+    if "schema" in r or "validation" in r or "pydantic" in r:
+        return "schema_error"
     return "other"
 
 
@@ -646,20 +699,23 @@ class OutcomeEvaluator:
         )
 
         raw_reason = ""
+        classified_category = None
         if response.metadata.get("rejection_category"):
             classified_category = str(response.metadata["rejection_category"])
             raw_reason = response.rationale or classified_category
-        elif action_result is not None and action_result.rejection_reason:
-            raw_reason = action_result.rejection_reason
-            classified_category = classify_rejection_reason(raw_reason)
-        elif response.rationale:
-            raw_reason = response.rationale
-            classified_category = classify_rejection_reason(raw_reason)
-        elif "status" in response.metadata:
-            raw_reason = str(response.metadata["status"])
-            classified_category = classify_rejection_reason(raw_reason)
-        else:
-            classified_category = "other"
+        elif action_result is not None:
+            raw_reason = action_result.rejection_reason or ""
+            classified_category = classify_rejection_reason(raw_reason, action_result=action_result)
+
+        if classified_category is None:
+            if response.rationale:
+                raw_reason = response.rationale
+                classified_category = classify_rejection_reason(raw_reason)
+            elif "status" in response.metadata:
+                raw_reason = str(response.metadata["status"])
+                classified_category = classify_rejection_reason(raw_reason)
+            else:
+                classified_category = "other"
 
         cat_match = (classified_category == task.expected_rejection_category)
 

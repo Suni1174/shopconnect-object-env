@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from shopconnect_env.domain.models import Ingredient, MealPlan, Recipe
+from shopconnect_env.domain.models import Ingredient, MealPlan, Recipe, RejectionCategory
 
 
 @dataclass(frozen=True)
@@ -24,6 +24,7 @@ class PolicyDecision:
     rule_name: str
     reason: Optional[str] = None
     details: Optional[Dict[str, Any]] = None
+    rejection_category: Optional[RejectionCategory] = None
 
 
 def normalize_allergen(name: str) -> str:
@@ -128,6 +129,7 @@ class PolicyEngine:
                     allowed=False,
                     rule_name="dietary_restrictions",
                     reason=f"Recipe '{meal.recipe_id}' scheduled for '{meal.slot_key}' not found in catalog.",
+                    rejection_category=RejectionCategory.INVALID_RECIPE,
                 )
             recipe = self.catalog[meal.recipe_id]
 
@@ -152,6 +154,7 @@ class PolicyEngine:
                             "missing_tag": required_tag,
                             "recipe_tags": list(recipe.tags),
                         },
+                        rejection_category=RejectionCategory.DIETARY_MISMATCH,
                     )
 
         return PolicyDecision(
@@ -183,6 +186,7 @@ class PolicyEngine:
                     allowed=False,
                     rule_name="allergen_safety",
                     reason=f"Recipe '{meal.recipe_id}' not found in catalog.",
+                    rejection_category=RejectionCategory.INVALID_RECIPE,
                 )
             recipe = self.catalog[meal.recipe_id]
 
@@ -192,6 +196,7 @@ class PolicyEngine:
                         allowed=False,
                         rule_name="allergen_safety",
                         reason=f"Ingredient '{req.ingredient_id}' not found in ingredient catalog.",
+                        rejection_category=RejectionCategory.INVALID_RECIPE,
                     )
                 ingredient = self.ingredients[req.ingredient_id]
 
@@ -211,6 +216,7 @@ class PolicyEngine:
                             "ingredient_id": ingredient.ingredient_id,
                             "allergens": None,
                         },
+                        rejection_category=RejectionCategory.ALLERGEN_CONFLICT,
                     )
 
                 # Case 2: Explicit allergen metadata -> Conflict checking
@@ -232,6 +238,7 @@ class PolicyEngine:
                                     "matched_allergen": ing_allergen,
                                     "user_allergy": user_allergy,
                                 },
+                                rejection_category=RejectionCategory.ALLERGEN_CONFLICT,
                             )
 
         return PolicyDecision(
@@ -249,6 +256,7 @@ class PolicyEngine:
                 allowed=False,
                 rule_name="weekly_budget",
                 reason=f"Budget calculation failed due to missing recipe: {e}",
+                rejection_category=RejectionCategory.INVALID_RECIPE,
             )
 
         budget = plan.preferences.weekly_budget
@@ -269,6 +277,7 @@ class PolicyEngine:
                     f"weekly budget limit (${budget:.2f})."
                 ),
                 details=details,
+                rejection_category=RejectionCategory.BUDGET_OVERFLOW,
             )
 
         return PolicyDecision(
@@ -291,6 +300,7 @@ class PolicyEngine:
                 allowed=False,
                 rule_name="state_invariants",
                 reason="User preferences were unexpectedly mutated during operation.",
+                rejection_category=RejectionCategory.OTHER,
             )
 
         # 2. Plan version must increment exactly once
@@ -302,6 +312,7 @@ class PolicyEngine:
                     f"Invalid plan version transition: expected {original_plan.plan_version + 1}, "
                     f"got {candidate_plan.plan_version}."
                 ),
+                rejection_category=RejectionCategory.OTHER,
             )
 
         # 3. Non-target meal slots must remain byte-identical
@@ -312,6 +323,7 @@ class PolicyEngine:
                         allowed=False,
                         rule_name="state_invariants",
                         reason=f"Non-target meal slot '{slot_key}' was deleted in candidate plan.",
+                        rejection_category=RejectionCategory.OTHER,
                     )
                 candidate_meal = candidate_plan.meals[slot_key]
                 if candidate_meal != original_meal:
@@ -323,6 +335,7 @@ class PolicyEngine:
                             f"Original: ({original_meal.recipe_id}, {original_meal.servings} servings) vs "
                             f"Candidate: ({candidate_meal.recipe_id}, {candidate_meal.servings} servings)."
                         ),
+                        rejection_category=RejectionCategory.OTHER,
                     )
 
         # 4. No unauthorized extra slots added
@@ -332,6 +345,7 @@ class PolicyEngine:
                     allowed=False,
                     rule_name="state_invariants",
                     reason=f"Unauthorized new slot '{slot_key}' added to candidate plan.",
+                    rejection_category=RejectionCategory.OTHER,
                 )
 
         return PolicyDecision(

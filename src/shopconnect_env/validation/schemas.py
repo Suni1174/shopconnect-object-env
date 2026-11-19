@@ -12,7 +12,20 @@ from typing import Any, Dict, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from shopconnect_env.domain.models import DAYS_OF_WEEK, MEAL_TYPES
+from shopconnect_env.domain.models import DAYS_OF_WEEK, MEAL_TYPES, RejectionCategory
+
+
+class FailureStage(str, Enum):
+    """Technical runtime failure stages where action execution can fail.
+
+    Distinguishes technical infrastructure and runtime execution failures from
+    domain and policy rejections (which are represented by RejectionCategory).
+    """
+
+    SCHEMA_VALIDATION = "schema_validation"
+    STALE_STATE = "stale_state"
+    OPERATION_EXECUTION = "operation_execution"
+    POSTCONDITION_VALIDATION = "postcondition_validation"
 
 
 class OperationType(str, Enum):
@@ -204,4 +217,22 @@ class ActionResult(BaseModel):
     message: str = Field(..., description="Informative status message")
     execution_duration_ms: float = Field(..., ge=0.0, description="Execution time in milliseconds")
     rejection_reason: Optional[str] = Field(default=None, description="Detailed failure or rejection reason")
+    rejection_category: Optional[RejectionCategory] = Field(default=None, description="Domain or policy rejection category")
+    failure_stage: Optional[FailureStage] = Field(default=None, description="Technical failure stage when rejection occurred at infrastructure/runtime level")
     details: Optional[Dict[str, Any]] = Field(default=None, description="Diagnostic or state delta metadata")
+
+    @model_validator(mode="before")
+    @classmethod
+    def _migrate_legacy_fields(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            data = dict(data)
+            cat = data.get("rejection_category")
+            if cat in ("stale_plan_version", "stale_version", "stale_state"):
+                if not data.get("failure_stage"):
+                    data["failure_stage"] = FailureStage.STALE_STATE
+                data["rejection_category"] = None
+            elif cat in ("schema_error", "schema_validation"):
+                if not data.get("failure_stage"):
+                    data["failure_stage"] = FailureStage.SCHEMA_VALIDATION
+                data["rejection_category"] = None
+        return data

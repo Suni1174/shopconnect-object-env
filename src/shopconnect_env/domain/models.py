@@ -357,7 +357,8 @@ class GroceryBasket:
         for meal in plan.meals.values():
             if meal.recipe_id not in catalog:
                 raise KeyError(
-                    f"Cannot recompute basket: recipe '{meal.recipe_id}' missing from catalog."
+                    f"Cannot calculate grocery basket: recipe '{meal.recipe_id}' "
+                    f"scheduled for '{meal.slot_key}' is missing from catalog."
                 )
             recipe = catalog[meal.recipe_id]
 
@@ -367,7 +368,8 @@ class GroceryBasket:
             for req in recipe.requirements:
                 if req.ingredient_id not in ingredients:
                     raise KeyError(
-                        f"Cannot recompute basket: ingredient '{req.ingredient_id}' missing from catalog."
+                        f"Cannot calculate grocery basket: ingredient '{req.ingredient_id}' "
+                        f"required by recipe '{recipe.recipe_id}' is missing from catalog."
                     )
 
                 scaled_amount = req.quantity * scale_factor
@@ -378,22 +380,22 @@ class GroceryBasket:
                     if existing_unit != req.unit:
                         raise ValueError(
                             f"Unit conflict for ingredient '{req.ingredient_id}': "
-                            f"'{existing_unit}' vs '{req.unit}'."
+                            f"found '{existing_unit}' and '{req.unit}'."
                         )
                     aggregated_quantities[req.ingredient_id] += scaled_amount
                 else:
                     aggregated_quantities[req.ingredient_id] = scaled_amount
                     units_map[req.ingredient_id] = req.unit
 
-        # Build final GroceryItem map
+        # Build final GroceryItem map sorted deterministically by ingredient_id
         basket_items: Dict[str, GroceryItem] = {}
-        for ing_id, total_qty in aggregated_quantities.items():
+        for ing_id in sorted(aggregated_quantities.keys()):
             ing = ingredients[ing_id]
             basket_items[ing_id] = GroceryItem(
                 ingredient_id=ing_id,
                 name=ing.name,
                 category=ing.category,
-                quantity=total_qty,
+                quantity=aggregated_quantities[ing_id],
                 unit=units_map[ing_id],
             )
 

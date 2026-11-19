@@ -20,8 +20,8 @@ from shopconnect_env.context.base import (
     serialize_user_preferences,
 )
 from shopconnect_env.context.full_state import FullStateContextBuilder
-from shopconnect_env.context.object_context import ObjectContextBuilder
-from shopconnect_env.context.tool_context import ToolContextBuilder
+from shopconnect_env.context.object_context import ObjectContextBuilder, COMPACT_CLASS_SIGNATURES
+from shopconnect_env.context.tool_context import ToolContextBuilder, get_conventional_tool_definitions
 from shopconnect_env.domain.models import (
     DAYS_OF_WEEK,
     MEAL_TYPES,
@@ -633,3 +633,20 @@ def test_condition_c_cumulative_character_tracking(context_request):
     assert revealed > 0
     total = builder.get_total_context_characters(initial_res)
     assert total == init_chars + revealed
+
+
+def test_m1_servings_contract_model_visible_alignment():
+    """M1 Contract: replace_meal signature across Condition B and C requires integer servings."""
+    # 1. Condition C compact signatures
+    assert "servings: int | None" not in COMPACT_CLASS_SIGNATURES
+    assert "defaults to recipe default_servings" not in COMPACT_CLASS_SIGNATURES
+    assert "servings: int" in COMPACT_CLASS_SIGNATURES
+
+    # 2. Condition B system prompt
+    assert "replace_meal(day, meal_type, recipe_id, servings=None)" not in ToolContextBuilder.SYSTEM_PROMPT
+    assert "replace_meal(day, meal_type, recipe_id, servings)" in ToolContextBuilder.SYSTEM_PROMPT
+
+    # 3. Condition B tools schema
+    tool_defs = get_conventional_tool_definitions()
+    replace_def = next(t for t in tool_defs if t["function"]["name"] == "replace_meal")
+    assert "servings" in replace_def["function"]["parameters"]["required"]
