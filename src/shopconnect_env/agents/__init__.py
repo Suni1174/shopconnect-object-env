@@ -7,6 +7,7 @@ MockLLMProvider, OpenAIProvider, and associated exceptions/contracts.
 from shopconnect_env.agents.base import (
     AgentResponse,
     BaseAgent,
+    FlatQueryAccessor,
     ObjectInspector,
 )
 from shopconnect_env.agents.condition_a_agent import ConditionAAgent
@@ -53,6 +54,7 @@ __all__ = [
     "ConditionCAgent",
     "ConfigurationError",
     "ConnectionError",
+    "FlatQueryAccessor",
     "GeminiProvider",
     "GroqProvider",
     "InteractionBudget",

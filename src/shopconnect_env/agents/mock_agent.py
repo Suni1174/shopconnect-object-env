@@ -358,10 +358,10 @@ class MockAgent(BaseAgent):
                     },
                 )
 
-            # In Conditions A and B: Parse available_recipes
+            # In Conditions A and B: Parse available_recipes or recipe_directory
             try:
                 parsed = json.loads(context.serialized_context)
-                recipes = parsed.get("available_recipes", [])
+                recipes = parsed.get("recipe_directory", parsed.get("available_recipes", []))
             except (json.JSONDecodeError, TypeError):
                 recipes = []
 

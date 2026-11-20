@@ -162,6 +162,59 @@ def serialize_user_preferences(prefs: UserPreferences) -> Dict[str, Any]:
     }
 
 
+def build_shared_initial_factual_context(
+    plan: MealPlan,
+    catalog: Dict[str, Recipe],
+) -> Dict[str, Any]:
+    """Construct the shared factual application state payload for Conditions B and C.
+
+    Provides strictly equivalent factual domain information as specified in
+    docs/EXPERIMENTAL_PROTOCOL_V3.md:
+    - plan_id
+    - plan_version
+    - preferences (diet_tags, allergies, weekly_budget, household_size)
+    - schedule_overview (calendar-ordered list of assigned slots: day, meal_type, recipe_id)
+    - recipe_directory (list of recipe stubs: recipe_id, name, tags)
+
+    Deftly excludes:
+    - Basket summary
+    - Slot serving counts and estimated costs
+    - Recipe default servings, estimated costs, and cost per serving
+    - Raw ingredient requirements and canonical allergen tables
+    """
+    def slot_sort_key(m: Meal):
+        day_idx = DAYS_OF_WEEK.index(m.day) if m.day in DAYS_OF_WEEK else 99
+        type_idx = MEAL_TYPES.index(m.meal_type) if m.meal_type in MEAL_TYPES else 99
+        return (day_idx, type_idx)
+
+    sorted_meals = sorted(plan.meals.values(), key=slot_sort_key)
+    schedule_overview = [
+        {
+            "day": meal.day,
+            "meal_type": meal.meal_type,
+            "recipe_id": meal.recipe_id,
+        }
+        for meal in sorted_meals
+    ]
+
+    recipe_directory = [
+        {
+            "recipe_id": r.recipe_id,
+            "name": r.name,
+            "tags": sorted(list(r.tags)),
+        }
+        for r in sorted(catalog.values(), key=lambda x: x.recipe_id)
+    ]
+
+    return {
+        "plan_id": plan.plan_id,
+        "plan_version": plan.plan_version,
+        "preferences": serialize_user_preferences(plan.preferences),
+        "schedule_overview": schedule_overview,
+        "recipe_directory": recipe_directory,
+    }
+
+
 def serialize_grocery_item(item: GroceryItem) -> Dict[str, Any]:
     """Serialize a single GroceryItem to a deterministic dictionary."""
     return {

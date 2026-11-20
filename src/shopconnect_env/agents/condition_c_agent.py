@@ -409,13 +409,47 @@ class ConditionCAgent(BaseAgent):
             except Exception as json_err:
                 if budget.is_query_tool(tool_name):
                     budget.record_malformed_query(tool_name)
+                    messages.append(
+                        LLMMessage(
+                            role="assistant",
+                            content=completion.message.content,
+                            tool_calls=completion.message.tool_calls,
+                        )
+                    )
+                    messages.append(
+                        LLMMessage(
+                            role="tool",
+                            tool_call_id=cid,
+                            content=json.dumps({
+                                "error": f"MALFORMED_ARGUMENTS: Could not parse JSON arguments for inspection tool '{tool_name}': {json_err}"
+                            }),
+                        )
+                    )
+                    continue
                 elif budget.is_terminal_tool(tool_name):
                     budget.record_invalid_terminal_action(tool_name)
                     status_override = "protocol_error"
+                    final_rationale = f"Malformed tool arguments JSON for terminal action '{tool_name}': {json_err}"
+                    break
                 else:
                     budget.record_unknown_tool_call(tool_name)
-                final_rationale = f"Malformed tool arguments JSON: {json_err}"
-                break
+                    messages.append(
+                        LLMMessage(
+                            role="assistant",
+                            content=completion.message.content,
+                            tool_calls=completion.message.tool_calls,
+                        )
+                    )
+                    messages.append(
+                        LLMMessage(
+                            role="tool",
+                            tool_call_id=cid,
+                            content=json.dumps({
+                                "error": f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
+                            }),
+                        )
+                    )
+                    continue
 
             # -----------------------------------------------------------------
             # Terminal Tools
@@ -495,9 +529,16 @@ class ConditionCAgent(BaseAgent):
                 q = (
                     args_dict.get("question")
                     or args_dict.get("clarification")
-                    or "Clarification requested."
+                    or ""
                 )
-                final_clarification = str(q).strip() or "Clarification requested."
+                q_clean = str(q).strip()
+                if not q_clean:
+                    budget.record_invalid_terminal_action(tool_name)
+                    status_override = "protocol_error"
+                    final_rationale = f"Invalid {tool_name}: 'question' is required and must not be empty."
+                    break
+
+                final_clarification = q_clean
                 budget.record_valid_terminal_action(tool_name)
                 final_rationale = f"Clarification requested: {final_clarification}"
                 break
@@ -628,7 +669,9 @@ class ConditionCAgent(BaseAgent):
                     LLMMessage(
                         role="tool",
                         tool_call_id=cid,
-                        content=json.dumps({"error": f"Unknown tool name: {tool_name}"}),
+                        content=json.dumps({
+                            "error": f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
+                        }),
                     )
                 )
                 continue
@@ -663,6 +706,13 @@ class ConditionCAgent(BaseAgent):
             status = status_override
         elif "multiple tool calls" in final_rationale.lower():
             status = "unsupported_multiple_tool_calls"
+        elif budget.counters.terminal_action_attempts > 0:
+            status = "protocol_error"
+        elif (
+            budget.counters.invalid_tool_calls > 0
+            and budget.counters.invalid_tool_calls == budget.counters.model_issued_tool_calls
+        ):
+            status = "unknown_tool"
         elif budget.counters.model_response_turns >= self.max_model_requests:
             status = "max_requests_exceeded"
         else:

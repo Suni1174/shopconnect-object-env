@@ -24,6 +24,7 @@ from shopconnect_env.context.base import (
     ConditionType,
     ContextRequest,
     ContextResult,
+    build_shared_initial_factual_context,
     deterministic_json,
     serialize_decimal,
     serialize_ingredient,
@@ -242,11 +243,12 @@ class ObjectContextBuilder(BaseContextBuilder):
                     "estimated_cost": "0.00",
                 }
 
-        # 2. Compact initial context payload
+        # 2. Shared initial factual payload
+        shared_facts = build_shared_initial_factual_context(request.plan, request.catalog)
+
+        # 3. Compact initial context payload combining shared domain facts with C-specific operations
         initial_context: Dict[str, Any] = {
-            "plan_id": request.plan.plan_id,
-            "plan_version": request.plan.plan_version,
-            "preferences": serialize_user_preferences(request.plan.preferences),
+            **shared_facts,
             "target_slot": target_slot_summary,
             "available_inspection_operations": {
                 "inspect_slot": "inspect_slot(day, meal_type) -> View assigned meal details for a slot.",
@@ -266,8 +268,10 @@ class ObjectContextBuilder(BaseContextBuilder):
             "condition_name": "Condition C: Object-Centric Progressive Disclosure",
             "initial_context_character_count": len(serialized_context),
             "initial_context_line_count": len(serialized_context.splitlines()),
-            "disclosure_count": len(self._disclosures),
+            "scheduled_meals_count": len(shared_facts["schedule_overview"]),
+            "available_recipes_count": len(shared_facts["recipe_directory"]),
             "target_slot_specified": target_slot_summary is not None,
+            "disclosure_count": len(self._disclosures),
             "disclosures": copy.deepcopy(self._disclosures),
         }
 

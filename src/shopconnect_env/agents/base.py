@@ -14,6 +14,7 @@ from types import MappingProxyType
 from typing import Any, Dict, Mapping, Optional, Protocol, runtime_checkable
 
 from shopconnect_env.context.base import ContextResult
+from shopconnect_env.domain.query_service import FlatQueryAccessor
 from shopconnect_env.validation.schemas import ActionProposal
 
 

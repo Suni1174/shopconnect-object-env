@@ -942,6 +942,8 @@ class ExperimentRunner:
         experiment_config_version: str = "1.0.0",
         provider_mode: str = "simulated",
         model_name: str = "mock-model",
+        condition_b_max_model_requests: Optional[int] = None,
+        condition_b_max_queries: Optional[int] = None,
         condition_c_max_model_requests: Optional[int] = None,
         condition_c_max_inspections: Optional[int] = None,
         protocol_version: str = "v1",
@@ -959,6 +961,8 @@ class ExperimentRunner:
         self.experiment_config_version = experiment_config_version
         self.provider_mode = provider_mode
         self.model_name = model_name
+        self.condition_b_max_model_requests = condition_b_max_model_requests
+        self.condition_b_max_queries = condition_b_max_queries
         self.condition_c_max_model_requests = condition_c_max_model_requests
         self.condition_c_max_inspections = condition_c_max_inspections
         self.protocol_version = protocol_version
@@ -1018,8 +1022,12 @@ class ExperimentRunner:
             builder_b = ToolContextBuilder()
             prompt_template_hash = compute_sha256(builder_b.SYSTEM_PROMPT.encode("utf-8"))
             context_res = builder_b.build(context_req)
-            agent = ConditionBAgent(provider=active_provider)
-            inspector = None
+            agent = ConditionBAgent(
+                provider=active_provider,
+                max_model_requests=self.condition_b_max_model_requests,
+                max_query_calls=self.condition_b_max_queries,
+            )
+            inspector = builder_b
 
         elif condition_id == "C":
             builder_c = ObjectContextBuilder()

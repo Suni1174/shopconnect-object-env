@@ -15,6 +15,10 @@ from shopconnect_env.domain.models import (
     load_catalog_from_json,
     make_slot_key,
 )
+from shopconnect_env.domain.query_service import (
+    DomainQueryService,
+    FlatQueryAccessor,
+)
 
 __all__ = [
     "DAYS_OF_WEEK",
@@ -30,4 +34,6 @@ __all__ = [
     "GroceryBasket",
     "make_slot_key",
     "load_catalog_from_json",
+    "DomainQueryService",
+    "FlatQueryAccessor",
 ]

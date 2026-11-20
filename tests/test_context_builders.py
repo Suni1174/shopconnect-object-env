@@ -269,7 +269,7 @@ def test_condition_b_tool_definitions_match_pydantic_schemas(context_request):
 
 
 def test_condition_b_state_snapshot_content(context_request):
-    """Condition B state snapshot must contain schedule summary and basket summary."""
+    """Condition B state snapshot must contain shared schedule overview and recipe directory."""
     builder = ToolContextBuilder()
     result = builder.build(context_request)
     parsed = json.loads(result.serialized_context)
@@ -277,19 +277,28 @@ def test_condition_b_state_snapshot_content(context_request):
     assert "plan_id" in parsed
     assert "plan_version" in parsed
     assert "preferences" in parsed
-    assert "current_schedule" in parsed
-    assert "available_recipes" in parsed
-    assert "basket_summary" in parsed
+    assert "schedule_overview" in parsed
+    assert "recipe_directory" in parsed
+    assert "basket_summary" not in parsed  # Stripped for parity with Condition C
 
     # Should only contain active meals, not 21 unfilled slots
-    assert len(parsed["current_schedule"]) == 4
+    assert len(parsed["schedule_overview"]) == 4
+    for slot in parsed["schedule_overview"]:
+        assert "day" in slot
+        assert "meal_type" in slot
+        assert "recipe_id" in slot
+        assert "servings" not in slot  # Removed per Protocol v3 parity
+        assert "estimated_cost" not in slot  # Removed per Protocol v3 parity
 
-    # Available recipes should contain high-level metadata without raw ingredient table
-    for r in parsed["available_recipes"]:
+    # Recipe directory should contain high-level metadata stubs without raw ingredient table or costs
+    for r in parsed["recipe_directory"]:
         assert "recipe_id" in r
         assert "name" in r
         assert "tags" in r
-        assert "ingredient_requirements" not in r  # Kept high-level in B
+        assert "default_servings" not in r  # Removed per Protocol v3 parity
+        assert "estimated_cost" not in r  # Removed per Protocol v3 parity
+        assert "cost_per_serving" not in r  # Removed per Protocol v3 parity
+        assert "ingredient_requirements" not in r
 
 
 def test_condition_b_does_not_expose_progressive_inspection(context_request):
@@ -324,6 +333,8 @@ def test_condition_c_initial_context_is_compact(context_request):
     assert "available_recipes" not in parsed_c  # No full catalog dump
     assert "ingredient_catalog" not in parsed_c  # No ingredient dump
     assert "grocery_basket" not in parsed_c  # No basket dump
+    assert "schedule_overview" in parsed_c
+    assert "recipe_directory" in parsed_c
 
 
 def test_condition_c_includes_class_signatures(context_request):
