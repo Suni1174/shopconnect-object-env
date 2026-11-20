@@ -541,6 +541,14 @@ class RunMetrics:
     invalid_tool_calls: Optional[int] = None
     terminal_action_attempts: Optional[int] = None
 
+    # M3 Trial Provenance & State Hashes
+    repetition_index: Optional[int] = None
+    trial_seed: Optional[int] = None
+    initial_plan_hash: Optional[str] = None
+    final_plan_hash: Optional[str] = None
+    initial_basket_hash: Optional[str] = None
+    final_basket_hash: Optional[str] = None
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert metrics to a clean, JSON-serializable dictionary."""
         d = asdict(self)

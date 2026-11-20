@@ -35,6 +35,13 @@ from shopconnect_env.evaluation.runner import (
     format_conditions_label,
     run_offline_smoke_test,
 )
+from shopconnect_env.evaluation.state_hasher import (
+    canonicalize_grocery_basket,
+    canonicalize_meal_plan,
+    hash_canonical_json,
+    hash_grocery_basket,
+    hash_meal_plan,
+)
 from shopconnect_env.evaluation.tasks import (
     BenchmarkTask,
     ExpectedOutcome,
@@ -145,6 +152,11 @@ __all__ = [
     "RunRecord",
     "SequentialRateLimiter",
     "TaskValidationError",
+    "canonicalize_grocery_basket",
+    "canonicalize_meal_plan",
+    "hash_canonical_json",
+    "hash_grocery_basket",
+    "hash_meal_plan",
     "calculate_cost",
     "calculate_percentile",
     "check_ollama_server_status",

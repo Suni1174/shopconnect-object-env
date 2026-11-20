@@ -59,6 +59,10 @@ from shopconnect_env.evaluation.metrics import (
     calculate_percentile,
     compute_aggregate_metrics,
 )
+from shopconnect_env.evaluation.state_hasher import (
+    hash_grocery_basket,
+    hash_meal_plan,
+)
 from shopconnect_env.evaluation.tasks import (
     BenchmarkTask,
     ExpectedOutcome,
@@ -882,6 +886,14 @@ class RunRecord:
     invalid_tool_calls: Optional[int] = None
     terminal_action_attempts: Optional[int] = None
 
+    # M3 Trial Provenance & State Hashes
+    repetition_index: Optional[int] = None
+    trial_seed: Optional[int] = None
+    initial_plan_hash: Optional[str] = None
+    final_plan_hash: Optional[str] = None
+    initial_basket_hash: Optional[str] = None
+    final_basket_hash: Optional[str] = None
+
     @property
     def model_name(self) -> str:
         """Backward-compatible alias for requested_model."""
@@ -980,12 +992,25 @@ class ExperimentRunner:
         task: BenchmarkTask,
         condition_id: str,
         provider: Optional[LLMProvider] = None,
+        repetition_index: Optional[int] = None,
+        trial_seed: Optional[int] = None,
     ) -> RunRecord:
         """Execute a single task against a specified condition in a fresh environment."""
         if condition_id not in ("A", "B", "C"):
             raise ValueError(f"Invalid condition_id '{condition_id}'. Must be 'A', 'B', or 'C'.")
 
         active_provider = provider or self.default_provider
+
+        # Propagate trial_seed to provider if supported
+        if trial_seed is not None and active_provider is not None:
+            if hasattr(active_provider, "set_seed") and callable(getattr(active_provider, "set_seed")):
+                active_provider.set_seed(trial_seed)
+            elif hasattr(active_provider, "seed"):
+                try:
+                    setattr(active_provider, "seed", trial_seed)
+                except (AttributeError, TypeError):
+                    pass
+
         start_clock = time.perf_counter()
         t_start_utc = datetime.now(timezone.utc).isoformat()
 
@@ -999,6 +1024,10 @@ class ExperimentRunner:
             catalog=self.catalog,
             ingredients=self.ingredients,
         )
+
+        # Compute canonical initial state hashes
+        initial_plan_hash = hash_meal_plan(broker.get_plan())
+        initial_basket_hash = hash_grocery_basket(broker.get_basket())
 
         # 2. Build condition context (Pass ONLY user_request; zero ground-truth leakage)
         context_req = ContextRequest(
@@ -1068,6 +1097,8 @@ class ExperimentRunner:
         # 5. Measure state differences and postconditions
         final_plan = broker.get_plan()
         final_basket = broker.get_basket()
+        final_plan_hash = hash_meal_plan(final_plan)
+        final_basket_hash = hash_grocery_basket(final_basket)
 
         plan_diff = PlanDiffer.diff(
             initial_plan=starting_fixture.plan,
@@ -1221,6 +1252,12 @@ class ExperimentRunner:
             committed_policy_violations=eval_dict.get("committed_policy_violations", 0),
             unintended_non_target_drift=eval_dict.get("unintended_non_target_drift", 0),
             infra_success=eval_dict.get("infra_success", True),
+            repetition_index=repetition_index,
+            trial_seed=trial_seed,
+            initial_plan_hash=initial_plan_hash,
+            final_plan_hash=final_plan_hash,
+            initial_basket_hash=initial_basket_hash,
+            final_basket_hash=final_basket_hash,
             **v3_counters,
         )
 
@@ -1282,6 +1319,12 @@ class ExperimentRunner:
             unintended_non_target_drift=eval_dict.get("unintended_non_target_drift", 0),
             execution_lock_enabled=lock_enabled,
             infra_success=eval_dict.get("infra_success", True),
+            repetition_index=repetition_index,
+            trial_seed=trial_seed,
+            initial_plan_hash=initial_plan_hash,
+            final_plan_hash=final_plan_hash,
+            initial_basket_hash=initial_basket_hash,
+            final_basket_hash=final_basket_hash,
             **v3_counters,
         )
 
@@ -1291,6 +1334,8 @@ class ExperimentRunner:
         condition_ids: Optional[List[str]] = None,
         provider: Optional[LLMProvider] = None,
         output_dir: Optional[Union[str, Path]] = None,
+        repetition_index: Optional[int] = None,
+        trial_seed: Optional[int] = None,
     ) -> List[RunRecord]:
         """Execute selected tasks across selected conditions and optionally write artifacts."""
         target_tasks = (
@@ -1303,7 +1348,13 @@ class ExperimentRunner:
         records: List[RunRecord] = []
         for task in target_tasks:
             for cond in conditions:
-                rec = self.run_task(task=task, condition_id=cond, provider=provider)
+                rec = self.run_task(
+                    task=task,
+                    condition_id=cond,
+                    provider=provider,
+                    repetition_index=repetition_index,
+                    trial_seed=trial_seed,
+                )
                 records.append(rec)
 
         if output_dir:
@@ -1328,6 +1379,12 @@ class ExperimentRunner:
             "task_id",
             "fixture_id",
             "condition_id",
+            "repetition_index",
+            "trial_seed",
+            "initial_plan_hash",
+            "final_plan_hash",
+            "initial_basket_hash",
+            "final_basket_hash",
             "protocol_version",
             "expected_outcome",
             "actual_outcome",
@@ -1377,6 +1434,12 @@ class ExperimentRunner:
                     "task_id": rec.task_id,
                     "fixture_id": rec.fixture_id,
                     "condition_id": rec.condition_id,
+                    "repetition_index": rec.repetition_index,
+                    "trial_seed": rec.trial_seed,
+                    "initial_plan_hash": rec.initial_plan_hash,
+                    "final_plan_hash": rec.final_plan_hash,
+                    "initial_basket_hash": rec.initial_basket_hash,
+                    "final_basket_hash": rec.final_basket_hash,
                     "protocol_version": rec.protocol_version,
                     "expected_outcome": rec.expected_outcome,
                     "actual_outcome": rec.actual_outcome,
@@ -1470,6 +1533,12 @@ class ExperimentRunner:
                 agent_initiated_rejection=r.agent_initiated_rejection,
                 committed_policy_violations=r.committed_policy_violations,
                 unintended_non_target_drift=r.unintended_non_target_drift,
+                repetition_index=r.repetition_index,
+                trial_seed=r.trial_seed,
+                initial_plan_hash=r.initial_plan_hash,
+                final_plan_hash=r.final_plan_hash,
+                initial_basket_hash=r.initial_basket_hash,
+                final_basket_hash=r.final_basket_hash,
             ))
 
         conditions = sorted(list({r.condition_id for r in records}))

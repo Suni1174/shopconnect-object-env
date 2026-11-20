@@ -112,9 +112,9 @@ class DomainQueryService:
         ingredients: Optional[Dict[str, Ingredient]] = None,
     ) -> None:
         """Initialize domain query service with optional starting state."""
-        self._plan = plan
-        self._catalog = catalog
-        self._ingredients = ingredients
+        self._plan = copy.deepcopy(plan) if plan is not None else None
+        self._catalog = copy.deepcopy(catalog) if catalog is not None else None
+        self._ingredients = copy.deepcopy(ingredients) if ingredients is not None else None
 
     def bind(
         self,
@@ -123,9 +123,9 @@ class DomainQueryService:
         ingredients: Dict[str, Ingredient],
     ) -> None:
         """Bind or rebind domain state to query service."""
-        self._plan = plan
-        self._catalog = catalog
-        self._ingredients = ingredients
+        self._plan = copy.deepcopy(plan)
+        self._catalog = copy.deepcopy(catalog)
+        self._ingredients = copy.deepcopy(ingredients)
 
     def get_schedule_slot(self, day: str, meal_type: str) -> Dict[str, Any]:
         """Retrieve meal details for a specific day and meal slot."""
