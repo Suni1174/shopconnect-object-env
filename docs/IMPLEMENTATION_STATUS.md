@@ -2,9 +2,19 @@
 
 **Environment Runtime:** Python 3.14.7 (`.venv`)  
 **Package Name:** `shopconnect_env`  
-**Current Test Coverage:** 105 Passed / 0 Failed (100% pass rate)
-**Last Verification Run:** 2026-11-10
-**Master Specification:** [docs/RESEARCH_SPEC.md](RESEARCH_SPEC.md)
+**Current Test Coverage:** 727 Passed / 0 Failed (100% pass rate across 5 test suites)  
+**Historical Baseline:** 105 passed (Stage 5 initial baseline, 2026-11-10)  
+**Status:** Protocol V3.1 Confirmatory Benchmark Completed & Reconciled (360 trials, 120 blocks)  
+**Git Release:** Commit `c23e2c0`  
+**Master Specification:** [docs/RESEARCH_SPEC.md](RESEARCH_SPEC.md)  
+**Architecture Reference:** [docs/SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md)  
+**Comprehensive Test Inventory:** [docs/G4_10_1_8_TEST_INVENTORY.md](G4_10_1_8_TEST_INVENTORY.md)  
+**Final Testing Report:** [docs/G4_10_1_8_FINAL_TESTING_AND_REPRODUCIBILITY_REPORT_v2.md](G4_10_1_8_FINAL_TESTING_AND_REPRODUCIBILITY_REPORT_v2.md)  
+
+> [!NOTE]
+> **Implementation Evolution Notice**  
+> This report documents the implementation status from the initial Stage 1–5 development through the completed **Protocol V3.1** confirmatory benchmark campaign.
+> All planned implementation stages (Stages 1 through 6) are fully complete, verified by 727 offline software tests, 359/359 cassette replays, and released on GitHub.
 
 ---
 
@@ -231,9 +241,22 @@ Stage 5 serves as an offline integration and compatibility harness across all th
 
 ---
 
-## 8. Verification: Passing Automated Test Suite (105 Tests)
+## 8. Verification: Passing Automated Test Suite
 
-Executed via `.\.venv\Scripts\python.exe -m pytest -v`:
+### 8.1 Current Full Test Suite (727 Passed / 0 Failed)
+As verified in [docs/G4_10_1_8_FINAL_TESTING_AND_REPRODUCIBILITY_REPORT_v2.md](G4_10_1_8_FINAL_TESTING_AND_REPRODUCIBILITY_REPORT_v2.md) and cataloged in [docs/G4_10_1_8_TEST_INVENTORY.md](G4_10_1_8_TEST_INVENTORY.md), the complete repository test suite spans 5 distinct test suites, comprising 40 test files and 727 tests, all passing with zero failures, zero skipped tests, and zero network calls:
+
+| Test Category | Directory / Suite | Files | Tests | Pass Rate | Execution Scope |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Unit & Core Integration** | `tests/` | 13 | 196 | 100% | Domain models, broker, mutations, policies, context builders |
+| **Observatory Backend** | `web/tests/` | 4 | 22 | 100% | FastAPI API, routes, metrics endpoints |
+| **Observatory Frontend** | `web/frontend/src/**/__tests__/` | 6 | 48 | 100% | Vitest frontend components, charts, state management |
+| **Comprehensive Integration** | `tests_isolated/` | 13 | 436 | 100% | Isolated runner, cassette mocking, edge invariants |
+| **Cassette Replay Verification** | `tests/test_benchmark_cassette_replay.py` | 1 | 25 | 100% | Cassette loading, determinism, replay fidelity |
+| **Total** | **All Suites** | **40** | **727** | **100%** | **Complete repository test coverage** |
+
+### 8.2 Historical Stage 5 Baseline (105 Passed)
+*(Archival record from 2026-11-10 Stage 5 initial baseline run via `pytest -v tests/`)*:
 
 ```text
 ============================= test session starts =============================
@@ -264,17 +287,17 @@ flowchart LR
     S2 --> S3["Stage 3: Validation, Policy & Broker<br><b>[COMPLETED]</b>"]
     S3 --> S4["Stage 4: Comparative Context Builders<br><b>[COMPLETED]</b>"]
     S4 --> S5["Stage 5: Offline Mock Agent & Pipeline<br><b>[COMPLETED]</b>"]
-    S5 --> S6["Stage 6: LLM Adapter & Evaluation Runner<br><i>[PENDING]</i>"]
+    S5 --> S6["Stage 6: Benchmark Runner, Telemetry & Evaluation<br><b>[COMPLETED]</b>"]
 ```
 
-| Stage | Focus Area | Status | Implemented / Planned Modules |
+| Stage | Focus Area | Status | Implemented / Authoritative Modules |
 | :--- | :--- | :---: | :--- |
 | **Stage 1** | Core Domain Models & Seed Catalog | **Completed** | `domain/models.py`, `catalog_seed.json` (9 tests) |
 | **Stage 2** | Deterministic Operations & Basket Math | **Completed** | `operations/mutations.py`, `operations/basket_calculator.py` (10 tests) |
 | **Stage 3** | Validation, PolicyEngine & ActionBroker | **Completed** | `validation/schemas.py`, `validation/policy_engine.py`, `validation/broker.py` (41 tests) |
 | **Stage 4** | Comparative Context Strategies (A, B, C) | **Completed** | `context/base.py`, `context/full_state.py`, `context/tool_context.py`, `context/object_context.py` (26 tests) |
 | **Stage 5** | Offline Mock Agent & Test Pipeline | **Completed** | `agents/base.py`, `agents/mock_agent.py`, `tests/test_offline_pipeline.py` (19 tests) |
-| **Stage 6** | Real LLM Adapter, Tasks & Benchmark Runner | *Pending* | `agents/llm_adapter.py`, `evaluation/runner.py`, `results/comparison.csv` |
+| **Stage 6** | Real LLM Adapter, Benchmark Runner, Telemetry & Web Observatory | **Completed** | `agents/gemini_adapter.py`, `benchmark/runner.py`, `eval/`, `web/`, `data/canonical_v31/` (436+ tests) |
 
 ---
 
@@ -283,5 +306,5 @@ flowchart LR
 1. **Synthetic Allergen Metadata Limitation:** Allergen classifications in `data/catalog_seed.json` are synthetic test representations. In real applications, allergen verification requires live manufacturer API feeds and physical product packaging review.
 2. **Cross-Contamination Not Modeled:** Shared production line warnings ("may contain traces of...") are outside the current data model scope.
 3. **Incomplete-Plan Cost Semantics:** If a meal plan has empty slots, `calculate_total_cost()` sums only scheduled meals. The resulting value represents current planned spend, not full weekly household expenditure.
-4. **Offline Integration Scope (Stage 5 Boundary):** Stage 5 context builders and the mock agent verify unified data flow and schema compatibility, but do not invoke real LLMs or parse raw full-text regenerations. Live LLM adapters, benchmark tasks, and comparative drift analysis are scheduled for Stage 6.
+4. **Benchmark Protocol V3.1 Findings:** Stage 6 evaluation concluded under Protocol V3.1 with 360 recorded trials and 120 paired blocks. For full statistical findings, cluster sensitivity, and empirical limitations, see [docs/RESULTS_AND_LIMITATIONS.md](RESULTS_AND_LIMITATIONS.md) and [docs/G4_10_1_7_FINAL_RESEARCH_CLOSEOUT.md](G4_10_1_7_FINAL_RESEARCH_CLOSEOUT.md).
 5. **In-Memory Storage:** The runtime state resides in Python process memory.

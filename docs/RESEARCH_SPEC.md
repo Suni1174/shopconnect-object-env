@@ -1,6 +1,20 @@
 # ShopConnect Object-Centric Research Environment (Phase 1)
 ## Comprehensive Architecture, Experimental Design & Implementation Blueprint
 
+> [!NOTE]
+> **Historical Research Specification & Protocol Evolution Notice**  
+> This document is the original **Phase 1 Master Research Specification** formulated prior to empirical benchmark execution.
+> The project has completed its empirical evaluation under **Protocol V3.1**, resulting in a 360-trial confirmatory benchmark, extensive inferential audits, 727 passing offline tests, and Git release commit `c23e2c0`.
+> 
+> For the authoritative, completed research documentation, refer to:
+> - **[Research Overview](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/RESEARCH_OVERVIEW.md)**: Scientific motivation, research questions, paradigm vs. implementation distinction, and empirical boundaries.
+> - **[Experimental Protocol V3.1](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/EXPERIMENTAL_PROTOCOL.md)**: Authoritative 24-task benchmark design, seed allocations, and statistical methodology.
+> - **[Results and Scientific Limitations](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/RESULTS_AND_LIMITATIONS.md)**: Authoritative statistical findings (N=120 operational equivalence, N=119 clean-block sensitivity, task concentration).
+> - **[System Architecture](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/SYSTEM_ARCHITECTURE.md)**: Current code-referenced runtime architecture.
+> - **[Final Research Closeout (G4.10.1.7)](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/G4_10_1_7_FINAL_RESEARCH_CLOSEOUT.md)**: Complete reconciled project closeout.
+>
+> The Phase 2–4 extensions described in Section 13 (graph ontology, kitchen appliance simulation, edge SLMs) remain planned future research horizons beyond the completed Phase 1 / Protocol V3.1 study.
+
 ---
 
 ## 1. Executive Summary & Research Charter
@@ -670,6 +684,11 @@ Before commencing Day 1 implementation, align with the research mentor on the fo
 ---
 
 ## 13. Future Extension Roadmap (Phases 2–4)
+
+> [!NOTE]
+> **Status Note (Post-G4 Project Closeout):**  
+> Phase 1 evaluation has concluded under Protocol V3.1 with 360 recorded trials, 120 paired blocks, 727 offline tests, and Git release commit `c23e2c0`. The architecture, empirical findings, and scientific boundaries of Phase 1 are detailed in [docs/RESULTS_AND_LIMITATIONS.md](RESULTS_AND_LIMITATIONS.md) and [docs/SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md).  
+> Phases 2 through 4 represent future post-G4 research horizons and are not part of the frozen Protocol V3.1 empirical evaluation.
 
 ```mermaid
 flowchart TD
