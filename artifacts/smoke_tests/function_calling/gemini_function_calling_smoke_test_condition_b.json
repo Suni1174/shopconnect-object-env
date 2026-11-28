@@ -1,0 +1,53 @@
+{
+  "condition": "B",
+  "requests_made": 2,
+  "status": "SUCCESS",
+  "turn1": {
+    "latency_ms": 2169.878799992148,
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 1147,
+      "output_tokens": 12,
+      "reasoning_tokens": 32,
+      "total_tokens": 1191
+    },
+    "tool_calls_count": 1,
+    "call_id": "call_9836280182971056055",
+    "function_name": "get_full_plan",
+    "arguments": "{}",
+    "thought_signature_info": {
+      "has_gemini_content": true,
+      "has_thought_signature": true,
+      "signature_sample": "EqACCp0CAWkUfROa0UdtLznbTDjTd/j4...",
+      "envelope_parts_count": 1
+    },
+    "query_result_sample": {
+      "status": "found",
+      "plan_id": "plan_fixture_standard",
+      "plan_version": 1
+    }
+  },
+  "turn2": {
+    "latency_ms": 2742.802099994151,
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 1254,
+      "output_tokens": 66,
+      "reasoning_tokens": 25,
+      "total_tokens": 1345
+    },
+    "visible_text": "The active meal plan details have been retrieved:\n\n- **Plan ID:** `plan_fixture_standard`\n- **Plan Version:** 1\n- **Status:** Found\n- **Total Slots:** 21\n- **Assigned Meals / Slots:** 4\n- **Unfilled Slots:** 17"
+  },
+  "state_hashes": {
+    "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+    "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+    "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+    "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+    "state_preserved": true
+  },
+  "schema_cleanliness": {
+    "clean": true,
+    "declaration_count": 10,
+    "violations": []
+  }
+}

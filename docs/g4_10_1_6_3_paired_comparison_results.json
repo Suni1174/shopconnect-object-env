@@ -1,0 +1,431 @@
+{
+  "document_type": "paired_comparison_results",
+  "milestone": "G4.10.1.6.3",
+  "protocol_version": "V3.1",
+  "governing_dataset_sha256": "1374dd7d6a2cda507d2473c581964c328084ae967f4feb7eb2cc716aecd02327",
+  "paired_blocks_sha256": "a4bbfe9f27d572976e7edfa20d2623fb3b4a658ccd71c1b4753c2b7e2829315b",
+  "num_paired_blocks": 120,
+  "num_clean_blocks": 119,
+  "pairs": {
+    "B_vs_A": {
+      "pair_name": "Reactive Flat Tool Calling (B) vs Holistic Full-State (A)",
+      "operational_N_120": {
+        "pair": "B_vs_A",
+        "contingency_table": [
+          107,
+          9,
+          1,
+          3
+        ],
+        "discordant_pairs": {
+          "b": 9,
+          "c": 1
+        },
+        "risk_difference": {
+          "n": 120,
+          "p1": 0.9666666666666667,
+          "p2": 0.9,
+          "risk_difference": 0.06666666666666665,
+          "se_wald": 0.025639957242698505,
+          "wald_lower": 0.016413273905830673,
+          "wald_upper": 0.11692005942750264,
+          "newcombe_lower": 0.016477239303619017,
+          "newcombe_upper": 0.12806172716033862,
+          "phi_correlation": 0.40233989938361236
+        },
+        "exact_mcnemar_p_raw": 0.021484375,
+        "holm_adj_p": 0.064453125
+      },
+      "model_conditional_N_119": {
+        "pair": "B_vs_A",
+        "contingency_table": [
+          107,
+          9,
+          0,
+          3
+        ],
+        "discordant_pairs": {
+          "b": 9,
+          "c": 0
+        },
+        "risk_difference": {
+          "n": 119,
+          "p1": 0.9747899159663865,
+          "p2": 0.8991596638655462,
+          "risk_difference": 0.07563025210084029,
+          "se_wald": 0.024238020876994976,
+          "wald_lower": 0.0281246041254002,
+          "wald_upper": 0.12313590007628038,
+          "newcombe_lower": 0.03037401197476268,
+          "newcombe_upper": 0.1365978777822004,
+          "phi_correlation": 0.48021187852432606
+        },
+        "exact_mcnemar_p_raw": 0.00390625,
+        "holm_adj_p": 0.01171875
+      },
+      "continuous_latency_operational_N120": {
+        "n": 120,
+        "mean_diff": -762.997148333549,
+        "std_diff": 7516.4823592267585,
+        "se_diff": 686.1578235396908,
+        "t_stat": -1.111984913904306,
+        "p_value_two_tailed": 0.26614463680919354,
+        "p_value_one_tailed": 0.8669276815954032
+      },
+      "continuous_clean_metrics_N119": {
+        "latency_ms": {
+          "n": 119,
+          "mean_diff": -1171.2516529414413,
+          "std_diff": 6066.810854151144,
+          "se_diff": 556.1436391754793,
+          "t_stat": -2.1060236428810035,
+          "p_value_two_tailed": 0.03520229868025404,
+          "p_value_one_tailed": 0.982398850659873
+        },
+        "prompt_tokens": {
+          "n": 119,
+          "mean_diff": -5363.050420168067,
+          "std_diff": 2484.297100224131,
+          "se_diff": 227.73514179470047,
+          "t_stat": -23.54950745811013,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        },
+        "cached_input_tokens": {
+          "n": 119,
+          "mean_diff": -5850.73949579832,
+          "std_diff": 3833.7275096181697,
+          "se_diff": 351.43722460826837,
+          "t_stat": -16.648035797345834,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        },
+        "uncached_input_tokens": {
+          "n": 119,
+          "mean_diff": 487.6890756302521,
+          "std_diff": 4157.756271844958,
+          "se_diff": 381.1408925409892,
+          "t_stat": 1.2795506469508628,
+          "p_value_two_tailed": 0.20070321651894396,
+          "p_value_one_tailed": 0.10035160825947198
+        },
+        "candidate_tokens": {
+          "n": 119,
+          "mean_diff": -532.4705882352941,
+          "std_diff": 534.321347218805,
+          "se_diff": 48.98115759255676,
+          "t_stat": -10.870926993285455,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        },
+        "thinking_tokens": {
+          "n": 119,
+          "mean_diff": -151.34453781512605,
+          "std_diff": 318.69214827550127,
+          "se_diff": 29.21446133388439,
+          "t_stat": -5.180466484918177,
+          "p_value_two_tailed": 2.2133169386151508e-07,
+          "p_value_one_tailed": 0.9999998893341531
+        },
+        "total_reported_tokens": {
+          "n": 119,
+          "mean_diff": -6046.865546218487,
+          "std_diff": 2403.2390111016516,
+          "se_diff": 220.3045589476449,
+          "t_stat": -27.447754940266655,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        },
+        "estimated_cost_usd": {
+          "n": 119,
+          "mean_diff": -0.0026373453781512604,
+          "std_diff": 0.003293124351364274,
+          "se_diff": 0.00030188021434226337,
+          "t_stat": -8.736396931138758,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        }
+      }
+    },
+    "C_vs_B": {
+      "pair_name": "Deliberative Object-Centric (C) vs Reactive Flat Tool Calling (B)",
+      "operational_N_120": {
+        "pair": "C_vs_B",
+        "contingency_table": [
+          108,
+          1,
+          8,
+          3
+        ],
+        "discordant_pairs": {
+          "b": 1,
+          "c": 8
+        },
+        "risk_difference": {
+          "n": 120,
+          "p1": 0.9083333333333333,
+          "p2": 0.9666666666666667,
+          "risk_difference": -0.05833333333333335,
+          "se_wald": 0.024426287448536227,
+          "wald_lower": -0.10620797700848712,
+          "wald_upper": -0.010458689658179574,
+          "newcombe_lower": -0.11769516378639741,
+          "newcombe_upper": -0.009906993882204083,
+          "phi_correlation": 0.4236610134746711
+        },
+        "exact_mcnemar_p_raw": 0.0390625,
+        "holm_adj_p": 0.078125
+      },
+      "model_conditional_N_119": {
+        "pair": "C_vs_B",
+        "contingency_table": [
+          108,
+          0,
+          8,
+          3
+        ],
+        "discordant_pairs": {
+          "b": 0,
+          "c": 8
+        },
+        "risk_difference": {
+          "n": 119,
+          "p1": 0.907563025210084,
+          "p2": 0.9747899159663865,
+          "risk_difference": -0.0672268907563025,
+          "se_wald": 0.02295546216018649,
+          "wald_lower": -0.11221876983874005,
+          "wald_upper": -0.022235011673864956,
+          "newcombe_lower": -0.12615978155536967,
+          "newcombe_upper": -0.023888962548214647,
+          "phi_correlation": 0.5039032598602688
+        },
+        "exact_mcnemar_p_raw": 0.0078125,
+        "holm_adj_p": 0.015625
+      },
+      "continuous_latency_operational_N120": {
+        "n": 120,
+        "mean_diff": -2249.674007501259,
+        "std_diff": 7668.444367402083,
+        "se_diff": 700.0299934999258,
+        "t_stat": -3.2136823113158473,
+        "p_value_two_tailed": 0.001310445761173007,
+        "p_value_one_tailed": 0.9993447771194135
+      },
+      "continuous_clean_metrics_N119": {
+        "latency_ms": {
+          "n": 119,
+          "mean_diff": -1807.3507949592254,
+          "std_diff": 5968.788985943416,
+          "se_diff": 547.1579892492871,
+          "t_stat": -3.303160751502415,
+          "p_value_two_tailed": 0.0009560156710184398,
+          "p_value_one_tailed": 0.9995219921644908
+        },
+        "prompt_tokens": {
+          "n": 119,
+          "mean_diff": 350.3697478991597,
+          "std_diff": 2150.9522875888797,
+          "se_diff": 197.17747292121192,
+          "t_stat": 1.776925846083646,
+          "p_value_two_tailed": 0.07558044125809626,
+          "p_value_one_tailed": 0.03779022062904813
+        },
+        "cached_input_tokens": {
+          "n": 119,
+          "mean_diff": 405.83193277310926,
+          "std_diff": 905.1422523215664,
+          "se_diff": 82.97425422999099,
+          "t_stat": 4.891058516153817,
+          "p_value_two_tailed": 1.0029513939358026e-06,
+          "p_value_one_tailed": 5.014756969679013e-07
+        },
+        "uncached_input_tokens": {
+          "n": 119,
+          "mean_diff": -55.46218487394958,
+          "std_diff": 1655.4609568002809,
+          "se_diff": 151.7558570987702,
+          "t_stat": -0.36546981404382994,
+          "p_value_two_tailed": 0.7147607356410008,
+          "p_value_one_tailed": 0.6426196321794996
+        },
+        "candidate_tokens": {
+          "n": 119,
+          "mean_diff": 5.857142857142857,
+          "std_diff": 25.936456154788175,
+          "se_diff": 2.377591037533242,
+          "t_stat": 2.4634778499247965,
+          "p_value_two_tailed": 0.013759639698597503,
+          "p_value_one_tailed": 0.006879819849298752
+        },
+        "thinking_tokens": {
+          "n": 119,
+          "mean_diff": -46.95798319327731,
+          "std_diff": 351.0777690406245,
+          "se_diff": 32.1832463219558,
+          "t_stat": -1.4590816204032844,
+          "p_value_two_tailed": 0.14454264427779218,
+          "p_value_one_tailed": 0.9277286778611039
+        },
+        "total_reported_tokens": {
+          "n": 119,
+          "mean_diff": 309.2689075630252,
+          "std_diff": 2253.154646108275,
+          "se_diff": 206.5463477659587,
+          "t_stat": 1.497334186288606,
+          "p_value_two_tailed": 0.13430632376163443,
+          "p_value_one_tailed": 0.06715316188081721
+        },
+        "estimated_cost_usd": {
+          "n": 119,
+          "mean_diff": -0.00016528739495798314,
+          "std_diff": 0.002042484522237359,
+          "se_diff": 0.00018723424917383713,
+          "t_stat": -0.8827839761545042,
+          "p_value_two_tailed": 0.3773529997300793,
+          "p_value_one_tailed": 0.8113235001349604
+        }
+      }
+    },
+    "C_vs_A": {
+      "pair_name": "Deliberative Object-Centric (C) vs Holistic Full-State (A)",
+      "operational_N_120": {
+        "pair": "C_vs_A",
+        "contingency_table": [
+          106,
+          3,
+          2,
+          9
+        ],
+        "discordant_pairs": {
+          "b": 3,
+          "c": 2
+        },
+        "risk_difference": {
+          "n": 120,
+          "p1": 0.9083333333333333,
+          "p2": 0.9,
+          "risk_difference": 0.008333333333333304,
+          "se_wald": 0.01861836508715302,
+          "wald_lower": -0.02815799168850456,
+          "wald_upper": 0.04482465835517117,
+          "newcombe_lower": -0.03457909173182743,
+          "newcombe_upper": 0.05300852945826457,
+          "phi_correlation": 0.7604947933062451
+        },
+        "exact_mcnemar_p_raw": 1.0,
+        "holm_adj_p": 1.0
+      },
+      "model_conditional_N_119": {
+        "pair": "C_vs_A",
+        "contingency_table": [
+          105,
+          3,
+          2,
+          9
+        ],
+        "discordant_pairs": {
+          "b": 3,
+          "c": 2
+        },
+        "risk_difference": {
+          "n": 119,
+          "p1": 0.907563025210084,
+          "p2": 0.8991596638655462,
+          "risk_difference": 0.008403361344537785,
+          "se_wald": 0.018774690240325846,
+          "wald_lower": -0.028394355347396524,
+          "wald_upper": 0.045201078036472095,
+          "newcombe_lower": -0.034837059206623666,
+          "newcombe_upper": 0.05341342985986724,
+          "phi_correlation": 0.7602822653500202
+        },
+        "exact_mcnemar_p_raw": 1.0,
+        "holm_adj_p": 1.0
+      },
+      "continuous_latency_operational_N120": {
+        "n": 120,
+        "mean_diff": -3012.6711558348084,
+        "std_diff": 5127.9584173777175,
+        "se_diff": 468.11641652437794,
+        "t_stat": -6.435730620607104,
+        "p_value_two_tailed": 1.2288081663314188e-10,
+        "p_value_one_tailed": 0.9999999999385596
+      },
+      "continuous_clean_metrics_N119": {
+        "latency_ms": {
+          "n": 119,
+          "mean_diff": -2978.602447900667,
+          "std_diff": 5135.985110520101,
+          "se_diff": 470.8149831573049,
+          "t_stat": -6.326481854774533,
+          "p_value_two_tailed": 2.50813814162143e-10,
+          "p_value_one_tailed": 0.9999999998745931
+        },
+        "prompt_tokens": {
+          "n": 119,
+          "mean_diff": -5012.680672268908,
+          "std_diff": 2115.814492095717,
+          "se_diff": 193.95639648946522,
+          "t_stat": -25.84436895609768,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        },
+        "cached_input_tokens": {
+          "n": 119,
+          "mean_diff": -5444.90756302521,
+          "std_diff": 3745.8676508233293,
+          "se_diff": 343.3831245576343,
+          "t_stat": -15.856654487723153,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        },
+        "uncached_input_tokens": {
+          "n": 119,
+          "mean_diff": 432.2268907563025,
+          "std_diff": 3851.355069558393,
+          "se_diff": 353.05314037861615,
+          "t_stat": 1.2242544855790831,
+          "p_value_two_tailed": 0.22085624088615585,
+          "p_value_one_tailed": 0.11042812044307793
+        },
+        "candidate_tokens": {
+          "n": 119,
+          "mean_diff": -526.6134453781513,
+          "std_diff": 534.4766346979341,
+          "se_diff": 48.99539277242925,
+          "t_stat": -10.74822377328686,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        },
+        "thinking_tokens": {
+          "n": 119,
+          "mean_diff": -198.30252100840337,
+          "std_diff": 327.14037195016505,
+          "se_diff": 29.988908728396634,
+          "t_stat": -6.612528745356773,
+          "p_value_two_tailed": 3.778088952799408e-11,
+          "p_value_one_tailed": 0.9999999999811096
+        },
+        "total_reported_tokens": {
+          "n": 119,
+          "mean_diff": -5737.596638655462,
+          "std_diff": 2289.2801818857924,
+          "se_diff": 209.85797020111764,
+          "t_stat": -27.340379939617396,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        },
+        "estimated_cost_usd": {
+          "n": 119,
+          "mean_diff": -0.002802632773109244,
+          "std_diff": 0.003612058535610896,
+          "se_diff": 0.00033111686307724303,
+          "t_stat": -8.464180129827591,
+          "p_value_two_tailed": 0.0,
+          "p_value_one_tailed": 1.0
+        }
+      }
+    }
+  }
+}

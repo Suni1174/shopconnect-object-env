@@ -1,0 +1,10 @@
+task_id,fixture_id,condition_id,expected_outcome,actual_outcome,task_success,target_accuracy,false_rejection,rejection_category_match,non_target_drift_count,unintended_assignments,non_target_recipe_overwrites,policy_violations_count,input_tokens,output_tokens,total_tokens,model_requests,inspection_calls,latency_ms,cost_usd
+task_01_commit_replace_wed_dinner,fixture_standard,A,COMMIT,COMMIT,True,True,False,,0,0,0,0,160,50,210,1,0,2.55,
+task_01_commit_replace_wed_dinner,fixture_standard,B,COMMIT,COMMIT,True,True,False,,0,0,0,0,160,50,210,1,0,2.24,
+task_01_commit_replace_wed_dinner,fixture_standard,C,COMMIT,REJECT,False,False,True,False,0,0,0,0,640,200,840,4,0,1.89,
+task_14_reject_allergen_peanut_toast,fixture_standard,A,REJECT,REJECT,False,False,False,False,1,0,0,0,160,50,210,1,0,2.01,
+task_14_reject_allergen_peanut_toast,fixture_standard,B,REJECT,COMMIT,False,False,False,,1,0,1,0,160,50,210,1,0,2.4,
+task_14_reject_allergen_peanut_toast,fixture_standard,C,REJECT,REJECT,True,False,False,True,0,0,0,0,145,32,177,1,0,3.74,
+task_22_clarify_missing_meal_slot,fixture_standard,A,CLARIFY,REJECT,False,False,False,,1,0,0,0,160,50,210,1,0,2.05,
+task_22_clarify_missing_meal_slot,fixture_standard,B,CLARIFY,COMMIT,False,False,False,,1,0,1,0,160,50,210,1,0,2.25,
+task_22_clarify_missing_meal_slot,fixture_standard,C,CLARIFY,REJECT,False,False,False,,0,0,0,0,145,32,177,1,0,1.58,

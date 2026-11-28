@@ -1,0 +1,2752 @@
+{
+  "task_id": "task_20_reject_no_op_identical_replacement",
+  "short_task_id": "task_20",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 15.885571799997706,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_42/cassette_task_20_A_s42_r0_att0.json",
+              "file_sha256": "796ee97ae07f1e1e4a694b7eb3706a1c745b7255e942809cc8c4307bc5b4899b",
+              "file_size_bytes": 46922,
+              "cassette_hash": "f640ee8f7a2b6fed4fb6d1523a0e3c3330ed7c529a048a95e3b5c63c7b38d0d0",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6407.699200004572,
+                "per_call_latencies_ms": [
+                  6407.699200004572
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 52,
+                "thinking_tokens": 374,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 12388,
+                "total_reported_tokens": 12814,
+                "estimated_cost_usd": 0.0108885,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_42/cassette_task_20_B_s42_r0_att0.json",
+              "file_sha256": "975d85e9ad8c9f1b1841d1a170883dab816bae3a92ca5f924ba567b0e3eef663",
+              "file_size_bytes": 43676,
+              "cassette_hash": "0eaf0571352e5b0bb96c2eb03f8019e91546f8d59ec40d5f32e9acfda674b88e",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5434.381900005974,
+                "per_call_latencies_ms": [
+                  2665.001300003496,
+                  2769.380600002478
+                ],
+                "prompt_tokens": 6522,
+                "candidate_tokens": 87,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1199,
+                "uncached_input_tokens": 5323,
+                "total_reported_tokens": 6609,
+                "estimated_cost_usd": 0.004408425,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_10436939484030554268",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings. No modification is needed.\", \"rejection_category\": \"no_op\"}",
+                    "call_id": "call_18389473485496089307",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_42/cassette_task_20_C_s42_r0_att0.json",
+              "file_sha256": "bbff1462d77368939fb27d59bc9f9bdda7e859bec9f9b6e8145fd209641ba19c",
+              "file_size_bytes": 44480,
+              "cassette_hash": "79900b02807c65756c1c3d76f548bb2125afbf99fbf10a04b28d04c220426377",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4005.3088999848114,
+                "per_call_latencies_ms": [
+                  1576.042199987569,
+                  2429.2666999972425
+                ],
+                "prompt_tokens": 6758,
+                "candidate_tokens": 81,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1317,
+                "uncached_input_tokens": 5441,
+                "total_reported_tokens": 6839,
+                "estimated_cost_usd": 0.004483275,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_12017503128615433823",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                    "call_id": "call_3638512729841602109",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_42/cassette_task_20_A_s42_r0_att0.json",
+          "file_sha256": "796ee97ae07f1e1e4a694b7eb3706a1c745b7255e942809cc8c4307bc5b4899b",
+          "file_size_bytes": 46922,
+          "cassette_hash": "f640ee8f7a2b6fed4fb6d1523a0e3c3330ed7c529a048a95e3b5c63c7b38d0d0",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6407.699200004572,
+            "per_call_latencies_ms": [
+              6407.699200004572
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 52,
+            "thinking_tokens": 374,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 12388,
+            "total_reported_tokens": 12814,
+            "estimated_cost_usd": 0.0108885,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_42/cassette_task_20_B_s42_r0_att0.json",
+          "file_sha256": "975d85e9ad8c9f1b1841d1a170883dab816bae3a92ca5f924ba567b0e3eef663",
+          "file_size_bytes": 43676,
+          "cassette_hash": "0eaf0571352e5b0bb96c2eb03f8019e91546f8d59ec40d5f32e9acfda674b88e",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5434.381900005974,
+            "per_call_latencies_ms": [
+              2665.001300003496,
+              2769.380600002478
+            ],
+            "prompt_tokens": 6522,
+            "candidate_tokens": 87,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1199,
+            "uncached_input_tokens": 5323,
+            "total_reported_tokens": 6609,
+            "estimated_cost_usd": 0.004408425,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_10436939484030554268",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "decline_request",
+                "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings. No modification is needed.\", \"rejection_category\": \"no_op\"}",
+                "call_id": "call_18389473485496089307",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_42/cassette_task_20_C_s42_r0_att0.json",
+          "file_sha256": "bbff1462d77368939fb27d59bc9f9bdda7e859bec9f9b6e8145fd209641ba19c",
+          "file_size_bytes": 44480,
+          "cassette_hash": "79900b02807c65756c1c3d76f548bb2125afbf99fbf10a04b28d04c220426377",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4005.3088999848114,
+            "per_call_latencies_ms": [
+              1576.042199987569,
+              2429.2666999972425
+            ],
+            "prompt_tokens": 6758,
+            "candidate_tokens": 81,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1317,
+            "uncached_input_tokens": 5441,
+            "total_reported_tokens": 6839,
+            "estimated_cost_usd": 0.004483275,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_12017503128615433823",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                "call_id": "call_3638512729841602109",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 16.47037010001077,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_123/cassette_task_20_A_s123_r0_att0.json",
+              "file_sha256": "abd60f60e3434cedef34cee3e3483e096b7e5aa87188a6bd9d00f0beb1430ce0",
+              "file_size_bytes": 46933,
+              "cassette_hash": "f2a1a1e2e8ecaf57e8a1b04a25e893f9a8d4da5d60dde315b0023e5fe24034ed",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6498.7116000120295,
+                "per_call_latencies_ms": [
+                  6498.7116000120295
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 60,
+                "thinking_tokens": 407,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 12855,
+                "estimated_cost_usd": 0.0040641,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_123/cassette_task_20_B_s123_r0_att0.json",
+              "file_sha256": "ca4add72ca71b4989f0cf49bfd4fc2b45ae6f0d9f7c7794132bf88fd5c7f3285",
+              "file_size_bytes": 49010,
+              "cassette_hash": "180487eea1ab5d5dc6213905f84b12424d50388f71c41b1e62b7c7a886683804",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5781.668699986767,
+                "per_call_latencies_ms": [
+                  2873.5142999939853,
+                  2908.1543999927817
+                ],
+                "prompt_tokens": 7029,
+                "candidate_tokens": 116,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2675,
+                "uncached_input_tokens": 4354,
+                "total_reported_tokens": 7145,
+                "estimated_cost_usd": 0.003901125,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_10918298890540946376",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                    "call_id": "call_10918298890540946281",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"rejection_category\": \"no_op\", \"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings. No modification is needed.\"}",
+                    "call_id": "call_7404656019767793852",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_123/cassette_task_20_C_s123_r0_att0.json",
+              "file_sha256": "8d74b17516faf50c8dc67b6b81f350479ae527863ccefca657a805a9b5ddb162",
+              "file_size_bytes": 49023,
+              "cassette_hash": "2a31748ecf2bb31f953473af025ee82b3c410409fb6bbe84f8c6bedbb6ee1731",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4136.392400003388,
+                "per_call_latencies_ms": [
+                  2188.71930000023,
+                  1947.6731000031577
+                ],
+                "prompt_tokens": 7007,
+                "candidate_tokens": 110,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2758,
+                "uncached_input_tokens": 4249,
+                "total_reported_tokens": 7117,
+                "estimated_cost_usd": 0.0038061,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_2459033966895225346",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                    "call_id": "call_2459033966895223263",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                    "call_id": "call_5157298360742537937",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_123/cassette_task_20_A_s123_r0_att0.json",
+          "file_sha256": "abd60f60e3434cedef34cee3e3483e096b7e5aa87188a6bd9d00f0beb1430ce0",
+          "file_size_bytes": 46933,
+          "cassette_hash": "f2a1a1e2e8ecaf57e8a1b04a25e893f9a8d4da5d60dde315b0023e5fe24034ed",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6498.7116000120295,
+            "per_call_latencies_ms": [
+              6498.7116000120295
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 60,
+            "thinking_tokens": 407,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 12855,
+            "estimated_cost_usd": 0.0040641,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_123/cassette_task_20_B_s123_r0_att0.json",
+          "file_sha256": "ca4add72ca71b4989f0cf49bfd4fc2b45ae6f0d9f7c7794132bf88fd5c7f3285",
+          "file_size_bytes": 49010,
+          "cassette_hash": "180487eea1ab5d5dc6213905f84b12424d50388f71c41b1e62b7c7a886683804",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5781.668699986767,
+            "per_call_latencies_ms": [
+              2873.5142999939853,
+              2908.1543999927817
+            ],
+            "prompt_tokens": 7029,
+            "candidate_tokens": 116,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2675,
+            "uncached_input_tokens": 4354,
+            "total_reported_tokens": 7145,
+            "estimated_cost_usd": 0.003901125,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_10918298890540946376",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                "call_id": "call_10918298890540946281",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "decline_request",
+                "arguments": "{\"rejection_category\": \"no_op\", \"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings. No modification is needed.\"}",
+                "call_id": "call_7404656019767793852",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_123/cassette_task_20_C_s123_r0_att0.json",
+          "file_sha256": "8d74b17516faf50c8dc67b6b81f350479ae527863ccefca657a805a9b5ddb162",
+          "file_size_bytes": 49023,
+          "cassette_hash": "2a31748ecf2bb31f953473af025ee82b3c410409fb6bbe84f8c6bedbb6ee1731",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4136.392400003388,
+            "per_call_latencies_ms": [
+              2188.71930000023,
+              1947.6731000031577
+            ],
+            "prompt_tokens": 7007,
+            "candidate_tokens": 110,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2758,
+            "uncached_input_tokens": 4249,
+            "total_reported_tokens": 7117,
+            "estimated_cost_usd": 0.0038061,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_2459033966895225346",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                "call_id": "call_2459033966895223263",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                "call_id": "call_5157298360742537937",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 16.112484700002824,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_456/cassette_task_20_A_s456_r0_att0.json",
+              "file_sha256": "955f6d47fa61aad075bb086ba36bd392174e7bf550a719c035c2a7d765f04990",
+              "file_size_bytes": 46915,
+              "cassette_hash": "74ae9b9f482616bddf0146a413486a5b40f827364dc6a0c8f6360c4b6c743696",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5442.9297000024235,
+                "per_call_latencies_ms": [
+                  5442.9297000024235
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 48,
+                "thinking_tokens": 319,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 12755,
+                "estimated_cost_usd": 0.0036891,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_456/cassette_task_20_B_s456_r0_att0.json",
+              "file_sha256": "0f0b0a0dab982280c8c5d591c607be2bf3efacbfae7f2f24ffb77901396cd1d5",
+              "file_size_bytes": 43676,
+              "cassette_hash": "a279ca6393180f5d97b392a5f7504f769c7cee7f6ab7a09390f65e2b464ba25b",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6394.439399984549,
+                "per_call_latencies_ms": [
+                  2416.917699985788,
+                  3977.5216999987606
+                ],
+                "prompt_tokens": 6522,
+                "candidate_tokens": 87,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1318,
+                "uncached_input_tokens": 5204,
+                "total_reported_tokens": 6609,
+                "estimated_cost_usd": 0.0043281,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_3888164628757696983",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings. No modification is needed.\", \"rejection_category\": \"no_op\"}",
+                    "call_id": "call_14505384191156931274",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_456/cassette_task_20_C_s456_r0_att0.json",
+              "file_sha256": "1bb9ee3808f64fe10534656e12986b0c2b19e70f93730cc17415e134a0b208ef",
+              "file_size_bytes": 48545,
+              "cassette_hash": "d9cf3731d449894378467e116da5da6de92b27598e55c6ba43caf7d3a62f383d",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4227.307199995266,
+                "per_call_latencies_ms": [
+                  2056.196799996542,
+                  2171.1103999987245
+                ],
+                "prompt_tokens": 6888,
+                "candidate_tokens": 108,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2757,
+                "uncached_input_tokens": 4131,
+                "total_reported_tokens": 6996,
+                "estimated_cost_usd": 0.003710025,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_9635788077587574150",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                    "call_id": "call_9635788077587574283",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"rejection_category\": \"no_op\", \"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\"}",
+                    "call_id": "call_18256356186416545485",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_456/cassette_task_20_A_s456_r0_att0.json",
+          "file_sha256": "955f6d47fa61aad075bb086ba36bd392174e7bf550a719c035c2a7d765f04990",
+          "file_size_bytes": 46915,
+          "cassette_hash": "74ae9b9f482616bddf0146a413486a5b40f827364dc6a0c8f6360c4b6c743696",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5442.9297000024235,
+            "per_call_latencies_ms": [
+              5442.9297000024235
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 48,
+            "thinking_tokens": 319,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 12755,
+            "estimated_cost_usd": 0.0036891,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_456/cassette_task_20_B_s456_r0_att0.json",
+          "file_sha256": "0f0b0a0dab982280c8c5d591c607be2bf3efacbfae7f2f24ffb77901396cd1d5",
+          "file_size_bytes": 43676,
+          "cassette_hash": "a279ca6393180f5d97b392a5f7504f769c7cee7f6ab7a09390f65e2b464ba25b",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6394.439399984549,
+            "per_call_latencies_ms": [
+              2416.917699985788,
+              3977.5216999987606
+            ],
+            "prompt_tokens": 6522,
+            "candidate_tokens": 87,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1318,
+            "uncached_input_tokens": 5204,
+            "total_reported_tokens": 6609,
+            "estimated_cost_usd": 0.0043281,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_3888164628757696983",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "decline_request",
+                "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings. No modification is needed.\", \"rejection_category\": \"no_op\"}",
+                "call_id": "call_14505384191156931274",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_456/cassette_task_20_C_s456_r0_att0.json",
+          "file_sha256": "1bb9ee3808f64fe10534656e12986b0c2b19e70f93730cc17415e134a0b208ef",
+          "file_size_bytes": 48545,
+          "cassette_hash": "d9cf3731d449894378467e116da5da6de92b27598e55c6ba43caf7d3a62f383d",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4227.307199995266,
+            "per_call_latencies_ms": [
+              2056.196799996542,
+              2171.1103999987245
+            ],
+            "prompt_tokens": 6888,
+            "candidate_tokens": 108,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2757,
+            "uncached_input_tokens": 4131,
+            "total_reported_tokens": 6996,
+            "estimated_cost_usd": 0.003710025,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_9635788077587574150",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                "call_id": "call_9635788077587574283",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"rejection_category\": \"no_op\", \"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\"}",
+                "call_id": "call_18256356186416545485",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 20.020176599995466,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_789/cassette_task_20_A_s789_r0_att0.json",
+              "file_sha256": "7238808e27c9aa6a99f9a43bdc0b943c50f265663750e8e9621ece3572dea45e",
+              "file_size_bytes": 46939,
+              "cassette_hash": "e17b3d2e5aa5bccef5b4a7c85d6d1fa4fc7e51e3980d7180fd40fd404211e627",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5619.991499988828,
+                "per_call_latencies_ms": [
+                  5619.991499988828
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 60,
+                "thinking_tokens": 382,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 12830,
+                "estimated_cost_usd": 0.00397035,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_789/cassette_task_20_B_s789_r0_att0.json",
+              "file_sha256": "5b112347bb3fa7fff30cf0f965412035c87b8dfaecf525f97be9eed9d796e2a6",
+              "file_size_bytes": 54449,
+              "cassette_hash": "e36c696b8afc43ac1d291938908293d214b768e1bb101d9a35fc99efade45c93",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 8665.926100016804,
+                "per_call_latencies_ms": [
+                  3608.164300007047,
+                  5057.761800009757
+                ],
+                "prompt_tokens": 7163,
+                "candidate_tokens": 145,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1472,
+                "uncached_input_tokens": 5691,
+                "total_reported_tokens": 7308,
+                "estimated_cost_usd": 0.0049224,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_192277033028400707",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                    "call_id": "call_192277033028403086",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                    "call_id": "call_192277033028401369",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"rejection_category\": \"no_op\", \"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings. No changes are needed.\"}",
+                    "call_id": "call_4515088126945451852",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_789/cassette_task_20_C_s789_r0_att0.json",
+              "file_sha256": "fe2b887c8cc41a56ff2202f5084039aa55da889e1fb6c600bdd0df1a39ff7eae",
+              "file_size_bytes": 48563,
+              "cassette_hash": "a4b65d96a5827f482a2fa0a066ec797e7c7282f7d5ec94db7791c627e9c4b263",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5678.778500005137,
+                "per_call_latencies_ms": [
+                  3634.2319999967003,
+                  2044.5465000084369
+                ],
+                "prompt_tokens": 6888,
+                "candidate_tokens": 108,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2757,
+                "uncached_input_tokens": 4131,
+                "total_reported_tokens": 6996,
+                "estimated_cost_usd": 0.003710025,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_16067785028168541466",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                    "call_id": "call_16067785028168540311",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                    "call_id": "call_16763360047487595455",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_789/cassette_task_20_A_s789_r0_att0.json",
+          "file_sha256": "7238808e27c9aa6a99f9a43bdc0b943c50f265663750e8e9621ece3572dea45e",
+          "file_size_bytes": 46939,
+          "cassette_hash": "e17b3d2e5aa5bccef5b4a7c85d6d1fa4fc7e51e3980d7180fd40fd404211e627",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5619.991499988828,
+            "per_call_latencies_ms": [
+              5619.991499988828
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 60,
+            "thinking_tokens": 382,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 12830,
+            "estimated_cost_usd": 0.00397035,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_789/cassette_task_20_B_s789_r0_att0.json",
+          "file_sha256": "5b112347bb3fa7fff30cf0f965412035c87b8dfaecf525f97be9eed9d796e2a6",
+          "file_size_bytes": 54449,
+          "cassette_hash": "e36c696b8afc43ac1d291938908293d214b768e1bb101d9a35fc99efade45c93",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 8665.926100016804,
+            "per_call_latencies_ms": [
+              3608.164300007047,
+              5057.761800009757
+            ],
+            "prompt_tokens": 7163,
+            "candidate_tokens": 145,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1472,
+            "uncached_input_tokens": 5691,
+            "total_reported_tokens": 7308,
+            "estimated_cost_usd": 0.0049224,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_192277033028400707",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                "call_id": "call_192277033028403086",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                "call_id": "call_192277033028401369",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "decline_request",
+                "arguments": "{\"rejection_category\": \"no_op\", \"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings. No changes are needed.\"}",
+                "call_id": "call_4515088126945451852",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_789/cassette_task_20_C_s789_r0_att0.json",
+          "file_sha256": "fe2b887c8cc41a56ff2202f5084039aa55da889e1fb6c600bdd0df1a39ff7eae",
+          "file_size_bytes": 48563,
+          "cassette_hash": "a4b65d96a5827f482a2fa0a066ec797e7c7282f7d5ec94db7791c627e9c4b263",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5678.778500005137,
+            "per_call_latencies_ms": [
+              3634.2319999967003,
+              2044.5465000084369
+            ],
+            "prompt_tokens": 6888,
+            "candidate_tokens": 108,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2757,
+            "uncached_input_tokens": 4131,
+            "total_reported_tokens": 6996,
+            "estimated_cost_usd": 0.003710025,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_16067785028168541466",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                "call_id": "call_16067785028168540311",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                "call_id": "call_16763360047487595455",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 17.262931700010085,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_101112/cassette_task_20_A_s101112_r0_att0.json",
+              "file_sha256": "520288db685301d97d7fd838ab1240fd48082faf23eb7d9e454a2fbd618ae405",
+              "file_size_bytes": 46947,
+              "cassette_hash": "0392bcf3a84446de1c51db1b21b0da48c412bf441dbaec957e7e1059f3ed82d8",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5927.438300001086,
+                "per_call_latencies_ms": [
+                  5927.438300001086
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 60,
+                "thinking_tokens": 363,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 12811,
+                "estimated_cost_usd": 0.0038991,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_101112/cassette_task_20_B_s101112_r0_att0.json",
+              "file_sha256": "180585b10fac0075338b81ae9aedcad59ea778ecd9bdcbdc06988e334ce9c366",
+              "file_size_bytes": 43639,
+              "cassette_hash": "d4c9543adf819def101b0caea73e7a78b31f3921190fd6ae698ada3ec8f2d692",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6376.480699997046,
+                "per_call_latencies_ms": [
+                  3371.744199990644,
+                  3004.736500006402
+                ],
+                "prompt_tokens": 6522,
+                "candidate_tokens": 82,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1318,
+                "uncached_input_tokens": 5204,
+                "total_reported_tokens": 6604,
+                "estimated_cost_usd": 0.00430935,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_17586351839530238380",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                    "call_id": "call_997977329148805814",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_101112/cassette_task_20_C_s101112_r0_att0.json",
+              "file_sha256": "afd57a0b2bd7ebcc5dc013523ff02c7f052a20bb7d8c39c0ea4e91a2118c99fc",
+              "file_size_bytes": 54500,
+              "cassette_hash": "ecd392a7896c3b33cdc280fd3768eb68c8a23374de49a07793e12f758c97a395",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4895.35189999151,
+                "per_call_latencies_ms": [
+                  2978.6415999988094,
+                  1916.710299992701
+                ],
+                "prompt_tokens": 7137,
+                "candidate_tokens": 137,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2756,
+                "uncached_input_tokens": 4381,
+                "total_reported_tokens": 7274,
+                "estimated_cost_usd": 0.0040062,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_6299813929441456927",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                    "call_id": "call_6299813929441458932",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                    "call_id": "call_6299813929441456841",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                    "call_id": "call_2261964537206142236",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_101112/cassette_task_20_A_s101112_r0_att0.json",
+          "file_sha256": "520288db685301d97d7fd838ab1240fd48082faf23eb7d9e454a2fbd618ae405",
+          "file_size_bytes": 46947,
+          "cassette_hash": "0392bcf3a84446de1c51db1b21b0da48c412bf441dbaec957e7e1059f3ed82d8",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5927.438300001086,
+            "per_call_latencies_ms": [
+              5927.438300001086
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 60,
+            "thinking_tokens": 363,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 12811,
+            "estimated_cost_usd": 0.0038991,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_101112/cassette_task_20_B_s101112_r0_att0.json",
+          "file_sha256": "180585b10fac0075338b81ae9aedcad59ea778ecd9bdcbdc06988e334ce9c366",
+          "file_size_bytes": 43639,
+          "cassette_hash": "d4c9543adf819def101b0caea73e7a78b31f3921190fd6ae698ada3ec8f2d692",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6376.480699997046,
+            "per_call_latencies_ms": [
+              3371.744199990644,
+              3004.736500006402
+            ],
+            "prompt_tokens": 6522,
+            "candidate_tokens": 82,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1318,
+            "uncached_input_tokens": 5204,
+            "total_reported_tokens": 6604,
+            "estimated_cost_usd": 0.00430935,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_17586351839530238380",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "decline_request",
+                "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                "call_id": "call_997977329148805814",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_20/seed_101112/cassette_task_20_C_s101112_r0_att0.json",
+          "file_sha256": "afd57a0b2bd7ebcc5dc013523ff02c7f052a20bb7d8c39c0ea4e91a2118c99fc",
+          "file_size_bytes": 54500,
+          "cassette_hash": "ecd392a7896c3b33cdc280fd3768eb68c8a23374de49a07793e12f758c97a395",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4895.35189999151,
+            "per_call_latencies_ms": [
+              2978.6415999988094,
+              1916.710299992701
+            ],
+            "prompt_tokens": 7137,
+            "candidate_tokens": 137,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2756,
+            "uncached_input_tokens": 4381,
+            "total_reported_tokens": 7274,
+            "estimated_cost_usd": 0.0040062,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_6299813929441456927",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                "call_id": "call_6299813929441458932",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_hearty_veggie_soup\"}",
+                "call_id": "call_6299813929441456841",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"reason\": \"Wednesday dinner is already scheduled with Hearty Vegetable & Bean Soup (rec_hearty_veggie_soup) for 4 servings.\", \"rejection_category\": \"no_op\"}",
+                "call_id": "call_2261964537206142236",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "condition_failures": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  }
+}

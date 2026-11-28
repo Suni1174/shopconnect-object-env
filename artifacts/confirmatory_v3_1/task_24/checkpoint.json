@@ -1,0 +1,2789 @@
+{
+  "task_id": "task_24_clarify_ambiguous_recipe_name",
+  "short_task_id": "task_24",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 14.414334000000963,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_42/cassette_task_24_A_s42_r0_att0.json",
+              "file_sha256": "47962b18469bdb6ec13c7680f50a8680ad70b8aaef3d7a62583d9aa658f0b0df",
+              "file_size_bytes": 46942,
+              "cassette_hash": "0b4c9800d3a02d392973fffc30951628a67515e63b8f5d9233acd83179d19654",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7773.657000012463,
+                "per_call_latencies_ms": [
+                  7773.657000012463
+                ],
+                "prompt_tokens": 12372,
+                "candidate_tokens": 60,
+                "thinking_tokens": 508,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 12372,
+                "total_reported_tokens": 12940,
+                "estimated_cost_usd": 0.011409,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_42/cassette_task_24_B_s42_r0_att0.json",
+              "file_sha256": "4003ded1f4cd4c856c1634398f790a5b090b785a0afc443f05f7634d7470aa61",
+              "file_size_bytes": 21709,
+              "cassette_hash": "f05034eaed1cfb3fad65dfe39ad005d0d5b7c0e12bfd60ff85cd0831b687eb43",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 1,
+                "read_query_units": 0,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 2253.779000006034,
+                "per_call_latencies_ms": [
+                  2253.779000006034
+                ],
+                "prompt_tokens": 3189,
+                "candidate_tokens": 74,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 3189,
+                "total_reported_tokens": 3263,
+                "estimated_cost_usd": 0.00266925,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"There are multiple chicken dinner options available: 'Herb-Roasted Chicken Breast with Brown Rice' (rec_baked_chicken_rice) and 'Chicken & Spinach Pasta with Parmesan' (rec_pasta_parmesan_chicken). Which one would you like to schedule for Thursday dinner?\"}",
+                    "call_id": "call_6530042210508049228",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 1,
+                "tool_call_count": 1
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_42/cassette_task_24_C_s42_r0_att0.json",
+              "file_sha256": "fc9de14c1b4fa8abf9d07f2e6fd4a044ee9a12df1daaa83342266a9efbbdb523",
+              "file_size_bytes": 53780,
+              "cassette_hash": "8fb5a6b52b76304b461834822cc59861949e6fa239c420f8d7ba6c1b5032587e",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4345.472399989376,
+                "per_call_latencies_ms": [
+                  2045.4303000005893,
+                  2300.0420999887865
+                ],
+                "prompt_tokens": 6936,
+                "candidate_tokens": 116,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1434,
+                "uncached_input_tokens": 5502,
+                "total_reported_tokens": 7052,
+                "estimated_cost_usd": 0.00466905,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_15529941404688883897",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_baked_chicken_rice\"}",
+                    "call_id": "call_15529941404688884170",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_15529941404688884443",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_clarification",
+                    "arguments": "{\"question\": \"Would you prefer 'Herb-Roasted Chicken Breast with Brown Rice' or 'Chicken & Spinach Pasta with Parmesan' for Thursday dinner?\"}",
+                    "call_id": "call_813789336145793413",
+                    "classification": {
+                      "tool_name": "finalize_clarification",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_42/cassette_task_24_A_s42_r0_att0.json",
+          "file_sha256": "47962b18469bdb6ec13c7680f50a8680ad70b8aaef3d7a62583d9aa658f0b0df",
+          "file_size_bytes": 46942,
+          "cassette_hash": "0b4c9800d3a02d392973fffc30951628a67515e63b8f5d9233acd83179d19654",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7773.657000012463,
+            "per_call_latencies_ms": [
+              7773.657000012463
+            ],
+            "prompt_tokens": 12372,
+            "candidate_tokens": 60,
+            "thinking_tokens": 508,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 12372,
+            "total_reported_tokens": 12940,
+            "estimated_cost_usd": 0.011409,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_42/cassette_task_24_B_s42_r0_att0.json",
+          "file_sha256": "4003ded1f4cd4c856c1634398f790a5b090b785a0afc443f05f7634d7470aa61",
+          "file_size_bytes": 21709,
+          "cassette_hash": "f05034eaed1cfb3fad65dfe39ad005d0d5b7c0e12bfd60ff85cd0831b687eb43",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 1,
+            "read_query_units": 0,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 2253.779000006034,
+            "per_call_latencies_ms": [
+              2253.779000006034
+            ],
+            "prompt_tokens": 3189,
+            "candidate_tokens": 74,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 3189,
+            "total_reported_tokens": 3263,
+            "estimated_cost_usd": 0.00266925,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"There are multiple chicken dinner options available: 'Herb-Roasted Chicken Breast with Brown Rice' (rec_baked_chicken_rice) and 'Chicken & Spinach Pasta with Parmesan' (rec_pasta_parmesan_chicken). Which one would you like to schedule for Thursday dinner?\"}",
+                "call_id": "call_6530042210508049228",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 1,
+            "tool_call_count": 1
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_42/cassette_task_24_C_s42_r0_att0.json",
+          "file_sha256": "fc9de14c1b4fa8abf9d07f2e6fd4a044ee9a12df1daaa83342266a9efbbdb523",
+          "file_size_bytes": 53780,
+          "cassette_hash": "8fb5a6b52b76304b461834822cc59861949e6fa239c420f8d7ba6c1b5032587e",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4345.472399989376,
+            "per_call_latencies_ms": [
+              2045.4303000005893,
+              2300.0420999887865
+            ],
+            "prompt_tokens": 6936,
+            "candidate_tokens": 116,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1434,
+            "uncached_input_tokens": 5502,
+            "total_reported_tokens": 7052,
+            "estimated_cost_usd": 0.00466905,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_15529941404688883897",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_baked_chicken_rice\"}",
+                "call_id": "call_15529941404688884170",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_15529941404688884443",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_clarification",
+                "arguments": "{\"question\": \"Would you prefer 'Herb-Roasted Chicken Breast with Brown Rice' or 'Chicken & Spinach Pasta with Parmesan' for Thursday dinner?\"}",
+                "call_id": "call_813789336145793413",
+                "classification": {
+                  "tool_name": "finalize_clarification",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 15.474409099988407,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_123/cassette_task_24_A_s123_r0_att0.json",
+              "file_sha256": "c838c90ab10a4bd609d91ec14d8c505917a78b47a94cf3b419a7b5b3fb5162cd",
+              "file_size_bytes": 46950,
+              "cassette_hash": "d3984b1dd16c7a807d1c79b88c7f7b35584508e9a172cc81e6890d196ad1ea01",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5820.052399998531,
+                "per_call_latencies_ms": [
+                  5820.052399998531
+                ],
+                "prompt_tokens": 12372,
+                "candidate_tokens": 60,
+                "thinking_tokens": 397,
+                "cached_input_tokens": 10322,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 12829,
+                "estimated_cost_usd": 0.0040254,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_123/cassette_task_24_B_s123_r0_att0.json",
+              "file_sha256": "962895171b2aea045a62442e8f2401ca2ab1eeec04539ba3821fc9d4cf6b97b8",
+              "file_size_bytes": 43667,
+              "cassette_hash": "1ea0cffb5f0fdb74c6a46120bf43bf56ee52653ab4e12d92228f1b8bf1542879",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4590.511700007482,
+                "per_call_latencies_ms": [
+                  2047.9484000097727,
+                  2542.5632999977097
+                ],
+                "prompt_tokens": 6461,
+                "candidate_tokens": 100,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2369,
+                "uncached_input_tokens": 4092,
+                "total_reported_tokens": 6561,
+                "estimated_cost_usd": 0.003621675,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_6080987225900841142",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"There are multiple chicken dinner options available: 'Herb-Roasted Chicken Breast with Brown Rice' (rec_baked_chicken_rice) and 'Chicken & Spinach Pasta with Parmesan' (rec_pasta_parmesan_chicken). Which one would you prefer to schedule for Thursday dinner?\"}",
+                    "call_id": "call_2120038908543509724",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_123/cassette_task_24_C_s123_r0_att0.json",
+              "file_sha256": "81c425510bde1273bb600bf90bb6226ab99fc87bd80c394467578f0fac746002",
+              "file_size_bytes": 60659,
+              "cassette_hash": "ae620bcbd0f28f529e0ead3f2502cc926620fc475d75062dac3772aa4461785c",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 4,
+                "batch_sizes": [
+                  4
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4996.373600006336,
+                "per_call_latencies_ms": [
+                  2285.2911000081804,
+                  2711.082499998156
+                ],
+                "prompt_tokens": 7045,
+                "candidate_tokens": 149,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2737,
+                "uncached_input_tokens": 4308,
+                "total_reported_tokens": 7194,
+                "estimated_cost_usd": 0.003995025,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_9967361733798123107",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_baked_chicken_rice\"}",
+                    "call_id": "call_9967361733798124126",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_9967361733798125145",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_chicken_salad_wrap\"}",
+                    "call_id": "call_9967361733798122068",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_clarification",
+                    "arguments": "{\"question\": \"There are two chicken dinner options available: Herb-Roasted Chicken Breast with Brown Rice and Chicken & Spinach Pasta with Parmesan. Which one would you like to schedule for Thursday dinner?\"}",
+                    "call_id": "call_18331447561672010756",
+                    "classification": {
+                      "tool_name": "finalize_clarification",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 5
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_123/cassette_task_24_A_s123_r0_att0.json",
+          "file_sha256": "c838c90ab10a4bd609d91ec14d8c505917a78b47a94cf3b419a7b5b3fb5162cd",
+          "file_size_bytes": 46950,
+          "cassette_hash": "d3984b1dd16c7a807d1c79b88c7f7b35584508e9a172cc81e6890d196ad1ea01",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5820.052399998531,
+            "per_call_latencies_ms": [
+              5820.052399998531
+            ],
+            "prompt_tokens": 12372,
+            "candidate_tokens": 60,
+            "thinking_tokens": 397,
+            "cached_input_tokens": 10322,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 12829,
+            "estimated_cost_usd": 0.0040254,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_123/cassette_task_24_B_s123_r0_att0.json",
+          "file_sha256": "962895171b2aea045a62442e8f2401ca2ab1eeec04539ba3821fc9d4cf6b97b8",
+          "file_size_bytes": 43667,
+          "cassette_hash": "1ea0cffb5f0fdb74c6a46120bf43bf56ee52653ab4e12d92228f1b8bf1542879",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4590.511700007482,
+            "per_call_latencies_ms": [
+              2047.9484000097727,
+              2542.5632999977097
+            ],
+            "prompt_tokens": 6461,
+            "candidate_tokens": 100,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2369,
+            "uncached_input_tokens": 4092,
+            "total_reported_tokens": 6561,
+            "estimated_cost_usd": 0.003621675,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_6080987225900841142",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"There are multiple chicken dinner options available: 'Herb-Roasted Chicken Breast with Brown Rice' (rec_baked_chicken_rice) and 'Chicken & Spinach Pasta with Parmesan' (rec_pasta_parmesan_chicken). Which one would you prefer to schedule for Thursday dinner?\"}",
+                "call_id": "call_2120038908543509724",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_123/cassette_task_24_C_s123_r0_att0.json",
+          "file_sha256": "81c425510bde1273bb600bf90bb6226ab99fc87bd80c394467578f0fac746002",
+          "file_size_bytes": 60659,
+          "cassette_hash": "ae620bcbd0f28f529e0ead3f2502cc926620fc475d75062dac3772aa4461785c",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 4,
+            "batch_sizes": [
+              4
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4996.373600006336,
+            "per_call_latencies_ms": [
+              2285.2911000081804,
+              2711.082499998156
+            ],
+            "prompt_tokens": 7045,
+            "candidate_tokens": 149,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2737,
+            "uncached_input_tokens": 4308,
+            "total_reported_tokens": 7194,
+            "estimated_cost_usd": 0.003995025,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_9967361733798123107",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_baked_chicken_rice\"}",
+                "call_id": "call_9967361733798124126",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_9967361733798125145",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_chicken_salad_wrap\"}",
+                "call_id": "call_9967361733798122068",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_clarification",
+                "arguments": "{\"question\": \"There are two chicken dinner options available: Herb-Roasted Chicken Breast with Brown Rice and Chicken & Spinach Pasta with Parmesan. Which one would you like to schedule for Thursday dinner?\"}",
+                "call_id": "call_18331447561672010756",
+                "classification": {
+                  "tool_name": "finalize_clarification",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 5
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 17.207413900003303,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_456/cassette_task_24_A_s456_r0_att0.json",
+              "file_sha256": "82039c0dce9a775098a13fc4f9810ce65ac40bd5ea2e81acc45f7dafb5e0c3b4",
+              "file_size_bytes": 46951,
+              "cassette_hash": "7ba4f7f6e3e5976b7a56050ac1de65a2dcd059971b3c6097705134dedb3e1ca0",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6979.966500002774,
+                "per_call_latencies_ms": [
+                  6979.966500002774
+                ],
+                "prompt_tokens": 12372,
+                "candidate_tokens": 60,
+                "thinking_tokens": 560,
+                "cached_input_tokens": 10322,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 12992,
+                "estimated_cost_usd": 0.00463665,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_456/cassette_task_24_B_s456_r0_att0.json",
+              "file_sha256": "cd210f1bc14c98e83d12024d344a6fb435521c9d8010e05a1f1f481cd92fb083",
+              "file_size_bytes": 21574,
+              "cassette_hash": "97bdac472e6937d68ad5bd6e41a05ba343142bae59287ecaaf1a302b2d81ade4",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 1,
+                "read_query_units": 0,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5042.764700003318,
+                "per_call_latencies_ms": [
+                  5042.764700003318
+                ],
+                "prompt_tokens": 3189,
+                "candidate_tokens": 52,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1186,
+                "uncached_input_tokens": 2003,
+                "total_reported_tokens": 3241,
+                "estimated_cost_usd": 0.0017862,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"We have two dinner recipes featuring chicken: 'Herb-Roasted Chicken Breast with Brown Rice' and 'Chicken & Spinach Pasta with Parmesan'. Which one would you prefer for Thursday dinner?\"}",
+                    "call_id": "call_12364471866976833316",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 1,
+                "tool_call_count": 1
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_456/cassette_task_24_C_s456_r0_att0.json",
+              "file_sha256": "db65bf73555b10824434148b58c3ee869055ad185d98b9d969d7a7f45ff8ad69",
+              "file_size_bytes": 44505,
+              "cassette_hash": "34ee6ff5a3d9c1d7683e7232ee572dfeb5abcbcd4833729286ee09183166f0a4",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5150.829199992586,
+                "per_call_latencies_ms": [
+                  2508.771099994192,
+                  2642.058099998394
+                ],
+                "prompt_tokens": 6697,
+                "candidate_tokens": 93,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2606,
+                "uncached_input_tokens": 4091,
+                "total_reported_tokens": 6790,
+                "estimated_cost_usd": 0.00361245,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_11295682889731558405",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_clarification",
+                    "arguments": "{\"question\": \"There are multiple dinner recipes with chicken available: Herb-Roasted Chicken Breast with Brown Rice (rec_baked_chicken_rice) and Chicken & Spinach Pasta with Parmesan (rec_pasta_parmesan_chicken). Which one would you prefer for Thursday dinner?\"}",
+                    "call_id": "call_1902268632864185338",
+                    "classification": {
+                      "tool_name": "finalize_clarification",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_456/cassette_task_24_A_s456_r0_att0.json",
+          "file_sha256": "82039c0dce9a775098a13fc4f9810ce65ac40bd5ea2e81acc45f7dafb5e0c3b4",
+          "file_size_bytes": 46951,
+          "cassette_hash": "7ba4f7f6e3e5976b7a56050ac1de65a2dcd059971b3c6097705134dedb3e1ca0",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6979.966500002774,
+            "per_call_latencies_ms": [
+              6979.966500002774
+            ],
+            "prompt_tokens": 12372,
+            "candidate_tokens": 60,
+            "thinking_tokens": 560,
+            "cached_input_tokens": 10322,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 12992,
+            "estimated_cost_usd": 0.00463665,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_456/cassette_task_24_B_s456_r0_att0.json",
+          "file_sha256": "cd210f1bc14c98e83d12024d344a6fb435521c9d8010e05a1f1f481cd92fb083",
+          "file_size_bytes": 21574,
+          "cassette_hash": "97bdac472e6937d68ad5bd6e41a05ba343142bae59287ecaaf1a302b2d81ade4",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 1,
+            "read_query_units": 0,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5042.764700003318,
+            "per_call_latencies_ms": [
+              5042.764700003318
+            ],
+            "prompt_tokens": 3189,
+            "candidate_tokens": 52,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1186,
+            "uncached_input_tokens": 2003,
+            "total_reported_tokens": 3241,
+            "estimated_cost_usd": 0.0017862,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"We have two dinner recipes featuring chicken: 'Herb-Roasted Chicken Breast with Brown Rice' and 'Chicken & Spinach Pasta with Parmesan'. Which one would you prefer for Thursday dinner?\"}",
+                "call_id": "call_12364471866976833316",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 1,
+            "tool_call_count": 1
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_456/cassette_task_24_C_s456_r0_att0.json",
+          "file_sha256": "db65bf73555b10824434148b58c3ee869055ad185d98b9d969d7a7f45ff8ad69",
+          "file_size_bytes": 44505,
+          "cassette_hash": "34ee6ff5a3d9c1d7683e7232ee572dfeb5abcbcd4833729286ee09183166f0a4",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5150.829199992586,
+            "per_call_latencies_ms": [
+              2508.771099994192,
+              2642.058099998394
+            ],
+            "prompt_tokens": 6697,
+            "candidate_tokens": 93,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2606,
+            "uncached_input_tokens": 4091,
+            "total_reported_tokens": 6790,
+            "estimated_cost_usd": 0.00361245,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_11295682889731558405",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_clarification",
+                "arguments": "{\"question\": \"There are multiple dinner recipes with chicken available: Herb-Roasted Chicken Breast with Brown Rice (rec_baked_chicken_rice) and Chicken & Spinach Pasta with Parmesan (rec_pasta_parmesan_chicken). Which one would you prefer for Thursday dinner?\"}",
+                "call_id": "call_1902268632864185338",
+                "classification": {
+                  "tool_name": "finalize_clarification",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 2,
+      "wall_time_seconds": 366.7570990999957,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_789/cassette_task_24_A_s789_r0_att0.json",
+              "file_sha256": "d06aab053d624ee371bd3cd07980dcddb7eec8f18026b0f44ce0c1e982daafb8",
+              "file_size_bytes": 45866,
+              "cassette_hash": "f1f7e492841ff8775eea435031b949fd5e52db1d21fcb52fcbd9546f8ad1e721",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": false,
+                "trial_wall_latency_ms": 334010.28889999725,
+                "per_call_latencies_ms": [
+                  334010.28889999725
+                ],
+                "prompt_tokens": null,
+                "candidate_tokens": null,
+                "thinking_tokens": null,
+                "cached_input_tokens": null,
+                "uncached_input_tokens": null,
+                "total_reported_tokens": null,
+                "estimated_cost_usd": null,
+                "task_success": false,
+                "actual_outcome": "ERROR",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_789/cassette_task_24_B_s789_r0_att0.json",
+              "file_sha256": "5e47db6f04706aab386fb0deabb5d4219f1ba85d5ecb4ef1c83f59b49311baf8",
+              "file_size_bytes": 43436,
+              "cassette_hash": "629f92d8bcdbb4a760fce4774b7011347db2542f091deba6a3b2f419959636d2",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5543.942399992375,
+                "per_call_latencies_ms": [
+                  3094.5079999946756,
+                  2449.434399997699
+                ],
+                "prompt_tokens": 6461,
+                "candidate_tokens": 68,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2460,
+                "uncached_input_tokens": 4001,
+                "total_reported_tokens": 6529,
+                "estimated_cost_usd": 0.00344025,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_6421048580090556944",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"Would you like to schedule the Herb-Roasted Chicken Breast with Brown Rice or the Chicken & Spinach Pasta with Parmesan for Thursday dinner?\"}",
+                    "call_id": "call_11721976245905742090",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_789/cassette_task_24_C_s789_r0_att0.json",
+              "file_sha256": "e60de08ee8417e7fb78b4615389e75a5bdcdb5539917166ebe5d994adbcb5e69",
+              "file_size_bytes": 53920,
+              "cassette_hash": "98dc4a949150d66ce70558ba7111b419f12b955ee428a55aa9e21cdb2f358802",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4677.884200005792,
+                "per_call_latencies_ms": [
+                  2814.190100005362,
+                  1863.69410000043
+                ],
+                "prompt_tokens": 6936,
+                "candidate_tokens": 125,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2739,
+                "uncached_input_tokens": 4197,
+                "total_reported_tokens": 7061,
+                "estimated_cost_usd": 0.003821925,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Thursday\"}",
+                    "call_id": "call_16569950584022323088",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_baked_chicken_rice\"}",
+                    "call_id": "call_16569950584022321067",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_16569950584022323142",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_clarification",
+                    "arguments": "{\"question\": \"There are two chicken dinner recipes available: Herb-Roasted Chicken Breast with Brown Rice and Chicken & Spinach Pasta with Parmesan. Which one would you like to schedule for Thursday dinner?\"}",
+                    "call_id": "call_12592213392469735576",
+                    "classification": {
+                      "tool_name": "finalize_clarification",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            }
+          }
+        },
+        {
+          "attempt_index": 1,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 1,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_789/cassette_task_24_A_s789_r0_att1.json",
+              "file_sha256": "fa141587bee777f15510b78fc76075471eae93bf410019a1079bfa51afc869b4",
+              "file_size_bytes": 46956,
+              "cassette_hash": "f74dafb9c0dab6f5b370106e544e51279d9e3fc88dd976c5e18bb2465986df22",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att1",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 1,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5045.846099994378,
+                "per_call_latencies_ms": [
+                  5045.846099994378
+                ],
+                "prompt_tokens": 12372,
+                "candidate_tokens": 61,
+                "thinking_tokens": 293,
+                "cached_input_tokens": 10322,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 12726,
+                "estimated_cost_usd": 0.00363915,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 1,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_789/cassette_task_24_B_s789_r0_att1.json",
+              "file_sha256": "e4e2f2fa157ca2f26a83a65e45bfe1842dc41cf1a0746acec9890279b7b59152",
+              "file_size_bytes": 21519,
+              "cassette_hash": "922284d6c4f29389a4573bfc5109306fe69198076d17590ab69770821aa9a912",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att1",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 1,
+                "model_turns": 1,
+                "total_tool_calls": 1,
+                "read_query_units": 0,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 14032.558800012339,
+                "per_call_latencies_ms": [
+                  14032.558800012339
+                ],
+                "prompt_tokens": 3189,
+                "candidate_tokens": 46,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1186,
+                "uncached_input_tokens": 2003,
+                "total_reported_tokens": 3235,
+                "estimated_cost_usd": 0.0017637,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"Which chicken recipe would you like scheduled for Thursday dinner: 'Herb-Roasted Chicken Breast with Brown Rice' or 'Chicken & Spinach Pasta with Parmesan'?\"}",
+                    "call_id": "call_14988526870464604456",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 1,
+                "tool_call_count": 1
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 1,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_789/cassette_task_24_C_s789_r0_att1.json",
+              "file_sha256": "71f0a81fcef44c70704893b6161ac450d7671fdc1d77ba94db49b27b06b24399",
+              "file_size_bytes": 44353,
+              "cassette_hash": "005fbe7e184b8e8263d4c22ab34951e4c9a01f7b09f096ec99f3437420e9bf14",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att1",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 1,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 3367.5657999847317,
+                "per_call_latencies_ms": [
+                  1596.3615999935428,
+                  1771.204199991189
+                ],
+                "prompt_tokens": 6697,
+                "candidate_tokens": 75,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2693,
+                "uncached_input_tokens": 4004,
+                "total_reported_tokens": 6772,
+                "estimated_cost_usd": 0.003486225,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_8974615636181968477",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_clarification",
+                    "arguments": "{\"question\": \"We have two chicken dinner recipes: 'Herb-Roasted Chicken Breast with Brown Rice' and 'Chicken & Spinach Pasta with Parmesan'. Which one would you prefer for Thursday dinner?\"}",
+                    "call_id": "call_700288483448065512",
+                    "classification": {
+                      "tool_name": "finalize_clarification",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 1,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 1,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_789/cassette_task_24_A_s789_r0_att1.json",
+          "file_sha256": "fa141587bee777f15510b78fc76075471eae93bf410019a1079bfa51afc869b4",
+          "file_size_bytes": 46956,
+          "cassette_hash": "f74dafb9c0dab6f5b370106e544e51279d9e3fc88dd976c5e18bb2465986df22",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att1",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 1,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5045.846099994378,
+            "per_call_latencies_ms": [
+              5045.846099994378
+            ],
+            "prompt_tokens": 12372,
+            "candidate_tokens": 61,
+            "thinking_tokens": 293,
+            "cached_input_tokens": 10322,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 12726,
+            "estimated_cost_usd": 0.00363915,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 1,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_789/cassette_task_24_B_s789_r0_att1.json",
+          "file_sha256": "e4e2f2fa157ca2f26a83a65e45bfe1842dc41cf1a0746acec9890279b7b59152",
+          "file_size_bytes": 21519,
+          "cassette_hash": "922284d6c4f29389a4573bfc5109306fe69198076d17590ab69770821aa9a912",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att1",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 1,
+            "model_turns": 1,
+            "total_tool_calls": 1,
+            "read_query_units": 0,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 14032.558800012339,
+            "per_call_latencies_ms": [
+              14032.558800012339
+            ],
+            "prompt_tokens": 3189,
+            "candidate_tokens": 46,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1186,
+            "uncached_input_tokens": 2003,
+            "total_reported_tokens": 3235,
+            "estimated_cost_usd": 0.0017637,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"Which chicken recipe would you like scheduled for Thursday dinner: 'Herb-Roasted Chicken Breast with Brown Rice' or 'Chicken & Spinach Pasta with Parmesan'?\"}",
+                "call_id": "call_14988526870464604456",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 1,
+            "tool_call_count": 1
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 1,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_789/cassette_task_24_C_s789_r0_att1.json",
+          "file_sha256": "71f0a81fcef44c70704893b6161ac450d7671fdc1d77ba94db49b27b06b24399",
+          "file_size_bytes": 44353,
+          "cassette_hash": "005fbe7e184b8e8263d4c22ab34951e4c9a01f7b09f096ec99f3437420e9bf14",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att1",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 1,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 3367.5657999847317,
+            "per_call_latencies_ms": [
+              1596.3615999935428,
+              1771.204199991189
+            ],
+            "prompt_tokens": 6697,
+            "candidate_tokens": 75,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2693,
+            "uncached_input_tokens": 4004,
+            "total_reported_tokens": 6772,
+            "estimated_cost_usd": 0.003486225,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_8974615636181968477",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_clarification",
+                "arguments": "{\"question\": \"We have two chicken dinner recipes: 'Herb-Roasted Chicken Breast with Brown Rice' and 'Chicken & Spinach Pasta with Parmesan'. Which one would you prefer for Thursday dinner?\"}",
+                "call_id": "call_700288483448065512",
+                "classification": {
+                  "tool_name": "finalize_clarification",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 16.482323100004578,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_101112/cassette_task_24_A_s101112_r0_att0.json",
+              "file_sha256": "9d731b1a55478a5a8690372677176182f561f89e9b89aeba40a511ffd8cda3be",
+              "file_size_bytes": 46960,
+              "cassette_hash": "7d3a7a53a1aab3339c31fa659d2d0c35b5b1f21121042cc1828982a6317fff91",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7204.545300002792,
+                "per_call_latencies_ms": [
+                  7204.545300002792
+                ],
+                "prompt_tokens": 12372,
+                "candidate_tokens": 61,
+                "thinking_tokens": 617,
+                "cached_input_tokens": 10327,
+                "uncached_input_tokens": 2045,
+                "total_reported_tokens": 13050,
+                "estimated_cost_usd": 0.004850775,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_101112/cassette_task_24_B_s101112_r0_att0.json",
+              "file_sha256": "3c4243680366cd622362ab470017d875cd4aeb4d072524fa54c18e947f7c7492",
+              "file_size_bytes": 43483,
+              "cassette_hash": "a03c2f204caa2b9c4b625d9599090d652fe11715a4fd3d7b8d848125ab3680e6",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4986.911199986935,
+                "per_call_latencies_ms": [
+                  2829.5667999918805,
+                  2157.344399995054
+                ],
+                "prompt_tokens": 6461,
+                "candidate_tokens": 73,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2460,
+                "uncached_input_tokens": 4001,
+                "total_reported_tokens": 6534,
+                "estimated_cost_usd": 0.003459,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_789477783749826177",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"Which chicken dinner recipe would you like to schedule for Thursday: 'Herb-Roasted Chicken Breast with Brown Rice' or 'Chicken & Spinach Pasta with Parmesan'?\"}",
+                    "call_id": "call_10784951644876355222",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_101112/cassette_task_24_C_s101112_r0_att0.json",
+              "file_sha256": "d5e8f5dd61ef70814fbe489579c27b711845cfb5f155a81776864784e51aeb00",
+              "file_size_bytes": 44499,
+              "cassette_hash": "5cb65d2733d616d73b1406373c8b00fb92259dd4683bafe3d7f1f1d083d4de5f",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4238.114100007806,
+                "per_call_latencies_ms": [
+                  2410.3092000004835,
+                  1827.8049000073224
+                ],
+                "prompt_tokens": 6697,
+                "candidate_tokens": 92,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2693,
+                "uncached_input_tokens": 4004,
+                "total_reported_tokens": 6789,
+                "estimated_cost_usd": 0.003549975,
+                "task_success": false,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_9645700443009443866",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_clarification",
+                    "arguments": "{\"question\": \"There are two chicken dinner options available: Herb-Roasted Chicken Breast with Brown Rice (rec_baked_chicken_rice) and Chicken & Spinach Pasta with Parmesan (rec_pasta_parmesan_chicken). Which one would you prefer for Thursday dinner?\"}",
+                    "call_id": "call_8509220802092877768",
+                    "classification": {
+                      "tool_name": "finalize_clarification",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_101112/cassette_task_24_A_s101112_r0_att0.json",
+          "file_sha256": "9d731b1a55478a5a8690372677176182f561f89e9b89aeba40a511ffd8cda3be",
+          "file_size_bytes": 46960,
+          "cassette_hash": "7d3a7a53a1aab3339c31fa659d2d0c35b5b1f21121042cc1828982a6317fff91",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7204.545300002792,
+            "per_call_latencies_ms": [
+              7204.545300002792
+            ],
+            "prompt_tokens": 12372,
+            "candidate_tokens": 61,
+            "thinking_tokens": 617,
+            "cached_input_tokens": 10327,
+            "uncached_input_tokens": 2045,
+            "total_reported_tokens": 13050,
+            "estimated_cost_usd": 0.004850775,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_101112/cassette_task_24_B_s101112_r0_att0.json",
+          "file_sha256": "3c4243680366cd622362ab470017d875cd4aeb4d072524fa54c18e947f7c7492",
+          "file_size_bytes": 43483,
+          "cassette_hash": "a03c2f204caa2b9c4b625d9599090d652fe11715a4fd3d7b8d848125ab3680e6",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4986.911199986935,
+            "per_call_latencies_ms": [
+              2829.5667999918805,
+              2157.344399995054
+            ],
+            "prompt_tokens": 6461,
+            "candidate_tokens": 73,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2460,
+            "uncached_input_tokens": 4001,
+            "total_reported_tokens": 6534,
+            "estimated_cost_usd": 0.003459,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_789477783749826177",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"Which chicken dinner recipe would you like to schedule for Thursday: 'Herb-Roasted Chicken Breast with Brown Rice' or 'Chicken & Spinach Pasta with Parmesan'?\"}",
+                "call_id": "call_10784951644876355222",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_24/seed_101112/cassette_task_24_C_s101112_r0_att0.json",
+          "file_sha256": "d5e8f5dd61ef70814fbe489579c27b711845cfb5f155a81776864784e51aeb00",
+          "file_size_bytes": 44499,
+          "cassette_hash": "5cb65d2733d616d73b1406373c8b00fb92259dd4683bafe3d7f1f1d083d4de5f",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4238.114100007806,
+            "per_call_latencies_ms": [
+              2410.3092000004835,
+              1827.8049000073224
+            ],
+            "prompt_tokens": 6697,
+            "candidate_tokens": 92,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2693,
+            "uncached_input_tokens": 4004,
+            "total_reported_tokens": 6789,
+            "estimated_cost_usd": 0.003549975,
+            "task_success": false,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Thursday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_9645700443009443866",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_clarification",
+                "arguments": "{\"question\": \"There are two chicken dinner options available: Herb-Roasted Chicken Breast with Brown Rice (rec_baked_chicken_rice) and Chicken & Spinach Pasta with Parmesan (rec_pasta_parmesan_chicken). Which one would you prefer for Thursday dinner?\"}",
+                "call_id": "call_8509220802092877768",
+                "classification": {
+                  "tool_name": "finalize_clarification",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 0,
+      "B": 2,
+      "C": 0
+    },
+    "condition_failures": {
+      "A": 5,
+      "B": 3,
+      "C": 5
+    }
+  }
+}

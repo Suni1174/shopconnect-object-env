@@ -1,0 +1,2832 @@
+{
+  "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+  "short_task_id": "task_03",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 22.25476080000226,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_42/cassette_task_03_A_s42_r0_att0.json",
+              "file_sha256": "a0877bb1ff31c01fbf1fddd78b42515b0bf2982300e4ded03edc9beaae1a9c1d",
+              "file_size_bytes": 50307,
+              "cassette_hash": "d009c0361b2988b9a5a445be42a7598ba49ee61bad3b06eced39bccd44d04044",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 14422.620099998312,
+                "per_call_latencies_ms": [
+                  14422.620099998312
+                ],
+                "prompt_tokens": 12386,
+                "candidate_tokens": 1123,
+                "thinking_tokens": 239,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 12386,
+                "total_reported_tokens": 13748,
+                "estimated_cost_usd": 0.014397,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_42/cassette_task_03_B_s42_r0_att0.json",
+              "file_sha256": "b5714cb8c8538da0259901ceeee06885ce91cee724b5dfa816edd78e9920e4f7",
+              "file_size_bytes": 48472,
+              "cassette_hash": "745d1e0099422c19d62922c8dea84eb9f383ecd940300d3f5a3586b2b0fedc39",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 3775.3324000077555,
+                "per_call_latencies_ms": [
+                  2001.8144000059692,
+                  1773.5180000017863
+                ],
+                "prompt_tokens": 6951,
+                "candidate_tokens": 95,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1473,
+                "uncached_input_tokens": 5478,
+                "total_reported_tokens": 7046,
+                "estimated_cost_usd": 0.004575225,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_11520277681584498002",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_11520277681584499755",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\", \"servings\": 2, \"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_16845460313800157199",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_42/cassette_task_03_C_s42_r0_att0.json",
+              "file_sha256": "c6483695ccedd4e703fdcaf5f648fac448ae73230991382663ba9d040737d8a7",
+              "file_size_bytes": 48706,
+              "cassette_hash": "3b9871b46920ccd8f0a986c1ca21416a8c0f4ff2cd16795cf5c84062daf4de8e",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 3982.977600011509,
+                "per_call_latencies_ms": [
+                  2045.7849000085844,
+                  1937.1927000029245
+                ],
+                "prompt_tokens": 6982,
+                "candidate_tokens": 96,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1438,
+                "uncached_input_tokens": 5544,
+                "total_reported_tokens": 7078,
+                "estimated_cost_usd": 0.00462585,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_8473366596581845933",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_8473366596581844156",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"servings\": 2, \"recipe_id\": \"rec_spinach_omelet\", \"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_15731586542948341084",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_42/cassette_task_03_A_s42_r0_att0.json",
+          "file_sha256": "a0877bb1ff31c01fbf1fddd78b42515b0bf2982300e4ded03edc9beaae1a9c1d",
+          "file_size_bytes": 50307,
+          "cassette_hash": "d009c0361b2988b9a5a445be42a7598ba49ee61bad3b06eced39bccd44d04044",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 14422.620099998312,
+            "per_call_latencies_ms": [
+              14422.620099998312
+            ],
+            "prompt_tokens": 12386,
+            "candidate_tokens": 1123,
+            "thinking_tokens": 239,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 12386,
+            "total_reported_tokens": 13748,
+            "estimated_cost_usd": 0.014397,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_42/cassette_task_03_B_s42_r0_att0.json",
+          "file_sha256": "b5714cb8c8538da0259901ceeee06885ce91cee724b5dfa816edd78e9920e4f7",
+          "file_size_bytes": 48472,
+          "cassette_hash": "745d1e0099422c19d62922c8dea84eb9f383ecd940300d3f5a3586b2b0fedc39",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 3775.3324000077555,
+            "per_call_latencies_ms": [
+              2001.8144000059692,
+              1773.5180000017863
+            ],
+            "prompt_tokens": 6951,
+            "candidate_tokens": 95,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1473,
+            "uncached_input_tokens": 5478,
+            "total_reported_tokens": 7046,
+            "estimated_cost_usd": 0.004575225,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_11520277681584498002",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_11520277681584499755",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\", \"servings\": 2, \"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_16845460313800157199",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_42/cassette_task_03_C_s42_r0_att0.json",
+          "file_sha256": "c6483695ccedd4e703fdcaf5f648fac448ae73230991382663ba9d040737d8a7",
+          "file_size_bytes": 48706,
+          "cassette_hash": "3b9871b46920ccd8f0a986c1ca21416a8c0f4ff2cd16795cf5c84062daf4de8e",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 3982.977600011509,
+            "per_call_latencies_ms": [
+              2045.7849000085844,
+              1937.1927000029245
+            ],
+            "prompt_tokens": 6982,
+            "candidate_tokens": 96,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1438,
+            "uncached_input_tokens": 5544,
+            "total_reported_tokens": 7078,
+            "estimated_cost_usd": 0.00462585,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_8473366596581845933",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_8473366596581844156",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"servings\": 2, \"recipe_id\": \"rec_spinach_omelet\", \"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_15731586542948341084",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 20.870152000003145,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_123/cassette_task_03_A_s123_r0_att0.json",
+              "file_sha256": "450a0ccc3499d126ae3806a676183794600c22cc1123b0e00194edb2f90aa9e4",
+              "file_size_bytes": 50312,
+              "cassette_hash": "a950e2ccf27348340eccdb6699eb4b836942bc0c8e39b2cb4b00dbbc0a739718",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10088.606499994057,
+                "per_call_latencies_ms": [
+                  10088.606499994057
+                ],
+                "prompt_tokens": 12386,
+                "candidate_tokens": 1123,
+                "thinking_tokens": 205,
+                "cached_input_tokens": 10336,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13714,
+                "estimated_cost_usd": 0.0072927,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_123/cassette_task_03_B_s123_r0_att0.json",
+              "file_sha256": "4339a5fd8a1373f4f3763f8a16aa71554eabc8b4105943cc3b708183dfcfc1e8",
+              "file_size_bytes": 50526,
+              "cassette_hash": "5d9678dfe9c14677884702b0bfea7acade6f78970aa407d52b24fe11b9ff8ec0",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6509.076100002858,
+                "per_call_latencies_ms": [
+                  3617.4702999996953,
+                  2891.6058000031626
+                ],
+                "prompt_tokens": 7059,
+                "candidate_tokens": 95,
+                "thinking_tokens": 155,
+                "cached_input_tokens": 2674,
+                "uncached_input_tokens": 4385,
+                "total_reported_tokens": 7309,
+                "estimated_cost_usd": 0.0044268,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_6438544672885193432",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_6438544672885192945",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_spinach_omelet\", \"servings\": 2, \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_1384557046658625176",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_123/cassette_task_03_C_s123_r0_att0.json",
+              "file_sha256": "2ca5457899ce6c5f6a3b61a7aaab30734f496e04a9dccce2dff3941cf131e562",
+              "file_size_bytes": 54228,
+              "cassette_hash": "4de9500b7dce45e843a5ceca8e369b252ff3ef7332770318adb9e6dae3387b79",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4192.2905999963405,
+                "per_call_latencies_ms": [
+                  2151.626799997757,
+                  2040.6637999985833
+                ],
+                "prompt_tokens": 7083,
+                "candidate_tokens": 120,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2754,
+                "uncached_input_tokens": 4329,
+                "total_reported_tokens": 7203,
+                "estimated_cost_usd": 0.0039033,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_3108698553816269906",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_3108698553816269449",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_3108698553816268992",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2, \"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_8577919153069114186",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_123/cassette_task_03_A_s123_r0_att0.json",
+          "file_sha256": "450a0ccc3499d126ae3806a676183794600c22cc1123b0e00194edb2f90aa9e4",
+          "file_size_bytes": 50312,
+          "cassette_hash": "a950e2ccf27348340eccdb6699eb4b836942bc0c8e39b2cb4b00dbbc0a739718",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10088.606499994057,
+            "per_call_latencies_ms": [
+              10088.606499994057
+            ],
+            "prompt_tokens": 12386,
+            "candidate_tokens": 1123,
+            "thinking_tokens": 205,
+            "cached_input_tokens": 10336,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13714,
+            "estimated_cost_usd": 0.0072927,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_123/cassette_task_03_B_s123_r0_att0.json",
+          "file_sha256": "4339a5fd8a1373f4f3763f8a16aa71554eabc8b4105943cc3b708183dfcfc1e8",
+          "file_size_bytes": 50526,
+          "cassette_hash": "5d9678dfe9c14677884702b0bfea7acade6f78970aa407d52b24fe11b9ff8ec0",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6509.076100002858,
+            "per_call_latencies_ms": [
+              3617.4702999996953,
+              2891.6058000031626
+            ],
+            "prompt_tokens": 7059,
+            "candidate_tokens": 95,
+            "thinking_tokens": 155,
+            "cached_input_tokens": 2674,
+            "uncached_input_tokens": 4385,
+            "total_reported_tokens": 7309,
+            "estimated_cost_usd": 0.0044268,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_6438544672885193432",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_6438544672885192945",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_spinach_omelet\", \"servings\": 2, \"meal_type\": \"breakfast\"}",
+                "call_id": "call_1384557046658625176",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_123/cassette_task_03_C_s123_r0_att0.json",
+          "file_sha256": "2ca5457899ce6c5f6a3b61a7aaab30734f496e04a9dccce2dff3941cf131e562",
+          "file_size_bytes": 54228,
+          "cassette_hash": "4de9500b7dce45e843a5ceca8e369b252ff3ef7332770318adb9e6dae3387b79",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4192.2905999963405,
+            "per_call_latencies_ms": [
+              2151.626799997757,
+              2040.6637999985833
+            ],
+            "prompt_tokens": 7083,
+            "candidate_tokens": 120,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2754,
+            "uncached_input_tokens": 4329,
+            "total_reported_tokens": 7203,
+            "estimated_cost_usd": 0.0039033,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_3108698553816269906",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_3108698553816269449",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_3108698553816268992",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2, \"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_8577919153069114186",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 22.727980600000592,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_456/cassette_task_03_A_s456_r0_att0.json",
+              "file_sha256": "da58ab537cb61cdc13d4faaeb7e1f2deef5d0fc03a88ea4e84dfd095f9144c58",
+              "file_size_bytes": 50298,
+              "cassette_hash": "e474c883aa49adf5407145702a9c7cea277c505f9d23f7b939fe2e75b7efc468",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 12240.043400001014,
+                "per_call_latencies_ms": [
+                  12240.043400001014
+                ],
+                "prompt_tokens": 12386,
+                "candidate_tokens": 1118,
+                "thinking_tokens": 558,
+                "cached_input_tokens": 10336,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 14062,
+                "estimated_cost_usd": 0.0085977,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_456/cassette_task_03_B_s456_r0_att0.json",
+              "file_sha256": "881398318353755fcf58375c6db1572c9867036ba718f15930aef58cf4be2a63",
+              "file_size_bytes": 45727,
+              "cassette_hash": "0d29bf3facf0a23d80df4940400ca0481422bde67e9d93761e69ed2689c4622f",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6202.773400014848,
+                "per_call_latencies_ms": [
+                  3511.060400007409,
+                  2691.7130000074394
+                ],
+                "prompt_tokens": 6907,
+                "candidate_tokens": 69,
+                "thinking_tokens": 170,
+                "cached_input_tokens": 2675,
+                "uncached_input_tokens": 4232,
+                "total_reported_tokens": 7146,
+                "estimated_cost_usd": 0.004270875,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_8826088626019526558",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 2, \"day\": \"Monday\", \"recipe_id\": \"rec_spinach_omelet\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_10151673893277369186",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_456/cassette_task_03_C_s456_r0_att0.json",
+              "file_sha256": "f77c4a046eaab3a4819075707a72ff859d7f16a80bd87f24ca11c55fa0e15a66",
+              "file_size_bytes": 48709,
+              "cassette_hash": "3316a33d22628ee16c8d08aa2804fcc88848c973f26ce312c9e3be9b69679e54",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4208.02880001429,
+                "per_call_latencies_ms": [
+                  2524.5908000069903,
+                  1683.4380000072997
+                ],
+                "prompt_tokens": 6982,
+                "candidate_tokens": 96,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2756,
+                "uncached_input_tokens": 4226,
+                "total_reported_tokens": 7078,
+                "estimated_cost_usd": 0.0037362,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_5090590226799979708",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_5090590226799977397",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"servings\": 2, \"recipe_id\": \"rec_spinach_omelet\", \"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_2744863089582054475",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_456/cassette_task_03_A_s456_r0_att0.json",
+          "file_sha256": "da58ab537cb61cdc13d4faaeb7e1f2deef5d0fc03a88ea4e84dfd095f9144c58",
+          "file_size_bytes": 50298,
+          "cassette_hash": "e474c883aa49adf5407145702a9c7cea277c505f9d23f7b939fe2e75b7efc468",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 12240.043400001014,
+            "per_call_latencies_ms": [
+              12240.043400001014
+            ],
+            "prompt_tokens": 12386,
+            "candidate_tokens": 1118,
+            "thinking_tokens": 558,
+            "cached_input_tokens": 10336,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 14062,
+            "estimated_cost_usd": 0.0085977,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_456/cassette_task_03_B_s456_r0_att0.json",
+          "file_sha256": "881398318353755fcf58375c6db1572c9867036ba718f15930aef58cf4be2a63",
+          "file_size_bytes": 45727,
+          "cassette_hash": "0d29bf3facf0a23d80df4940400ca0481422bde67e9d93761e69ed2689c4622f",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6202.773400014848,
+            "per_call_latencies_ms": [
+              3511.060400007409,
+              2691.7130000074394
+            ],
+            "prompt_tokens": 6907,
+            "candidate_tokens": 69,
+            "thinking_tokens": 170,
+            "cached_input_tokens": 2675,
+            "uncached_input_tokens": 4232,
+            "total_reported_tokens": 7146,
+            "estimated_cost_usd": 0.004270875,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_8826088626019526558",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 2, \"day\": \"Monday\", \"recipe_id\": \"rec_spinach_omelet\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_10151673893277369186",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_456/cassette_task_03_C_s456_r0_att0.json",
+          "file_sha256": "f77c4a046eaab3a4819075707a72ff859d7f16a80bd87f24ca11c55fa0e15a66",
+          "file_size_bytes": 48709,
+          "cassette_hash": "3316a33d22628ee16c8d08aa2804fcc88848c973f26ce312c9e3be9b69679e54",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4208.02880001429,
+            "per_call_latencies_ms": [
+              2524.5908000069903,
+              1683.4380000072997
+            ],
+            "prompt_tokens": 6982,
+            "candidate_tokens": 96,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2756,
+            "uncached_input_tokens": 4226,
+            "total_reported_tokens": 7078,
+            "estimated_cost_usd": 0.0037362,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_5090590226799979708",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_5090590226799977397",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"servings\": 2, \"recipe_id\": \"rec_spinach_omelet\", \"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_2744863089582054475",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 21.036272900004406,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_789/cassette_task_03_A_s789_r0_att0.json",
+              "file_sha256": "c40e6476800b6845090a388b183a780d88fe4d2db3bfe504a51b6a1bd6893be7",
+              "file_size_bytes": 50311,
+              "cassette_hash": "3aa7c4c6012b382b1148add5dee59318e5e5514638d44590b3facdb4e954aaa1",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11118.78400000569,
+                "per_call_latencies_ms": [
+                  11118.78400000569
+                ],
+                "prompt_tokens": 12386,
+                "candidate_tokens": 1123,
+                "thinking_tokens": 259,
+                "cached_input_tokens": 10336,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13768,
+                "estimated_cost_usd": 0.0074952,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_789/cassette_task_03_B_s789_r0_att0.json",
+              "file_sha256": "dea27187330ea259e23ace35c98311f38b11b1d6ecd9dc7cafc3758310c2e82d",
+              "file_size_bytes": 50798,
+              "cassette_hash": "f91ea40d0f2a6fe8d1a8b4f01464fe80b322273f1487c4ca9d2d1f58162b81b8",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5420.616000003065,
+                "per_call_latencies_ms": [
+                  2765.5269999959273,
+                  2655.0890000071377
+                ],
+                "prompt_tokens": 7046,
+                "candidate_tokens": 95,
+                "thinking_tokens": 204,
+                "cached_input_tokens": 2673,
+                "uncached_input_tokens": 4373,
+                "total_reported_tokens": 7345,
+                "estimated_cost_usd": 0.004601475,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_7833569234291706131",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_7833569234291705790",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\", \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"servings\": 2}",
+                    "call_id": "call_17346723668382993991",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_789/cassette_task_03_C_s789_r0_att0.json",
+              "file_sha256": "7e6e97617576f243ba9da3e56a48312562c51d8ee554df339175d5da69e3a883",
+              "file_size_bytes": 48674,
+              "cassette_hash": "fbd105990e5ec9836724ecea37e75095517a807aad3443b988158bb8e2bb712d",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4428.466400015168,
+                "per_call_latencies_ms": [
+                  2740.405300006387,
+                  1688.061100008781
+                ],
+                "prompt_tokens": 6982,
+                "candidate_tokens": 96,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2756,
+                "uncached_input_tokens": 4226,
+                "total_reported_tokens": 7078,
+                "estimated_cost_usd": 0.0037362,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_11068287818001039",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_11068287818001234",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\", \"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2}",
+                    "call_id": "call_1111479940218789973",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_789/cassette_task_03_A_s789_r0_att0.json",
+          "file_sha256": "c40e6476800b6845090a388b183a780d88fe4d2db3bfe504a51b6a1bd6893be7",
+          "file_size_bytes": 50311,
+          "cassette_hash": "3aa7c4c6012b382b1148add5dee59318e5e5514638d44590b3facdb4e954aaa1",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11118.78400000569,
+            "per_call_latencies_ms": [
+              11118.78400000569
+            ],
+            "prompt_tokens": 12386,
+            "candidate_tokens": 1123,
+            "thinking_tokens": 259,
+            "cached_input_tokens": 10336,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13768,
+            "estimated_cost_usd": 0.0074952,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_789/cassette_task_03_B_s789_r0_att0.json",
+          "file_sha256": "dea27187330ea259e23ace35c98311f38b11b1d6ecd9dc7cafc3758310c2e82d",
+          "file_size_bytes": 50798,
+          "cassette_hash": "f91ea40d0f2a6fe8d1a8b4f01464fe80b322273f1487c4ca9d2d1f58162b81b8",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5420.616000003065,
+            "per_call_latencies_ms": [
+              2765.5269999959273,
+              2655.0890000071377
+            ],
+            "prompt_tokens": 7046,
+            "candidate_tokens": 95,
+            "thinking_tokens": 204,
+            "cached_input_tokens": 2673,
+            "uncached_input_tokens": 4373,
+            "total_reported_tokens": 7345,
+            "estimated_cost_usd": 0.004601475,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_7833569234291706131",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_7833569234291705790",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\", \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"servings\": 2}",
+                "call_id": "call_17346723668382993991",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_789/cassette_task_03_C_s789_r0_att0.json",
+          "file_sha256": "7e6e97617576f243ba9da3e56a48312562c51d8ee554df339175d5da69e3a883",
+          "file_size_bytes": 48674,
+          "cassette_hash": "fbd105990e5ec9836724ecea37e75095517a807aad3443b988158bb8e2bb712d",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4428.466400015168,
+            "per_call_latencies_ms": [
+              2740.405300006387,
+              1688.061100008781
+            ],
+            "prompt_tokens": 6982,
+            "candidate_tokens": 96,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2756,
+            "uncached_input_tokens": 4226,
+            "total_reported_tokens": 7078,
+            "estimated_cost_usd": 0.0037362,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_11068287818001039",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_11068287818001234",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\", \"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2}",
+                "call_id": "call_1111479940218789973",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 23.831223000001046,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_101112/cassette_task_03_A_s101112_r0_att0.json",
+              "file_sha256": "bd8688e6100dbdf95fca71922e717eca1d7df5f3f5ceae3a2492a492ebdf6ba4",
+              "file_size_bytes": 50324,
+              "cassette_hash": "d77924af29e0cb91591b9cccae5f3a0bfd237b926b62bdacecd8106715b8328f",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11667.051600001287,
+                "per_call_latencies_ms": [
+                  11667.051600001287
+                ],
+                "prompt_tokens": 12386,
+                "candidate_tokens": 1123,
+                "thinking_tokens": 289,
+                "cached_input_tokens": 10336,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13798,
+                "estimated_cost_usd": 0.0076077,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_101112/cassette_task_03_B_s101112_r0_att0.json",
+              "file_sha256": "9289e0e270ba0ada6994609d52248be4090e9a1bd85725196cfa42aae7a780d9",
+              "file_size_bytes": 50597,
+              "cassette_hash": "1ef506b73311b7a14f351be7ec4c95e767233b66fbff0f47ffef57d641404d2d",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6001.119099979405,
+                "per_call_latencies_ms": [
+                  3235.6404999882216,
+                  2765.4785999911837
+                ],
+                "prompt_tokens": 7050,
+                "candidate_tokens": 95,
+                "thinking_tokens": 185,
+                "cached_input_tokens": 2673,
+                "uncached_input_tokens": 4377,
+                "total_reported_tokens": 7330,
+                "estimated_cost_usd": 0.004533225,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_110550249928663812",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_110550249928664761",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 2, \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_1855828187898124478",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_101112/cassette_task_03_C_s101112_r0_att0.json",
+              "file_sha256": "0acd07e39db5daa646c939ee8862cea54b4b7d78cb04ff95d3dba5972ae5aad3",
+              "file_size_bytes": 48741,
+              "cassette_hash": "8581bcd9cd5133c52931e6b111966e1b8ebc2854ee1773a9dee7bdb6130bb515",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6113.595100003295,
+                "per_call_latencies_ms": [
+                  3219.3708999984665,
+                  2894.224200004828
+                ],
+                "prompt_tokens": 6982,
+                "candidate_tokens": 96,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2756,
+                "uncached_input_tokens": 4226,
+                "total_reported_tokens": 7078,
+                "estimated_cost_usd": 0.0037362,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_14914995402568389501",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_14914995402568390226",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"servings\": 2, \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"recipe_id\": \"rec_spinach_omelet\"}",
+                    "call_id": "call_5610030217256156908",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_101112/cassette_task_03_A_s101112_r0_att0.json",
+          "file_sha256": "bd8688e6100dbdf95fca71922e717eca1d7df5f3f5ceae3a2492a492ebdf6ba4",
+          "file_size_bytes": 50324,
+          "cassette_hash": "d77924af29e0cb91591b9cccae5f3a0bfd237b926b62bdacecd8106715b8328f",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11667.051600001287,
+            "per_call_latencies_ms": [
+              11667.051600001287
+            ],
+            "prompt_tokens": 12386,
+            "candidate_tokens": 1123,
+            "thinking_tokens": 289,
+            "cached_input_tokens": 10336,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13798,
+            "estimated_cost_usd": 0.0076077,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_101112/cassette_task_03_B_s101112_r0_att0.json",
+          "file_sha256": "9289e0e270ba0ada6994609d52248be4090e9a1bd85725196cfa42aae7a780d9",
+          "file_size_bytes": 50597,
+          "cassette_hash": "1ef506b73311b7a14f351be7ec4c95e767233b66fbff0f47ffef57d641404d2d",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6001.119099979405,
+            "per_call_latencies_ms": [
+              3235.6404999882216,
+              2765.4785999911837
+            ],
+            "prompt_tokens": 7050,
+            "candidate_tokens": 95,
+            "thinking_tokens": 185,
+            "cached_input_tokens": 2673,
+            "uncached_input_tokens": 4377,
+            "total_reported_tokens": 7330,
+            "estimated_cost_usd": 0.004533225,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_110550249928663812",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_110550249928664761",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 2, \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_1855828187898124478",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_03/seed_101112/cassette_task_03_C_s101112_r0_att0.json",
+          "file_sha256": "0acd07e39db5daa646c939ee8862cea54b4b7d78cb04ff95d3dba5972ae5aad3",
+          "file_size_bytes": 48741,
+          "cassette_hash": "8581bcd9cd5133c52931e6b111966e1b8ebc2854ee1773a9dee7bdb6130bb515",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6113.595100003295,
+            "per_call_latencies_ms": [
+              3219.3708999984665,
+              2894.224200004828
+            ],
+            "prompt_tokens": 6982,
+            "candidate_tokens": 96,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2756,
+            "uncached_input_tokens": 4226,
+            "total_reported_tokens": 7078,
+            "estimated_cost_usd": 0.0037362,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_14914995402568389501",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_14914995402568390226",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"servings\": 2, \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"recipe_id\": \"rec_spinach_omelet\"}",
+                "call_id": "call_5610030217256156908",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "e4b9b96e8260c216b4758386f04b79951a74c1040dde8fd68c8be7f726775352",
+          "final_basket_hash": "5643562c631dc8135ba5de89f41217243e86ec8b7795d887b7317731de1bed94",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "condition_failures": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  }
+}

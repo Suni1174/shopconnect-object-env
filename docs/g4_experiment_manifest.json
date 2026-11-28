@@ -1,0 +1,1532 @@
+{
+  "manifest_version": "2.0",
+  "milestone": "G4.4.3.1",
+  "created_at_utc": "2026-11-25T05:31:25Z",
+  "task": "task_02_commit_scale_fri_dinner_servings",
+  "repository": {
+    "toplevel": "C:/Users/deepu/OneDrive/Desktop/shopconnect-object-env",
+    "branch": "main",
+    "head": "f4c30e2f9ca95e032f0e9ebbd38b90ff1c60e59e",
+    "worktrees_count": 1,
+    "working_tree_state": "working_tree_contains_uncommitted_changes"
+  },
+  "environment": {
+    "python_version": "3.14.7",
+    "platform": "win32",
+    "google_genai_sdk_version": "3.1.0"
+  },
+  "experiment_configuration": {
+    "model": "gemini-3.8-flash",
+    "thinking_level": "medium",
+    "max_output_tokens": 2048,
+    "temperature": null,
+    "temperature_status": "omitted_per_provider_specification",
+    "active_pilot_seed": 456,
+    "active_pilot_repetition": 0,
+    "canonical_seeds": [
+      42,
+      123,
+      456,
+      789,
+      101112
+    ],
+    "conditions": [
+      "A",
+      "B",
+      "C"
+    ],
+    "protocol_version": "V3",
+    "max_block_reruns": 2,
+    "retry_policy": {
+      "structural_failure": "fail fast on attempt 0 without rerun (CA-01)",
+      "transient_infra_failure": "whole-block rerun up to max_block_reruns (Protocol V3 Section 6.5)",
+      "model_failure": "recorded without retry"
+    }
+  },
+  "regression_baseline": {
+    "status": "PASS",
+    "total_passed": 668,
+    "total_failed": 0,
+    "total_errors": 0
+  },
+  "summary_counts": {
+    "source": 42,
+    "benchmark_data": 3,
+    "configuration": 3,
+    "execution_script": 2,
+    "documentation": 3,
+    "test": 31,
+    "cassette": 32,
+    "total_entries": 116
+  },
+  "entries": {
+    "src/shopconnect_env/__init__.py": {
+      "relative_path": "src/shopconnect_env/__init__.py",
+      "category": "source",
+      "sha256": "1d8a00d909317aa1cd0f63767b3093796335348396b197ebc13a1bafc67bbd7e",
+      "size_bytes": 203
+    },
+    "src/shopconnect_env/agents/__init__.py": {
+      "relative_path": "src/shopconnect_env/agents/__init__.py",
+      "category": "source",
+      "sha256": "db5fbfca33fb751e15577b4898745ba9b2c2691a8b974e0e063e6c4c538d8572",
+      "size_bytes": 2399
+    },
+    "src/shopconnect_env/agents/base.py": {
+      "relative_path": "src/shopconnect_env/agents/base.py",
+      "category": "source",
+      "sha256": "766b677044a71f6dbc8b903dd5c0bcb1fcfc64568e6212a4ecd13943afdf8b1a",
+      "size_bytes": 6795
+    },
+    "src/shopconnect_env/agents/condition_a_agent.py": {
+      "relative_path": "src/shopconnect_env/agents/condition_a_agent.py",
+      "category": "source",
+      "sha256": "ed33ae46448c3915562b3e7e60fa3bec61686a46068e8c27cf449655df05a294",
+      "size_bytes": 28688
+    },
+    "src/shopconnect_env/agents/condition_b_agent.py": {
+      "relative_path": "src/shopconnect_env/agents/condition_b_agent.py",
+      "category": "source",
+      "sha256": "c803b35958bf3d85f3b4631705bc959ac11c924c0cf7942eb87eb7ad524ec998",
+      "size_bytes": 42624
+    },
+    "src/shopconnect_env/agents/condition_c_agent.py": {
+      "relative_path": "src/shopconnect_env/agents/condition_c_agent.py",
+      "category": "source",
+      "sha256": "413bb638bc28134252761fdd6ca86deaf02201b1cf10c96ea98d382d04d71e46",
+      "size_bytes": 46490
+    },
+    "src/shopconnect_env/agents/interaction_budget.py": {
+      "relative_path": "src/shopconnect_env/agents/interaction_budget.py",
+      "category": "source",
+      "sha256": "f0c9d784fc13fb2fb9963534fd5039aa1e4a2be4a209a26ae554e48498f62145",
+      "size_bytes": 18043
+    },
+    "src/shopconnect_env/agents/mock_agent.py": {
+      "relative_path": "src/shopconnect_env/agents/mock_agent.py",
+      "category": "source",
+      "sha256": "3de15722cba7a55173b555762c89672275ef7c0b9255cbcbfcfdac8982fa4a7b",
+      "size_bytes": 18627
+    },
+    "src/shopconnect_env/agents/providers.py": {
+      "relative_path": "src/shopconnect_env/agents/providers.py",
+      "category": "source",
+      "sha256": "bd73555a6539b5acf93b277cd41b1486022186e3afcdb4ec8a439c0f6de26bd6",
+      "size_bytes": 111270
+    },
+    "src/shopconnect_env/context/__init__.py": {
+      "relative_path": "src/shopconnect_env/context/__init__.py",
+      "category": "source",
+      "sha256": "e619c4b26e38c820b70b5843b4c843664e716cfb2d1a4d03a6b3da1134c0e464",
+      "size_bytes": 1630
+    },
+    "src/shopconnect_env/context/base.py": {
+      "relative_path": "src/shopconnect_env/context/base.py",
+      "category": "source",
+      "sha256": "73c1e7077ab1ccfec83c6a4d1c92ba7dd8a81812f879ecc7e7723d48aba40ae6",
+      "size_bytes": 10836
+    },
+    "src/shopconnect_env/context/full_state.py": {
+      "relative_path": "src/shopconnect_env/context/full_state.py",
+      "category": "source",
+      "sha256": "e98def8f0d13aa7504cb32476fe7354d3ab626fb08eae522d01f295d51a8711b",
+      "size_bytes": 5696
+    },
+    "src/shopconnect_env/context/object_context.py": {
+      "relative_path": "src/shopconnect_env/context/object_context.py",
+      "category": "source",
+      "sha256": "54dbfc1a4e00f11b03e52d168e8a033de610ff94282d8d3bfd0dd91a8724a25f",
+      "size_bytes": 25490
+    },
+    "src/shopconnect_env/context/tool_context.py": {
+      "relative_path": "src/shopconnect_env/context/tool_context.py",
+      "category": "source",
+      "sha256": "37d4d91957c7e33a3c2dc59a30ba72e7bcd7c13cb253ee3f92ba57e8b3b11ded",
+      "size_bytes": 13493
+    },
+    "src/shopconnect_env/domain/__init__.py": {
+      "relative_path": "src/shopconnect_env/domain/__init__.py",
+      "category": "source",
+      "sha256": "4bafdfee6464e2f1b7f42bd72730b12dee2447acf02da30537cd758734c5101b",
+      "size_bytes": 763
+    },
+    "src/shopconnect_env/domain/models.py": {
+      "relative_path": "src/shopconnect_env/domain/models.py",
+      "category": "source",
+      "sha256": "f6b752f6f070f58cabccc9cea48ee91a10fbf4cc61bb7a9f0b10000fac6473ec",
+      "size_bytes": 17131
+    },
+    "src/shopconnect_env/domain/query_service.py": {
+      "relative_path": "src/shopconnect_env/domain/query_service.py",
+      "category": "source",
+      "sha256": "e222ebd86f2860244c87f7559799e998282e8f2c8acb14665136760789fc9a04",
+      "size_bytes": 12536
+    },
+    "src/shopconnect_env/evaluation/__init__.py": {
+      "relative_path": "src/shopconnect_env/evaluation/__init__.py",
+      "category": "source",
+      "sha256": "79d1898369c048346a852b9e1b64ab4328b85779ccbbba2a9c07d5277de79081",
+      "size_bytes": 10160
+    },
+    "src/shopconnect_env/evaluation/dialogue_trace.py": {
+      "relative_path": "src/shopconnect_env/evaluation/dialogue_trace.py",
+      "category": "source",
+      "sha256": "bf0882ef33a4e00ac47601518d7d0bc33833fcc665204973433578bdfcb1290d",
+      "size_bytes": 15283
+    },
+    "src/shopconnect_env/evaluation/gemini_pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/gemini_pilot.py",
+      "category": "source",
+      "sha256": "6ddd67cd9782072282d5924c5f97879a727980590e4607f7228099f1d7f01489",
+      "size_bytes": 58741
+    },
+    "src/shopconnect_env/evaluation/groq_pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/groq_pilot.py",
+      "category": "source",
+      "sha256": "e6f21f7df90ac3844ab0201c58bb88761024c788c45ba5551fa9ad7df23c8ffd",
+      "size_bytes": 93577
+    },
+    "src/shopconnect_env/evaluation/metrics.py": {
+      "relative_path": "src/shopconnect_env/evaluation/metrics.py",
+      "category": "source",
+      "sha256": "beb10b11aad7031e93dbcc25dbfd8ae50334a4f4fd6e3fb61f2a493c898655bf",
+      "size_bytes": 32494
+    },
+    "src/shopconnect_env/evaluation/ollama_pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/ollama_pilot.py",
+      "category": "source",
+      "sha256": "a56374f6ca4faa3061ebd0d3999bd6e037d5b6f20f0c42e1cb961556386dac1d",
+      "size_bytes": 44311
+    },
+    "src/shopconnect_env/evaluation/openrouter_pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/openrouter_pilot.py",
+      "category": "source",
+      "sha256": "bdf3dadb40fe78cdb71ac33439736c4e1c8f4d4e29360a235759e7ef68ab3d84",
+      "size_bytes": 42011
+    },
+    "src/shopconnect_env/evaluation/pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/pilot.py",
+      "category": "source",
+      "sha256": "60cda08d4aa6de8706b84173acdf1d7c8f2ffd467046b7850211f4be7ffc36b7",
+      "size_bytes": 31778
+    },
+    "src/shopconnect_env/evaluation/quota_preflight.py": {
+      "relative_path": "src/shopconnect_env/evaluation/quota_preflight.py",
+      "category": "source",
+      "sha256": "a6871f57df19ee9bd685232e8a66801977df0b1e2a8c79d1a0cca07ae2f50f8c",
+      "size_bytes": 7322
+    },
+    "src/shopconnect_env/evaluation/repetition_runner.py": {
+      "relative_path": "src/shopconnect_env/evaluation/repetition_runner.py",
+      "category": "source",
+      "sha256": "8de54975952174a2005a3cd5ba9f3f0c604592fd97a9a6859b6ea168240c3397",
+      "size_bytes": 58176
+    },
+    "src/shopconnect_env/evaluation/runner.py": {
+      "relative_path": "src/shopconnect_env/evaluation/runner.py",
+      "category": "source",
+      "sha256": "5b354aa02010ba23a9407fa8929caa6843977e490f60b003a9df44aeaab60589",
+      "size_bytes": 98559
+    },
+    "src/shopconnect_env/evaluation/state_hasher.py": {
+      "relative_path": "src/shopconnect_env/evaluation/state_hasher.py",
+      "category": "source",
+      "sha256": "863c0670e5e826db0d93b621dc7e7a9b2f01858580fa097d2fc9b1522b9c5442",
+      "size_bytes": 5619
+    },
+    "src/shopconnect_env/evaluation/tasks.py": {
+      "relative_path": "src/shopconnect_env/evaluation/tasks.py",
+      "category": "source",
+      "sha256": "d0276a09f238ad024c66d9a334d5e39fb820dbb3b0bdb1f0c987b314a65da3b6",
+      "size_bytes": 21101
+    },
+    "src/shopconnect_env/operations/__init__.py": {
+      "relative_path": "src/shopconnect_env/operations/__init__.py",
+      "category": "source",
+      "sha256": "44f07b45ae63ab80e63599b59891b8a5d6b1bbea483c56cdb0de184a746b03ae",
+      "size_bytes": 374
+    },
+    "src/shopconnect_env/operations/basket_calculator.py": {
+      "relative_path": "src/shopconnect_env/operations/basket_calculator.py",
+      "category": "source",
+      "sha256": "55a38b698e125e571c6d2c0a8345d13030ae8932d439e58d33ab4d6b1a3030f9",
+      "size_bytes": 1363
+    },
+    "src/shopconnect_env/operations/mutations.py": {
+      "relative_path": "src/shopconnect_env/operations/mutations.py",
+      "category": "source",
+      "sha256": "67b7dc76159fc6f0d01e6cf866cd745c7c1fc4441eefcbe49e0af6d7cf0fd1c6",
+      "size_bytes": 4986
+    },
+    "src/shopconnect_env/providers/__init__.py": {
+      "relative_path": "src/shopconnect_env/providers/__init__.py",
+      "category": "source",
+      "sha256": "33d4a58b427325f784cdabda33da50dfc67cadaabced792fa71b06b5e57513b0",
+      "size_bytes": 1206
+    },
+    "src/shopconnect_env/providers/cache_replay_provider.py": {
+      "relative_path": "src/shopconnect_env/providers/cache_replay_provider.py",
+      "category": "source",
+      "sha256": "66e843f2884658c780acfa3e18124f389bb56e2e16b79f59e8f51aeec400b9aa",
+      "size_bytes": 12523
+    },
+    "src/shopconnect_env/providers/cassette.py": {
+      "relative_path": "src/shopconnect_env/providers/cassette.py",
+      "category": "source",
+      "sha256": "ed9bc3bf4f596be06f45a1a8caf790376cae58caa64cb99704cc76bd1569143e",
+      "size_bytes": 10045
+    },
+    "src/shopconnect_env/providers/fingerprint.py": {
+      "relative_path": "src/shopconnect_env/providers/fingerprint.py",
+      "category": "source",
+      "sha256": "e28cfdba4835c55243d795ce216261eed96cf2fdb355b8d50f682f959769a3cb",
+      "size_bytes": 6580
+    },
+    "src/shopconnect_env/providers/recording_provider.py": {
+      "relative_path": "src/shopconnect_env/providers/recording_provider.py",
+      "category": "source",
+      "sha256": "4d7910df7460b049fdb06bcf8477f8fc26cabd4ea5e1f61cd98c796aa11e8641",
+      "size_bytes": 14606
+    },
+    "src/shopconnect_env/validation/__init__.py": {
+      "relative_path": "src/shopconnect_env/validation/__init__.py",
+      "category": "source",
+      "sha256": "941b3399a095d0af165b6dcd38a07d4fcea00175e56e7329d5528f44c72187c6",
+      "size_bytes": 878
+    },
+    "src/shopconnect_env/validation/broker.py": {
+      "relative_path": "src/shopconnect_env/validation/broker.py",
+      "category": "source",
+      "sha256": "17ed17380547a3071d23e19153f7f615875845790434558ef047c51e101ba43f",
+      "size_bytes": 15339
+    },
+    "src/shopconnect_env/validation/policy_engine.py": {
+      "relative_path": "src/shopconnect_env/validation/policy_engine.py",
+      "category": "source",
+      "sha256": "17e0a70e081b64f02c1fccf2794ce885264e7d7b3d4dd14cb16935de8282f26b",
+      "size_bytes": 16617
+    },
+    "src/shopconnect_env/validation/schemas.py": {
+      "relative_path": "src/shopconnect_env/validation/schemas.py",
+      "category": "source",
+      "sha256": "bd65782264f6f2e701c8aebe2f655f7a276b7bab2206ae5988cd1a85428e6abc",
+      "size_bytes": 10333
+    },
+    "data/catalog_seed.json": {
+      "relative_path": "data/catalog_seed.json",
+      "category": "benchmark_data",
+      "sha256": "7fc5b5f9f2e3fd0aa819f9eba1e111d1d17b19f432b49a10dac40b867c6b6aad",
+      "size_bytes": 16610
+    },
+    "data/plan_fixtures.json": {
+      "relative_path": "data/plan_fixtures.json",
+      "category": "benchmark_data",
+      "sha256": "2f35d03eed7c72e40719d01fa353316549d1e37099629938f2fe8886e3586805",
+      "size_bytes": 34298
+    },
+    "data/tasks.jsonl": {
+      "relative_path": "data/tasks.jsonl",
+      "category": "benchmark_data",
+      "sha256": "ee5c03e6ed281e4aa81922bd5c61276551bfc5d913caf3d5f5a9776b227c6df4",
+      "size_bytes": 14476
+    },
+    "requirements.txt": {
+      "relative_path": "requirements.txt",
+      "category": "configuration",
+      "sha256": "d0a50e7112508db3ac2bd9e2fe28cd531c8e6573ce2dfcbd4655467ba1945bd5",
+      "size_bytes": 343
+    },
+    "pytest.ini": {
+      "relative_path": "pytest.ini",
+      "category": "configuration",
+      "sha256": "7bde1a0b2e600d709e1f5be695341db1e131e681af8947ca2aa27117a40e56c1",
+      "size_bytes": 74
+    },
+    ".env.example": {
+      "relative_path": ".env.example",
+      "category": "configuration",
+      "sha256": "a6a3dedcfe4cada3defb8c62f8c2458e89ff240f2a514d20723f4174abbeb30f",
+      "size_bytes": 98
+    },
+    "scripts/run_gemini_function_calling_smoke_test.py": {
+      "relative_path": "scripts/run_gemini_function_calling_smoke_test.py",
+      "category": "execution_script",
+      "sha256": "c353409a7e8ee204540beca2bc5571f07a1aff202f5a006a852e3198dfcabf45",
+      "size_bytes": 22484
+    },
+    "scripts/run_gemini_pilot.py": {
+      "relative_path": "scripts/run_gemini_pilot.py",
+      "category": "execution_script",
+      "sha256": "86cdda301909fdfa0231daa7e5a2997fd655b72f079a8c39eca62ab096069a71",
+      "size_bytes": 22626
+    },
+    "docs/EXPERIMENTAL_PROTOCOL_V3.md": {
+      "relative_path": "docs/EXPERIMENTAL_PROTOCOL_V3.md",
+      "category": "documentation",
+      "sha256": "21940bc2a2bd29343e7d6a9173692f2a9690eadec9072ec8b473a7947c1b3d06",
+      "size_bytes": 61171
+    },
+    "docs/RESEARCH_SPEC.md": {
+      "relative_path": "docs/RESEARCH_SPEC.md",
+      "category": "documentation",
+      "sha256": "f9700e01a17a737403a2f47ac8b2c3f496d36ae598f0418e2181a685f17f424b",
+      "size_bytes": 45158
+    },
+    "docs/IMPLEMENTATION_STATUS.md": {
+      "relative_path": "docs/IMPLEMENTATION_STATUS.md",
+      "category": "documentation",
+      "sha256": "336dd31198b5f6d1ec5cc9b76e4bb4de73319188c16f0397766ad9db9f811d4f",
+      "size_bytes": 26221
+    },
+    "tests/test_action_broker.py": {
+      "relative_path": "tests/test_action_broker.py",
+      "category": "test",
+      "sha256": "149277848a7ed84b0cc2e19cdc7a47e78e8def2c32e94def88926b2d595d3c55",
+      "size_bytes": 17150
+    },
+    "tests/test_cache_replay.py": {
+      "relative_path": "tests/test_cache_replay.py",
+      "category": "test",
+      "sha256": "9906a84ec8117dc88e9dc52d74d6c2f4e8e2f1f68be73fd3831805c2d2807f9a",
+      "size_bytes": 46944
+    },
+    "tests/test_condition_agents.py": {
+      "relative_path": "tests/test_condition_agents.py",
+      "category": "test",
+      "sha256": "c4e526888f964727a6012b4e88f3e9cd72d249653e50f4d29bedd221da170116",
+      "size_bytes": 56473
+    },
+    "tests/test_condition_b_agent.py": {
+      "relative_path": "tests/test_condition_b_agent.py",
+      "category": "test",
+      "sha256": "70f314f1ea7eb3b223c2933229ec5c9b0cf5dceb82ec0cea5eb5aad4deca6121",
+      "size_bytes": 40581
+    },
+    "tests/test_context_builders.py": {
+      "relative_path": "tests/test_context_builders.py",
+      "category": "test",
+      "sha256": "faceb28cd3ff6c43c59700e641f7047b1ffeba11cb07181129c2537594ae01df",
+      "size_bytes": 26506
+    },
+    "tests/test_dialogue_tracing.py": {
+      "relative_path": "tests/test_dialogue_tracing.py",
+      "category": "test",
+      "sha256": "c3b8ced88bef391a5c8aeecfe9c485cf9e0ad80c572af03cf1c16a4ade406df9",
+      "size_bytes": 40611
+    },
+    "tests/test_domain_models.py": {
+      "relative_path": "tests/test_domain_models.py",
+      "category": "test",
+      "sha256": "9b7d3e1660dbe03945aca00878a5471449bdcd41383c8b8209774cf7e84b4fef",
+      "size_bytes": 7574
+    },
+    "tests/test_evaluation_runner.py": {
+      "relative_path": "tests/test_evaluation_runner.py",
+      "category": "test",
+      "sha256": "4b7f9014d3f0efb6ec57e2889a85e97b5612b2d2f47c5986953e652141035955",
+      "size_bytes": 36924
+    },
+    "tests/test_evaluation_tasks.py": {
+      "relative_path": "tests/test_evaluation_tasks.py",
+      "category": "test",
+      "sha256": "3f15a4d6206b0aef511d26e6b44e97aa5ab1db129d3eafa73bb5cafecd3e5096",
+      "size_bytes": 21802
+    },
+    "tests/test_gemini_guardrails.py": {
+      "relative_path": "tests/test_gemini_guardrails.py",
+      "category": "test",
+      "sha256": "d18b838f27a2fd78e9663bd26851b5136ff1a6f301ff17e89237c9b4af89316e",
+      "size_bytes": 47800
+    },
+    "tests/test_gemini_pilot.py": {
+      "relative_path": "tests/test_gemini_pilot.py",
+      "category": "test",
+      "sha256": "5eecae0815f17caac1fce800417adf3240315d3c651218cc08ae383bdddcdec3",
+      "size_bytes": 49769
+    },
+    "tests/test_gemini_pilot_preparation.py": {
+      "relative_path": "tests/test_gemini_pilot_preparation.py",
+      "category": "test",
+      "sha256": "62a7a2038d465ed1c8aed089c05912a072e20aaebefb1360b4f9d8f96ec0c73d",
+      "size_bytes": 13854
+    },
+    "tests/test_gemini_provider.py": {
+      "relative_path": "tests/test_gemini_provider.py",
+      "category": "test",
+      "sha256": "bb1213427cc7f213b7ae874f3d262abe1cba651649647856b55325ea1c234e9a",
+      "size_bytes": 27122
+    },
+    "tests/test_groq_pilot.py": {
+      "relative_path": "tests/test_groq_pilot.py",
+      "category": "test",
+      "sha256": "534cd8ecf8072cbf44b6eb3532de8cbfff3a371083925f543c52b1691fd65e82",
+      "size_bytes": 83172
+    },
+    "tests/test_groq_provider.py": {
+      "relative_path": "tests/test_groq_provider.py",
+      "category": "test",
+      "sha256": "3b4d3c6442520a7e799bef2b24cd973a951a3985b995714c30579814f34b493b",
+      "size_bytes": 12106
+    },
+    "tests/test_interaction_budget.py": {
+      "relative_path": "tests/test_interaction_budget.py",
+      "category": "test",
+      "sha256": "9e67d44d3f42c204aa945cbcfa17bb7f843d764207d89c0cbb32dcc9101c0749",
+      "size_bytes": 31897
+    },
+    "tests/test_llm_providers.py": {
+      "relative_path": "tests/test_llm_providers.py",
+      "category": "test",
+      "sha256": "ff1a182ceaec2394c362af4b29e3b109ebe53776e49f0220efd9cef750ba16b2",
+      "size_bytes": 19719
+    },
+    "tests/test_m1_contracts.py": {
+      "relative_path": "tests/test_m1_contracts.py",
+      "category": "test",
+      "sha256": "7b2f3ba9a3eca5b25d2cbb2371701194064c0be49c990eab11c1b0f645798d5d",
+      "size_bytes": 25488
+    },
+    "tests/test_offline_pipeline.py": {
+      "relative_path": "tests/test_offline_pipeline.py",
+      "category": "test",
+      "sha256": "2ac0887cb1499aa40e1f95e0bb3bceed4c585a85e1cca3816da4cc4e399b85bf",
+      "size_bytes": 31846
+    },
+    "tests/test_ollama_pilot.py": {
+      "relative_path": "tests/test_ollama_pilot.py",
+      "category": "test",
+      "sha256": "38de8dced438024080f0fc8f7db3ee57dfbc0c7934629823e45377359b4a98e6",
+      "size_bytes": 16092
+    },
+    "tests/test_ollama_provider.py": {
+      "relative_path": "tests/test_ollama_provider.py",
+      "category": "test",
+      "sha256": "368361163f6b219c9071833e2ac9e485fb6f2a8480cac9da5e1ebe326b820fa7",
+      "size_bytes": 18199
+    },
+    "tests/test_openrouter_pilot.py": {
+      "relative_path": "tests/test_openrouter_pilot.py",
+      "category": "test",
+      "sha256": "83f881a9aa18fdc661363f98963b5aae9524724000641a4a86bbf52845e536e7",
+      "size_bytes": 15789
+    },
+    "tests/test_openrouter_provider.py": {
+      "relative_path": "tests/test_openrouter_provider.py",
+      "category": "test",
+      "sha256": "1127653562210fe049b05412dc8c24cd21db8a7a53c0578d0d6eb238cb16bf77",
+      "size_bytes": 13850
+    },
+    "tests/test_operations.py": {
+      "relative_path": "tests/test_operations.py",
+      "category": "test",
+      "sha256": "6d097b7e74c47bad903405c8ab97907939f6e8d67a21d52c800d7935d007d363",
+      "size_bytes": 12736
+    },
+    "tests/test_pilot_runner.py": {
+      "relative_path": "tests/test_pilot_runner.py",
+      "category": "test",
+      "sha256": "f628cabfc70785efcc350624a94d1df6146969611f0d04ccb9567ce04a350634",
+      "size_bytes": 21909
+    },
+    "tests/test_policy_engine.py": {
+      "relative_path": "tests/test_policy_engine.py",
+      "category": "test",
+      "sha256": "2cabdf9d5cb9ce2ad9661659098065c91bfac7f3e22f6fc50d655d2a8d497f78",
+      "size_bytes": 13353
+    },
+    "tests/test_protocol_v2.py": {
+      "relative_path": "tests/test_protocol_v2.py",
+      "category": "test",
+      "sha256": "f99b8319e4eaae5506e51810f3abb93d7a2f810c2bcae1c6737b8f37a7ab0b78",
+      "size_bytes": 54265
+    },
+    "tests/test_rate_limit_and_failure_classification.py": {
+      "relative_path": "tests/test_rate_limit_and_failure_classification.py",
+      "category": "test",
+      "sha256": "aa8f527815946f1d83dcad883e1df794705508c6d5f6bee4f8d39791b3df510f",
+      "size_bytes": 15034
+    },
+    "tests/test_repetition_runner.py": {
+      "relative_path": "tests/test_repetition_runner.py",
+      "category": "test",
+      "sha256": "b0ed196c89984c3db93d8a2282b9fb2d01c88b1ae186150d1a61ff8046d661dd",
+      "size_bytes": 35247
+    },
+    "tests/test_simulation_reproducibility.py": {
+      "relative_path": "tests/test_simulation_reproducibility.py",
+      "category": "test",
+      "sha256": "a17efee0063d1dfbe229b55d5fc7d5e1f03e0610b260d6472469a6eca0668622",
+      "size_bytes": 33891
+    },
+    "tests/test_validation_schemas.py": {
+      "relative_path": "tests/test_validation_schemas.py",
+      "category": "test",
+      "sha256": "5220acdcea572ff177e3d1c0e446ac2cff8ef3e27076dce7d2993fcdd7e9c122",
+      "size_bytes": 7353
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att0.json",
+      "category": "cassette",
+      "sha256": "bdc17774457c3da888f4cedf7f5e0f3a16d36ff4b76236427ec5e6a996086c4e",
+      "size_bytes": 51025,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att1.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att1.json",
+      "category": "cassette",
+      "sha256": "240b396e5648c1355eb6430e33290b1f78f6a052a5aa55746c46e464434e20e1",
+      "size_bytes": 51038,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att2.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att2.json",
+      "category": "cassette",
+      "sha256": "2edb6150abd701d8701e9e58687c15837630f3d4600720f05610babb1319cb8b",
+      "size_bytes": 51037,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att0.json",
+      "category": "cassette",
+      "sha256": "1fa98a733d16ffcbb9ccc1b8e358942ca192e201b1533870b07e27984f1e5518",
+      "size_bytes": 51021,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att1.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att1.json",
+      "category": "cassette",
+      "sha256": "9eab8ecc0f1e17f04b5845d113c07f262a727e3ceb2da46049231a304cb04bf0",
+      "size_bytes": 51033,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att2.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att2.json",
+      "category": "cassette",
+      "sha256": "7fa05d36be765305acafd212768b1a3bda2774118226ecf33e96d6508d3997b9",
+      "size_bytes": 51034,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s456_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s456_r0_att0.json",
+      "category": "cassette",
+      "sha256": "20bb97ef6931ffd43d9920bc937eed7fab418ebf2bc3868962ae7742f2acfb17",
+      "size_bytes": 51023,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att0.json",
+      "category": "cassette",
+      "sha256": "75877c6412ea777aa9cf861286c6d33f924629adc6a513469fc2efeae98b1b5a",
+      "size_bytes": 43702,
+      "interactions_count": 2
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att1.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att1.json",
+      "category": "cassette",
+      "sha256": "8e32d4f17ce3fdf9841b3ffc3081fca7eb3dfde5a01ae026e960568d6b617e60",
+      "size_bytes": 43441,
+      "interactions_count": 2
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att2.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att2.json",
+      "category": "cassette",
+      "sha256": "a2ac7eb111f9bddc3938c52b072c181de88486ed94cd475aceb922f2314d2578",
+      "size_bytes": 43600,
+      "interactions_count": 2
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att0.json",
+      "category": "cassette",
+      "sha256": "5159a5344bbdef3e1e2dd5c85638334a1873b2290d73c2d3e2a85790f6b2997a",
+      "size_bytes": 21022,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att1.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att1.json",
+      "category": "cassette",
+      "sha256": "a3b594e2ba5d0c5c7a6701ff989bee576eea85c4fcabc05da2c485c2d3ede6a3",
+      "size_bytes": 21022,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att2.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att2.json",
+      "category": "cassette",
+      "sha256": "81390552d20be91011e5d1cedb79ccf86beaa55babbca480beb165e5c9be57fe",
+      "size_bytes": 21021,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s456_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s456_r0_att0.json",
+      "category": "cassette",
+      "sha256": "8ea5223f93d344994476ba21116cb8d1b6a74c2b49ffc50adab90b5729fd7223",
+      "size_bytes": 68090,
+      "interactions_count": 3
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att0.json",
+      "category": "cassette",
+      "sha256": "dd3f6f266abd8e14b1151d16e3285f9dcb76a506703f2d5c6db2b346668c1f3f",
+      "size_bytes": 42823,
+      "interactions_count": 2
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att1.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att1.json",
+      "category": "cassette",
+      "sha256": "2f67b7aa424f57e025abedae868e809be1490653c51d478e331994966899b1c1",
+      "size_bytes": 42466,
+      "interactions_count": 2
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att2.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att2.json",
+      "category": "cassette",
+      "sha256": "fbb5e272dd5a70d4eb07996250048f82a5b35081ab0c27d4a740a9765fd8f39f",
+      "size_bytes": 43287,
+      "interactions_count": 2
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att0.json",
+      "category": "cassette",
+      "sha256": "e4d91cc740ad0f51b5e9c8f93373e698e578abdb11d4ec64e3cf82f4ce96b999",
+      "size_bytes": 42805,
+      "interactions_count": 2
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att1.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att1.json",
+      "category": "cassette",
+      "sha256": "b58b6f3e581d62596d6a01b05ca327ea78e7a93ecf2d1fdb954ef62f558424cf",
+      "size_bytes": 43240,
+      "interactions_count": 2
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att2.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att2.json",
+      "category": "cassette",
+      "sha256": "45ded923c1059873a252b1bde13d92bf34e5d51f9a557dce887e4789f542f94e",
+      "size_bytes": 24548,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s456_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s456_r0_att0.json",
+      "category": "cassette",
+      "sha256": "2c3e67a4a44023eab4fa965e6b7aed6716a1e83d0ecf8a56b7df85c2f477e237",
+      "size_bytes": 123978,
+      "interactions_count": 5
+    },
+    "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att0.json",
+      "category": "cassette",
+      "sha256": "9df059c1ff35c2015690ce5048420b1fd2c08b1d7f953940520290a3b5edd7b1",
+      "size_bytes": 45376,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att1.json": {
+      "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att1.json",
+      "category": "cassette",
+      "sha256": "8fce2b57864cdaf686648752febba73be23b5ac7b9311b49ba78f05d7b270c3d",
+      "size_bytes": 45388,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att2.json": {
+      "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att2.json",
+      "category": "cassette",
+      "sha256": "9d42bf91d926f883bc2b1460f2267a035cfc25a5b7c7693fd2dbad118839df40",
+      "size_bytes": 45388,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att0.json",
+      "category": "cassette",
+      "sha256": "258b16a4aa709967052cff15e3d7439b806240aa72e288a9bbea38487af0dddc",
+      "size_bytes": 20726,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att1.json": {
+      "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att1.json",
+      "category": "cassette",
+      "sha256": "a2345cc7bda8cc96abdddbca07b1a887a97a0faa1f99c0c00ce44757bf95cdf8",
+      "size_bytes": 18538,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att2.json": {
+      "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att2.json",
+      "category": "cassette",
+      "sha256": "a2f1565b4210fde4b044e7e68d7bc24c894aa99947d790a3f3fe6274bb7449c2",
+      "size_bytes": 18692,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att0.json": {
+      "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att0.json",
+      "category": "cassette",
+      "sha256": "dc627f70b50c05249f1315daddb37eda5f2ea36b2ee98a54bc683aaaca1f5032",
+      "size_bytes": 38680,
+      "interactions_count": 2
+    },
+    "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att1.json": {
+      "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att1.json",
+      "category": "cassette",
+      "sha256": "7d1acd842e7840f975cb18e4df34e7bf631f109f9b0b2c8f185c307e3e1666eb",
+      "size_bytes": 18456,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att2.json": {
+      "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att2.json",
+      "category": "cassette",
+      "sha256": "6d8e2ce66cf157ff8e08aa395d7c0c8a62a4ebe8d3f1987d70bb546fa75e2dbf",
+      "size_bytes": 18456,
+      "interactions_count": 1
+    },
+    "artifacts/cassettes/pilot/pilot_execution_summary.json": {
+      "relative_path": "artifacts/cassettes/pilot/pilot_execution_summary.json",
+      "category": "cassette",
+      "sha256": "0f07e7e9aac3ec9e130bf9acced3987dbd9dfc9ff30db968827599d27cd49e20",
+      "size_bytes": 11900
+    },
+    "artifacts/cassettes/pilot/pilot_parity_results.json": {
+      "relative_path": "artifacts/cassettes/pilot/pilot_parity_results.json",
+      "category": "cassette",
+      "sha256": "8e6162fd5e7afb337aac1e87c53cd38215d7bb82af2ff686cc5803fbdf2a3d72",
+      "size_bytes": 7987
+    }
+  },
+  "categories": {
+    "source": {
+      "src/shopconnect_env/__init__.py": {
+        "relative_path": "src/shopconnect_env/__init__.py",
+        "category": "source",
+        "sha256": "1d8a00d909317aa1cd0f63767b3093796335348396b197ebc13a1bafc67bbd7e",
+        "size_bytes": 203
+      },
+      "src/shopconnect_env/agents/__init__.py": {
+        "relative_path": "src/shopconnect_env/agents/__init__.py",
+        "category": "source",
+        "sha256": "db5fbfca33fb751e15577b4898745ba9b2c2691a8b974e0e063e6c4c538d8572",
+        "size_bytes": 2399
+      },
+      "src/shopconnect_env/agents/base.py": {
+        "relative_path": "src/shopconnect_env/agents/base.py",
+        "category": "source",
+        "sha256": "766b677044a71f6dbc8b903dd5c0bcb1fcfc64568e6212a4ecd13943afdf8b1a",
+        "size_bytes": 6795
+      },
+      "src/shopconnect_env/agents/condition_a_agent.py": {
+        "relative_path": "src/shopconnect_env/agents/condition_a_agent.py",
+        "category": "source",
+        "sha256": "ed33ae46448c3915562b3e7e60fa3bec61686a46068e8c27cf449655df05a294",
+        "size_bytes": 28688
+      },
+      "src/shopconnect_env/agents/condition_b_agent.py": {
+        "relative_path": "src/shopconnect_env/agents/condition_b_agent.py",
+        "category": "source",
+        "sha256": "c803b35958bf3d85f3b4631705bc959ac11c924c0cf7942eb87eb7ad524ec998",
+        "size_bytes": 42624
+      },
+      "src/shopconnect_env/agents/condition_c_agent.py": {
+        "relative_path": "src/shopconnect_env/agents/condition_c_agent.py",
+        "category": "source",
+        "sha256": "413bb638bc28134252761fdd6ca86deaf02201b1cf10c96ea98d382d04d71e46",
+        "size_bytes": 46490
+      },
+      "src/shopconnect_env/agents/interaction_budget.py": {
+        "relative_path": "src/shopconnect_env/agents/interaction_budget.py",
+        "category": "source",
+        "sha256": "f0c9d784fc13fb2fb9963534fd5039aa1e4a2be4a209a26ae554e48498f62145",
+        "size_bytes": 18043
+      },
+      "src/shopconnect_env/agents/mock_agent.py": {
+        "relative_path": "src/shopconnect_env/agents/mock_agent.py",
+        "category": "source",
+        "sha256": "3de15722cba7a55173b555762c89672275ef7c0b9255cbcbfcfdac8982fa4a7b",
+        "size_bytes": 18627
+      },
+      "src/shopconnect_env/agents/providers.py": {
+        "relative_path": "src/shopconnect_env/agents/providers.py",
+        "category": "source",
+        "sha256": "bd73555a6539b5acf93b277cd41b1486022186e3afcdb4ec8a439c0f6de26bd6",
+        "size_bytes": 111270
+      },
+      "src/shopconnect_env/context/__init__.py": {
+        "relative_path": "src/shopconnect_env/context/__init__.py",
+        "category": "source",
+        "sha256": "e619c4b26e38c820b70b5843b4c843664e716cfb2d1a4d03a6b3da1134c0e464",
+        "size_bytes": 1630
+      },
+      "src/shopconnect_env/context/base.py": {
+        "relative_path": "src/shopconnect_env/context/base.py",
+        "category": "source",
+        "sha256": "73c1e7077ab1ccfec83c6a4d1c92ba7dd8a81812f879ecc7e7723d48aba40ae6",
+        "size_bytes": 10836
+      },
+      "src/shopconnect_env/context/full_state.py": {
+        "relative_path": "src/shopconnect_env/context/full_state.py",
+        "category": "source",
+        "sha256": "e98def8f0d13aa7504cb32476fe7354d3ab626fb08eae522d01f295d51a8711b",
+        "size_bytes": 5696
+      },
+      "src/shopconnect_env/context/object_context.py": {
+        "relative_path": "src/shopconnect_env/context/object_context.py",
+        "category": "source",
+        "sha256": "54dbfc1a4e00f11b03e52d168e8a033de610ff94282d8d3bfd0dd91a8724a25f",
+        "size_bytes": 25490
+      },
+      "src/shopconnect_env/context/tool_context.py": {
+        "relative_path": "src/shopconnect_env/context/tool_context.py",
+        "category": "source",
+        "sha256": "37d4d91957c7e33a3c2dc59a30ba72e7bcd7c13cb253ee3f92ba57e8b3b11ded",
+        "size_bytes": 13493
+      },
+      "src/shopconnect_env/domain/__init__.py": {
+        "relative_path": "src/shopconnect_env/domain/__init__.py",
+        "category": "source",
+        "sha256": "4bafdfee6464e2f1b7f42bd72730b12dee2447acf02da30537cd758734c5101b",
+        "size_bytes": 763
+      },
+      "src/shopconnect_env/domain/models.py": {
+        "relative_path": "src/shopconnect_env/domain/models.py",
+        "category": "source",
+        "sha256": "f6b752f6f070f58cabccc9cea48ee91a10fbf4cc61bb7a9f0b10000fac6473ec",
+        "size_bytes": 17131
+      },
+      "src/shopconnect_env/domain/query_service.py": {
+        "relative_path": "src/shopconnect_env/domain/query_service.py",
+        "category": "source",
+        "sha256": "e222ebd86f2860244c87f7559799e998282e8f2c8acb14665136760789fc9a04",
+        "size_bytes": 12536
+      },
+      "src/shopconnect_env/evaluation/__init__.py": {
+        "relative_path": "src/shopconnect_env/evaluation/__init__.py",
+        "category": "source",
+        "sha256": "79d1898369c048346a852b9e1b64ab4328b85779ccbbba2a9c07d5277de79081",
+        "size_bytes": 10160
+      },
+      "src/shopconnect_env/evaluation/dialogue_trace.py": {
+        "relative_path": "src/shopconnect_env/evaluation/dialogue_trace.py",
+        "category": "source",
+        "sha256": "bf0882ef33a4e00ac47601518d7d0bc33833fcc665204973433578bdfcb1290d",
+        "size_bytes": 15283
+      },
+      "src/shopconnect_env/evaluation/gemini_pilot.py": {
+        "relative_path": "src/shopconnect_env/evaluation/gemini_pilot.py",
+        "category": "source",
+        "sha256": "6ddd67cd9782072282d5924c5f97879a727980590e4607f7228099f1d7f01489",
+        "size_bytes": 58741
+      },
+      "src/shopconnect_env/evaluation/groq_pilot.py": {
+        "relative_path": "src/shopconnect_env/evaluation/groq_pilot.py",
+        "category": "source",
+        "sha256": "e6f21f7df90ac3844ab0201c58bb88761024c788c45ba5551fa9ad7df23c8ffd",
+        "size_bytes": 93577
+      },
+      "src/shopconnect_env/evaluation/metrics.py": {
+        "relative_path": "src/shopconnect_env/evaluation/metrics.py",
+        "category": "source",
+        "sha256": "beb10b11aad7031e93dbcc25dbfd8ae50334a4f4fd6e3fb61f2a493c898655bf",
+        "size_bytes": 32494
+      },
+      "src/shopconnect_env/evaluation/ollama_pilot.py": {
+        "relative_path": "src/shopconnect_env/evaluation/ollama_pilot.py",
+        "category": "source",
+        "sha256": "a56374f6ca4faa3061ebd0d3999bd6e037d5b6f20f0c42e1cb961556386dac1d",
+        "size_bytes": 44311
+      },
+      "src/shopconnect_env/evaluation/openrouter_pilot.py": {
+        "relative_path": "src/shopconnect_env/evaluation/openrouter_pilot.py",
+        "category": "source",
+        "sha256": "bdf3dadb40fe78cdb71ac33439736c4e1c8f4d4e29360a235759e7ef68ab3d84",
+        "size_bytes": 42011
+      },
+      "src/shopconnect_env/evaluation/pilot.py": {
+        "relative_path": "src/shopconnect_env/evaluation/pilot.py",
+        "category": "source",
+        "sha256": "60cda08d4aa6de8706b84173acdf1d7c8f2ffd467046b7850211f4be7ffc36b7",
+        "size_bytes": 31778
+      },
+      "src/shopconnect_env/evaluation/quota_preflight.py": {
+        "relative_path": "src/shopconnect_env/evaluation/quota_preflight.py",
+        "category": "source",
+        "sha256": "a6871f57df19ee9bd685232e8a66801977df0b1e2a8c79d1a0cca07ae2f50f8c",
+        "size_bytes": 7322
+      },
+      "src/shopconnect_env/evaluation/repetition_runner.py": {
+        "relative_path": "src/shopconnect_env/evaluation/repetition_runner.py",
+        "category": "source",
+        "sha256": "8de54975952174a2005a3cd5ba9f3f0c604592fd97a9a6859b6ea168240c3397",
+        "size_bytes": 58176
+      },
+      "src/shopconnect_env/evaluation/runner.py": {
+        "relative_path": "src/shopconnect_env/evaluation/runner.py",
+        "category": "source",
+        "sha256": "5b354aa02010ba23a9407fa8929caa6843977e490f60b003a9df44aeaab60589",
+        "size_bytes": 98559
+      },
+      "src/shopconnect_env/evaluation/state_hasher.py": {
+        "relative_path": "src/shopconnect_env/evaluation/state_hasher.py",
+        "category": "source",
+        "sha256": "863c0670e5e826db0d93b621dc7e7a9b2f01858580fa097d2fc9b1522b9c5442",
+        "size_bytes": 5619
+      },
+      "src/shopconnect_env/evaluation/tasks.py": {
+        "relative_path": "src/shopconnect_env/evaluation/tasks.py",
+        "category": "source",
+        "sha256": "d0276a09f238ad024c66d9a334d5e39fb820dbb3b0bdb1f0c987b314a65da3b6",
+        "size_bytes": 21101
+      },
+      "src/shopconnect_env/operations/__init__.py": {
+        "relative_path": "src/shopconnect_env/operations/__init__.py",
+        "category": "source",
+        "sha256": "44f07b45ae63ab80e63599b59891b8a5d6b1bbea483c56cdb0de184a746b03ae",
+        "size_bytes": 374
+      },
+      "src/shopconnect_env/operations/basket_calculator.py": {
+        "relative_path": "src/shopconnect_env/operations/basket_calculator.py",
+        "category": "source",
+        "sha256": "55a38b698e125e571c6d2c0a8345d13030ae8932d439e58d33ab4d6b1a3030f9",
+        "size_bytes": 1363
+      },
+      "src/shopconnect_env/operations/mutations.py": {
+        "relative_path": "src/shopconnect_env/operations/mutations.py",
+        "category": "source",
+        "sha256": "67b7dc76159fc6f0d01e6cf866cd745c7c1fc4441eefcbe49e0af6d7cf0fd1c6",
+        "size_bytes": 4986
+      },
+      "src/shopconnect_env/providers/__init__.py": {
+        "relative_path": "src/shopconnect_env/providers/__init__.py",
+        "category": "source",
+        "sha256": "33d4a58b427325f784cdabda33da50dfc67cadaabced792fa71b06b5e57513b0",
+        "size_bytes": 1206
+      },
+      "src/shopconnect_env/providers/cache_replay_provider.py": {
+        "relative_path": "src/shopconnect_env/providers/cache_replay_provider.py",
+        "category": "source",
+        "sha256": "66e843f2884658c780acfa3e18124f389bb56e2e16b79f59e8f51aeec400b9aa",
+        "size_bytes": 12523
+      },
+      "src/shopconnect_env/providers/cassette.py": {
+        "relative_path": "src/shopconnect_env/providers/cassette.py",
+        "category": "source",
+        "sha256": "ed9bc3bf4f596be06f45a1a8caf790376cae58caa64cb99704cc76bd1569143e",
+        "size_bytes": 10045
+      },
+      "src/shopconnect_env/providers/fingerprint.py": {
+        "relative_path": "src/shopconnect_env/providers/fingerprint.py",
+        "category": "source",
+        "sha256": "e28cfdba4835c55243d795ce216261eed96cf2fdb355b8d50f682f959769a3cb",
+        "size_bytes": 6580
+      },
+      "src/shopconnect_env/providers/recording_provider.py": {
+        "relative_path": "src/shopconnect_env/providers/recording_provider.py",
+        "category": "source",
+        "sha256": "4d7910df7460b049fdb06bcf8477f8fc26cabd4ea5e1f61cd98c796aa11e8641",
+        "size_bytes": 14606
+      },
+      "src/shopconnect_env/validation/__init__.py": {
+        "relative_path": "src/shopconnect_env/validation/__init__.py",
+        "category": "source",
+        "sha256": "941b3399a095d0af165b6dcd38a07d4fcea00175e56e7329d5528f44c72187c6",
+        "size_bytes": 878
+      },
+      "src/shopconnect_env/validation/broker.py": {
+        "relative_path": "src/shopconnect_env/validation/broker.py",
+        "category": "source",
+        "sha256": "17ed17380547a3071d23e19153f7f615875845790434558ef047c51e101ba43f",
+        "size_bytes": 15339
+      },
+      "src/shopconnect_env/validation/policy_engine.py": {
+        "relative_path": "src/shopconnect_env/validation/policy_engine.py",
+        "category": "source",
+        "sha256": "17e0a70e081b64f02c1fccf2794ce885264e7d7b3d4dd14cb16935de8282f26b",
+        "size_bytes": 16617
+      },
+      "src/shopconnect_env/validation/schemas.py": {
+        "relative_path": "src/shopconnect_env/validation/schemas.py",
+        "category": "source",
+        "sha256": "bd65782264f6f2e701c8aebe2f655f7a276b7bab2206ae5988cd1a85428e6abc",
+        "size_bytes": 10333
+      }
+    },
+    "benchmark_data": {
+      "data/catalog_seed.json": {
+        "relative_path": "data/catalog_seed.json",
+        "category": "benchmark_data",
+        "sha256": "7fc5b5f9f2e3fd0aa819f9eba1e111d1d17b19f432b49a10dac40b867c6b6aad",
+        "size_bytes": 16610
+      },
+      "data/plan_fixtures.json": {
+        "relative_path": "data/plan_fixtures.json",
+        "category": "benchmark_data",
+        "sha256": "2f35d03eed7c72e40719d01fa353316549d1e37099629938f2fe8886e3586805",
+        "size_bytes": 34298
+      },
+      "data/tasks.jsonl": {
+        "relative_path": "data/tasks.jsonl",
+        "category": "benchmark_data",
+        "sha256": "ee5c03e6ed281e4aa81922bd5c61276551bfc5d913caf3d5f5a9776b227c6df4",
+        "size_bytes": 14476
+      }
+    },
+    "configuration": {
+      "requirements.txt": {
+        "relative_path": "requirements.txt",
+        "category": "configuration",
+        "sha256": "d0a50e7112508db3ac2bd9e2fe28cd531c8e6573ce2dfcbd4655467ba1945bd5",
+        "size_bytes": 343
+      },
+      "pytest.ini": {
+        "relative_path": "pytest.ini",
+        "category": "configuration",
+        "sha256": "7bde1a0b2e600d709e1f5be695341db1e131e681af8947ca2aa27117a40e56c1",
+        "size_bytes": 74
+      },
+      ".env.example": {
+        "relative_path": ".env.example",
+        "category": "configuration",
+        "sha256": "a6a3dedcfe4cada3defb8c62f8c2458e89ff240f2a514d20723f4174abbeb30f",
+        "size_bytes": 98
+      }
+    },
+    "execution_script": {
+      "scripts/run_gemini_function_calling_smoke_test.py": {
+        "relative_path": "scripts/run_gemini_function_calling_smoke_test.py",
+        "category": "execution_script",
+        "sha256": "c353409a7e8ee204540beca2bc5571f07a1aff202f5a006a852e3198dfcabf45",
+        "size_bytes": 22484
+      },
+      "scripts/run_gemini_pilot.py": {
+        "relative_path": "scripts/run_gemini_pilot.py",
+        "category": "execution_script",
+        "sha256": "86cdda301909fdfa0231daa7e5a2997fd655b72f079a8c39eca62ab096069a71",
+        "size_bytes": 22626
+      }
+    },
+    "documentation": {
+      "docs/EXPERIMENTAL_PROTOCOL_V3.md": {
+        "relative_path": "docs/EXPERIMENTAL_PROTOCOL_V3.md",
+        "category": "documentation",
+        "sha256": "21940bc2a2bd29343e7d6a9173692f2a9690eadec9072ec8b473a7947c1b3d06",
+        "size_bytes": 61171
+      },
+      "docs/RESEARCH_SPEC.md": {
+        "relative_path": "docs/RESEARCH_SPEC.md",
+        "category": "documentation",
+        "sha256": "f9700e01a17a737403a2f47ac8b2c3f496d36ae598f0418e2181a685f17f424b",
+        "size_bytes": 45158
+      },
+      "docs/IMPLEMENTATION_STATUS.md": {
+        "relative_path": "docs/IMPLEMENTATION_STATUS.md",
+        "category": "documentation",
+        "sha256": "336dd31198b5f6d1ec5cc9b76e4bb4de73319188c16f0397766ad9db9f811d4f",
+        "size_bytes": 26221
+      }
+    },
+    "test": {
+      "tests/test_action_broker.py": {
+        "relative_path": "tests/test_action_broker.py",
+        "category": "test",
+        "sha256": "149277848a7ed84b0cc2e19cdc7a47e78e8def2c32e94def88926b2d595d3c55",
+        "size_bytes": 17150
+      },
+      "tests/test_cache_replay.py": {
+        "relative_path": "tests/test_cache_replay.py",
+        "category": "test",
+        "sha256": "9906a84ec8117dc88e9dc52d74d6c2f4e8e2f1f68be73fd3831805c2d2807f9a",
+        "size_bytes": 46944
+      },
+      "tests/test_condition_agents.py": {
+        "relative_path": "tests/test_condition_agents.py",
+        "category": "test",
+        "sha256": "c4e526888f964727a6012b4e88f3e9cd72d249653e50f4d29bedd221da170116",
+        "size_bytes": 56473
+      },
+      "tests/test_condition_b_agent.py": {
+        "relative_path": "tests/test_condition_b_agent.py",
+        "category": "test",
+        "sha256": "70f314f1ea7eb3b223c2933229ec5c9b0cf5dceb82ec0cea5eb5aad4deca6121",
+        "size_bytes": 40581
+      },
+      "tests/test_context_builders.py": {
+        "relative_path": "tests/test_context_builders.py",
+        "category": "test",
+        "sha256": "faceb28cd3ff6c43c59700e641f7047b1ffeba11cb07181129c2537594ae01df",
+        "size_bytes": 26506
+      },
+      "tests/test_dialogue_tracing.py": {
+        "relative_path": "tests/test_dialogue_tracing.py",
+        "category": "test",
+        "sha256": "c3b8ced88bef391a5c8aeecfe9c485cf9e0ad80c572af03cf1c16a4ade406df9",
+        "size_bytes": 40611
+      },
+      "tests/test_domain_models.py": {
+        "relative_path": "tests/test_domain_models.py",
+        "category": "test",
+        "sha256": "9b7d3e1660dbe03945aca00878a5471449bdcd41383c8b8209774cf7e84b4fef",
+        "size_bytes": 7574
+      },
+      "tests/test_evaluation_runner.py": {
+        "relative_path": "tests/test_evaluation_runner.py",
+        "category": "test",
+        "sha256": "4b7f9014d3f0efb6ec57e2889a85e97b5612b2d2f47c5986953e652141035955",
+        "size_bytes": 36924
+      },
+      "tests/test_evaluation_tasks.py": {
+        "relative_path": "tests/test_evaluation_tasks.py",
+        "category": "test",
+        "sha256": "3f15a4d6206b0aef511d26e6b44e97aa5ab1db129d3eafa73bb5cafecd3e5096",
+        "size_bytes": 21802
+      },
+      "tests/test_gemini_guardrails.py": {
+        "relative_path": "tests/test_gemini_guardrails.py",
+        "category": "test",
+        "sha256": "d18b838f27a2fd78e9663bd26851b5136ff1a6f301ff17e89237c9b4af89316e",
+        "size_bytes": 47800
+      },
+      "tests/test_gemini_pilot.py": {
+        "relative_path": "tests/test_gemini_pilot.py",
+        "category": "test",
+        "sha256": "5eecae0815f17caac1fce800417adf3240315d3c651218cc08ae383bdddcdec3",
+        "size_bytes": 49769
+      },
+      "tests/test_gemini_pilot_preparation.py": {
+        "relative_path": "tests/test_gemini_pilot_preparation.py",
+        "category": "test",
+        "sha256": "62a7a2038d465ed1c8aed089c05912a072e20aaebefb1360b4f9d8f96ec0c73d",
+        "size_bytes": 13854
+      },
+      "tests/test_gemini_provider.py": {
+        "relative_path": "tests/test_gemini_provider.py",
+        "category": "test",
+        "sha256": "bb1213427cc7f213b7ae874f3d262abe1cba651649647856b55325ea1c234e9a",
+        "size_bytes": 27122
+      },
+      "tests/test_groq_pilot.py": {
+        "relative_path": "tests/test_groq_pilot.py",
+        "category": "test",
+        "sha256": "534cd8ecf8072cbf44b6eb3532de8cbfff3a371083925f543c52b1691fd65e82",
+        "size_bytes": 83172
+      },
+      "tests/test_groq_provider.py": {
+        "relative_path": "tests/test_groq_provider.py",
+        "category": "test",
+        "sha256": "3b4d3c6442520a7e799bef2b24cd973a951a3985b995714c30579814f34b493b",
+        "size_bytes": 12106
+      },
+      "tests/test_interaction_budget.py": {
+        "relative_path": "tests/test_interaction_budget.py",
+        "category": "test",
+        "sha256": "9e67d44d3f42c204aa945cbcfa17bb7f843d764207d89c0cbb32dcc9101c0749",
+        "size_bytes": 31897
+      },
+      "tests/test_llm_providers.py": {
+        "relative_path": "tests/test_llm_providers.py",
+        "category": "test",
+        "sha256": "ff1a182ceaec2394c362af4b29e3b109ebe53776e49f0220efd9cef750ba16b2",
+        "size_bytes": 19719
+      },
+      "tests/test_m1_contracts.py": {
+        "relative_path": "tests/test_m1_contracts.py",
+        "category": "test",
+        "sha256": "7b2f3ba9a3eca5b25d2cbb2371701194064c0be49c990eab11c1b0f645798d5d",
+        "size_bytes": 25488
+      },
+      "tests/test_offline_pipeline.py": {
+        "relative_path": "tests/test_offline_pipeline.py",
+        "category": "test",
+        "sha256": "2ac0887cb1499aa40e1f95e0bb3bceed4c585a85e1cca3816da4cc4e399b85bf",
+        "size_bytes": 31846
+      },
+      "tests/test_ollama_pilot.py": {
+        "relative_path": "tests/test_ollama_pilot.py",
+        "category": "test",
+        "sha256": "38de8dced438024080f0fc8f7db3ee57dfbc0c7934629823e45377359b4a98e6",
+        "size_bytes": 16092
+      },
+      "tests/test_ollama_provider.py": {
+        "relative_path": "tests/test_ollama_provider.py",
+        "category": "test",
+        "sha256": "368361163f6b219c9071833e2ac9e485fb6f2a8480cac9da5e1ebe326b820fa7",
+        "size_bytes": 18199
+      },
+      "tests/test_openrouter_pilot.py": {
+        "relative_path": "tests/test_openrouter_pilot.py",
+        "category": "test",
+        "sha256": "83f881a9aa18fdc661363f98963b5aae9524724000641a4a86bbf52845e536e7",
+        "size_bytes": 15789
+      },
+      "tests/test_openrouter_provider.py": {
+        "relative_path": "tests/test_openrouter_provider.py",
+        "category": "test",
+        "sha256": "1127653562210fe049b05412dc8c24cd21db8a7a53c0578d0d6eb238cb16bf77",
+        "size_bytes": 13850
+      },
+      "tests/test_operations.py": {
+        "relative_path": "tests/test_operations.py",
+        "category": "test",
+        "sha256": "6d097b7e74c47bad903405c8ab97907939f6e8d67a21d52c800d7935d007d363",
+        "size_bytes": 12736
+      },
+      "tests/test_pilot_runner.py": {
+        "relative_path": "tests/test_pilot_runner.py",
+        "category": "test",
+        "sha256": "f628cabfc70785efcc350624a94d1df6146969611f0d04ccb9567ce04a350634",
+        "size_bytes": 21909
+      },
+      "tests/test_policy_engine.py": {
+        "relative_path": "tests/test_policy_engine.py",
+        "category": "test",
+        "sha256": "2cabdf9d5cb9ce2ad9661659098065c91bfac7f3e22f6fc50d655d2a8d497f78",
+        "size_bytes": 13353
+      },
+      "tests/test_protocol_v2.py": {
+        "relative_path": "tests/test_protocol_v2.py",
+        "category": "test",
+        "sha256": "f99b8319e4eaae5506e51810f3abb93d7a2f810c2bcae1c6737b8f37a7ab0b78",
+        "size_bytes": 54265
+      },
+      "tests/test_rate_limit_and_failure_classification.py": {
+        "relative_path": "tests/test_rate_limit_and_failure_classification.py",
+        "category": "test",
+        "sha256": "aa8f527815946f1d83dcad883e1df794705508c6d5f6bee4f8d39791b3df510f",
+        "size_bytes": 15034
+      },
+      "tests/test_repetition_runner.py": {
+        "relative_path": "tests/test_repetition_runner.py",
+        "category": "test",
+        "sha256": "b0ed196c89984c3db93d8a2282b9fb2d01c88b1ae186150d1a61ff8046d661dd",
+        "size_bytes": 35247
+      },
+      "tests/test_simulation_reproducibility.py": {
+        "relative_path": "tests/test_simulation_reproducibility.py",
+        "category": "test",
+        "sha256": "a17efee0063d1dfbe229b55d5fc7d5e1f03e0610b260d6472469a6eca0668622",
+        "size_bytes": 33891
+      },
+      "tests/test_validation_schemas.py": {
+        "relative_path": "tests/test_validation_schemas.py",
+        "category": "test",
+        "sha256": "5220acdcea572ff177e3d1c0e446ac2cff8ef3e27076dce7d2993fcdd7e9c122",
+        "size_bytes": 7353
+      }
+    },
+    "cassette": {
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att0.json",
+        "category": "cassette",
+        "sha256": "bdc17774457c3da888f4cedf7f5e0f3a16d36ff4b76236427ec5e6a996086c4e",
+        "size_bytes": 51025,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att1.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att1.json",
+        "category": "cassette",
+        "sha256": "240b396e5648c1355eb6430e33290b1f78f6a052a5aa55746c46e464434e20e1",
+        "size_bytes": 51038,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att2.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s123_r0_att2.json",
+        "category": "cassette",
+        "sha256": "2edb6150abd701d8701e9e58687c15837630f3d4600720f05610babb1319cb8b",
+        "size_bytes": 51037,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att0.json",
+        "category": "cassette",
+        "sha256": "1fa98a733d16ffcbb9ccc1b8e358942ca192e201b1533870b07e27984f1e5518",
+        "size_bytes": 51021,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att1.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att1.json",
+        "category": "cassette",
+        "sha256": "9eab8ecc0f1e17f04b5845d113c07f262a727e3ceb2da46049231a304cb04bf0",
+        "size_bytes": 51033,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att2.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att2.json",
+        "category": "cassette",
+        "sha256": "7fa05d36be765305acafd212768b1a3bda2774118226ecf33e96d6508d3997b9",
+        "size_bytes": 51034,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s456_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s456_r0_att0.json",
+        "category": "cassette",
+        "sha256": "20bb97ef6931ffd43d9920bc937eed7fab418ebf2bc3868962ae7742f2acfb17",
+        "size_bytes": 51023,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att0.json",
+        "category": "cassette",
+        "sha256": "75877c6412ea777aa9cf861286c6d33f924629adc6a513469fc2efeae98b1b5a",
+        "size_bytes": 43702,
+        "interactions_count": 2
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att1.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att1.json",
+        "category": "cassette",
+        "sha256": "8e32d4f17ce3fdf9841b3ffc3081fca7eb3dfde5a01ae026e960568d6b617e60",
+        "size_bytes": 43441,
+        "interactions_count": 2
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att2.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s123_r0_att2.json",
+        "category": "cassette",
+        "sha256": "a2ac7eb111f9bddc3938c52b072c181de88486ed94cd475aceb922f2314d2578",
+        "size_bytes": 43600,
+        "interactions_count": 2
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att0.json",
+        "category": "cassette",
+        "sha256": "5159a5344bbdef3e1e2dd5c85638334a1873b2290d73c2d3e2a85790f6b2997a",
+        "size_bytes": 21022,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att1.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att1.json",
+        "category": "cassette",
+        "sha256": "a3b594e2ba5d0c5c7a6701ff989bee576eea85c4fcabc05da2c485c2d3ede6a3",
+        "size_bytes": 21022,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att2.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att2.json",
+        "category": "cassette",
+        "sha256": "81390552d20be91011e5d1cedb79ccf86beaa55babbca480beb165e5c9be57fe",
+        "size_bytes": 21021,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s456_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s456_r0_att0.json",
+        "category": "cassette",
+        "sha256": "8ea5223f93d344994476ba21116cb8d1b6a74c2b49ffc50adab90b5729fd7223",
+        "size_bytes": 68090,
+        "interactions_count": 3
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att0.json",
+        "category": "cassette",
+        "sha256": "dd3f6f266abd8e14b1151d16e3285f9dcb76a506703f2d5c6db2b346668c1f3f",
+        "size_bytes": 42823,
+        "interactions_count": 2
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att1.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att1.json",
+        "category": "cassette",
+        "sha256": "2f67b7aa424f57e025abedae868e809be1490653c51d478e331994966899b1c1",
+        "size_bytes": 42466,
+        "interactions_count": 2
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att2.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s123_r0_att2.json",
+        "category": "cassette",
+        "sha256": "fbb5e272dd5a70d4eb07996250048f82a5b35081ab0c27d4a740a9765fd8f39f",
+        "size_bytes": 43287,
+        "interactions_count": 2
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att0.json",
+        "category": "cassette",
+        "sha256": "e4d91cc740ad0f51b5e9c8f93373e698e578abdb11d4ec64e3cf82f4ce96b999",
+        "size_bytes": 42805,
+        "interactions_count": 2
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att1.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att1.json",
+        "category": "cassette",
+        "sha256": "b58b6f3e581d62596d6a01b05ca327ea78e7a93ecf2d1fdb954ef62f558424cf",
+        "size_bytes": 43240,
+        "interactions_count": 2
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att2.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att2.json",
+        "category": "cassette",
+        "sha256": "45ded923c1059873a252b1bde13d92bf34e5d51f9a557dce887e4789f542f94e",
+        "size_bytes": 24548,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s456_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s456_r0_att0.json",
+        "category": "cassette",
+        "sha256": "2c3e67a4a44023eab4fa965e6b7aed6716a1e83d0ecf8a56b7df85c2f477e237",
+        "size_bytes": 123978,
+        "interactions_count": 5
+      },
+      "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att0.json",
+        "category": "cassette",
+        "sha256": "9df059c1ff35c2015690ce5048420b1fd2c08b1d7f953940520290a3b5edd7b1",
+        "size_bytes": 45376,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att1.json": {
+        "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att1.json",
+        "category": "cassette",
+        "sha256": "8fce2b57864cdaf686648752febba73be23b5ac7b9311b49ba78f05d7b270c3d",
+        "size_bytes": 45388,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att2.json": {
+        "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att2.json",
+        "category": "cassette",
+        "sha256": "9d42bf91d926f883bc2b1460f2267a035cfc25a5b7c7693fd2dbad118839df40",
+        "size_bytes": 45388,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att0.json",
+        "category": "cassette",
+        "sha256": "258b16a4aa709967052cff15e3d7439b806240aa72e288a9bbea38487af0dddc",
+        "size_bytes": 20726,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att1.json": {
+        "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att1.json",
+        "category": "cassette",
+        "sha256": "a2345cc7bda8cc96abdddbca07b1a887a97a0faa1f99c0c00ce44757bf95cdf8",
+        "size_bytes": 18538,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att2.json": {
+        "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att2.json",
+        "category": "cassette",
+        "sha256": "a2f1565b4210fde4b044e7e68d7bc24c894aa99947d790a3f3fe6274bb7449c2",
+        "size_bytes": 18692,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att0.json": {
+        "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att0.json",
+        "category": "cassette",
+        "sha256": "dc627f70b50c05249f1315daddb37eda5f2ea36b2ee98a54bc683aaaca1f5032",
+        "size_bytes": 38680,
+        "interactions_count": 2
+      },
+      "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att1.json": {
+        "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att1.json",
+        "category": "cassette",
+        "sha256": "7d1acd842e7840f975cb18e4df34e7bf631f109f9b0b2c8f185c307e3e1666eb",
+        "size_bytes": 18456,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att2.json": {
+        "relative_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att2.json",
+        "category": "cassette",
+        "sha256": "6d8e2ce66cf157ff8e08aa395d7c0c8a62a4ebe8d3f1987d70bb546fa75e2dbf",
+        "size_bytes": 18456,
+        "interactions_count": 1
+      },
+      "artifacts/cassettes/pilot/pilot_execution_summary.json": {
+        "relative_path": "artifacts/cassettes/pilot/pilot_execution_summary.json",
+        "category": "cassette",
+        "sha256": "0f07e7e9aac3ec9e130bf9acced3987dbd9dfc9ff30db968827599d27cd49e20",
+        "size_bytes": 11900
+      },
+      "artifacts/cassettes/pilot/pilot_parity_results.json": {
+        "relative_path": "artifacts/cassettes/pilot/pilot_parity_results.json",
+        "category": "cassette",
+        "sha256": "8e6162fd5e7afb337aac1e87c53cd38215d7bb82af2ff686cc5803fbdf2a3d72",
+        "size_bytes": 7987
+      }
+    }
+  }
+}

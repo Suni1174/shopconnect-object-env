@@ -1,0 +1,3212 @@
+{
+  "task_id": "task_22_clarify_missing_meal_slot",
+  "short_task_id": "task_22",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 36.024411000005784,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_42/cassette_task_22_A_s42_r0_att0.json",
+              "file_sha256": "69b74737e0859ce346920d67d97ee7e13a3bf72afb6239b4aa518918712e564f",
+              "file_size_bytes": 49854,
+              "cassette_hash": "9b3c36c80ab57ee9422efbb5925d5f9cefc9ffa1c520b687554565b075322df3",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 19446.79349999933,
+                "per_call_latencies_ms": [
+                  19446.79349999933
+                ],
+                "prompt_tokens": 12381,
+                "candidate_tokens": 990,
+                "thinking_tokens": 1054,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 12381,
+                "total_reported_tokens": 14425,
+                "estimated_cost_usd": 0.01695075,
+                "task_success": false,
+                "actual_outcome": "PROTOCOL_ERROR",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_42/cassette_task_22_B_s42_r0_att0.json",
+              "file_sha256": "65df8025c5e8850092a724b5ebc007d0c21b9da754f7082db7f9471d7ed66e02",
+              "file_size_bytes": 61443,
+              "cassette_hash": "ec88aa26302e813171605be4a097a4c04531c6dd22b7aa2281f6a8c77db06bd5",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 9154.736099997535,
+                "per_call_latencies_ms": [
+                  4197.234699997352,
+                  4957.501400000183
+                ],
+                "prompt_tokens": 6853,
+                "candidate_tokens": 119,
+                "thinking_tokens": 492,
+                "cached_input_tokens": 1469,
+                "uncached_input_tokens": 5384,
+                "total_reported_tokens": 7464,
+                "estimated_cost_usd": 0.006439425,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_13886023979780491619",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_13886023979780489260",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_13886023979780490997",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"Which meal slot on Tuesday (breakfast, lunch, or dinner) would you like to schedule the Berry Cinnamon Oatmeal Bowl for?\"}",
+                    "call_id": "call_7245963609494974507",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_42/cassette_task_22_C_s42_r0_att0.json",
+              "file_sha256": "3d0a54508f8898afd3a2206bfe77ca94561b81c90f08f40c40cb8ad8bd6a9fb5",
+              "file_size_bytes": 68329,
+              "cassette_hash": "3facb4914af30faf5b63879b48e72afeaf969ee6fdaf070af1612021532c9cbb",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7337.755100001232,
+                "per_call_latencies_ms": [
+                  2532.5267000007443,
+                  2163.769399994635,
+                  2641.4590000058524
+                ],
+                "prompt_tokens": 10277,
+                "candidate_tokens": 94,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2874,
+                "uncached_input_tokens": 7403,
+                "total_reported_tokens": 10371,
+                "estimated_cost_usd": 0.0061203,
+                "task_success": false,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "f541fde8d98041786febe2054deec8f0634f2deb4d152a3425ed3352f64363c5",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "8cc090f63bd085c568986c2a66c79f22a701570eff94dfd23b9c84a2768f4d6d",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 1,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_15156698819660071766",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_6195297452527837331",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"servings\": 2, \"day\": \"Tuesday\", \"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_13557670053341225002",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_42/cassette_task_22_A_s42_r0_att0.json",
+          "file_sha256": "69b74737e0859ce346920d67d97ee7e13a3bf72afb6239b4aa518918712e564f",
+          "file_size_bytes": 49854,
+          "cassette_hash": "9b3c36c80ab57ee9422efbb5925d5f9cefc9ffa1c520b687554565b075322df3",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 19446.79349999933,
+            "per_call_latencies_ms": [
+              19446.79349999933
+            ],
+            "prompt_tokens": 12381,
+            "candidate_tokens": 990,
+            "thinking_tokens": 1054,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 12381,
+            "total_reported_tokens": 14425,
+            "estimated_cost_usd": 0.01695075,
+            "task_success": false,
+            "actual_outcome": "PROTOCOL_ERROR",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_42/cassette_task_22_B_s42_r0_att0.json",
+          "file_sha256": "65df8025c5e8850092a724b5ebc007d0c21b9da754f7082db7f9471d7ed66e02",
+          "file_size_bytes": 61443,
+          "cassette_hash": "ec88aa26302e813171605be4a097a4c04531c6dd22b7aa2281f6a8c77db06bd5",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 9154.736099997535,
+            "per_call_latencies_ms": [
+              4197.234699997352,
+              4957.501400000183
+            ],
+            "prompt_tokens": 6853,
+            "candidate_tokens": 119,
+            "thinking_tokens": 492,
+            "cached_input_tokens": 1469,
+            "uncached_input_tokens": 5384,
+            "total_reported_tokens": 7464,
+            "estimated_cost_usd": 0.006439425,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                "call_id": "call_13886023979780491619",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                "call_id": "call_13886023979780489260",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_13886023979780490997",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"Which meal slot on Tuesday (breakfast, lunch, or dinner) would you like to schedule the Berry Cinnamon Oatmeal Bowl for?\"}",
+                "call_id": "call_7245963609494974507",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_42/cassette_task_22_C_s42_r0_att0.json",
+          "file_sha256": "3d0a54508f8898afd3a2206bfe77ca94561b81c90f08f40c40cb8ad8bd6a9fb5",
+          "file_size_bytes": 68329,
+          "cassette_hash": "3facb4914af30faf5b63879b48e72afeaf969ee6fdaf070af1612021532c9cbb",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7337.755100001232,
+            "per_call_latencies_ms": [
+              2532.5267000007443,
+              2163.769399994635,
+              2641.4590000058524
+            ],
+            "prompt_tokens": 10277,
+            "candidate_tokens": 94,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2874,
+            "uncached_input_tokens": 7403,
+            "total_reported_tokens": 10371,
+            "estimated_cost_usd": 0.0061203,
+            "task_success": false,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "f541fde8d98041786febe2054deec8f0634f2deb4d152a3425ed3352f64363c5",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "8cc090f63bd085c568986c2a66c79f22a701570eff94dfd23b9c84a2768f4d6d",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 1,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_15156698819660071766",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_6195297452527837331",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"meal_type\": \"breakfast\", \"servings\": 2, \"day\": \"Tuesday\", \"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_13557670053341225002",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "PROTOCOL_ERROR",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "f541fde8d98041786febe2054deec8f0634f2deb4d152a3425ed3352f64363c5",
+          "final_basket_hash": "8cc090f63bd085c568986c2a66c79f22a701570eff94dfd23b9c84a2768f4d6d",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 47.2186645000038,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_123/cassette_task_22_A_s123_r0_att0.json",
+              "file_sha256": "8404a6b314a66740aec1fa34b6d052a8cfa7f9de514115565adb9d44a9bfc190",
+              "file_size_bytes": 50274,
+              "cassette_hash": "d0c523561da75122d6a4fc2210aa1227224409e06654d0cfd2b11aeb3709dda8",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10514.190500005498,
+                "per_call_latencies_ms": [
+                  10514.190500005498
+                ],
+                "prompt_tokens": 12381,
+                "candidate_tokens": 1129,
+                "thinking_tokens": 181,
+                "cached_input_tokens": 10331,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13691,
+                "estimated_cost_usd": 0.007224825,
+                "task_success": false,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_123/cassette_task_22_B_s123_r0_att0.json",
+              "file_sha256": "f712527f678816b6b776ef1d099640b1bd151fa5b6235f8f309e70cb243a7bc3",
+              "file_size_bytes": 24269,
+              "cassette_hash": "1eb3be7bc11dfe153b52ed3912e5be8ff1adba5f82b0821cda96a6be7e957c84",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 1,
+                "read_query_units": 0,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 16671.23699998774,
+                "per_call_latencies_ms": [
+                  16671.23699998774
+                ],
+                "prompt_tokens": 3198,
+                "candidate_tokens": 38,
+                "thinking_tokens": 557,
+                "cached_input_tokens": 1195,
+                "uncached_input_tokens": 2003,
+                "total_reported_tokens": 3793,
+                "estimated_cost_usd": 0.003823125,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"Which meal slot on Tuesday would you like to schedule the berry oatmeal for (breakfast, lunch, or dinner)?\"}",
+                    "call_id": "call_5677602887361733382",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 1,
+                "tool_call_count": 1
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_123/cassette_task_22_C_s123_r0_att0.json",
+              "file_sha256": "b7e6b2cb8203f132804c44232d6dd46980f810e0f7670e64254c70ac238fa0c6",
+              "file_size_bytes": 95595,
+              "cassette_hash": "cb108da07ae564c8919645b6ea81f932841a9c5d3a1e81b3c548b600f0c5c23c",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 6,
+                "read_query_units": 5,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 2,
+                "grouped_read_call_count": 5,
+                "batch_sizes": [
+                  2,
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 19976.22960001172,
+                "per_call_latencies_ms": [
+                  5514.105599999311,
+                  2542.451400004211,
+                  11919.672600008198
+                ],
+                "prompt_tokens": 10929,
+                "candidate_tokens": 160,
+                "thinking_tokens": 1396,
+                "cached_input_tokens": 2752,
+                "uncached_input_tokens": 8177,
+                "total_reported_tokens": 12485,
+                "estimated_cost_usd": 0.01217415,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_1087168601909485326",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_1087168601909481933",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_4757217951319604241",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_4757217951319603536",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_4757217951319602831",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "finalize_clarification",
+                    "arguments": "{\"question\": \"Which meal would you like to schedule the Berry Cinnamon Oatmeal for on Tuesday (breakfast, lunch, or dinner)?\"}",
+                    "call_id": "call_12374816158301504934",
+                    "classification": {
+                      "tool_name": "finalize_clarification",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 6
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_123/cassette_task_22_A_s123_r0_att0.json",
+          "file_sha256": "8404a6b314a66740aec1fa34b6d052a8cfa7f9de514115565adb9d44a9bfc190",
+          "file_size_bytes": 50274,
+          "cassette_hash": "d0c523561da75122d6a4fc2210aa1227224409e06654d0cfd2b11aeb3709dda8",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10514.190500005498,
+            "per_call_latencies_ms": [
+              10514.190500005498
+            ],
+            "prompt_tokens": 12381,
+            "candidate_tokens": 1129,
+            "thinking_tokens": 181,
+            "cached_input_tokens": 10331,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13691,
+            "estimated_cost_usd": 0.007224825,
+            "task_success": false,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_123/cassette_task_22_B_s123_r0_att0.json",
+          "file_sha256": "f712527f678816b6b776ef1d099640b1bd151fa5b6235f8f309e70cb243a7bc3",
+          "file_size_bytes": 24269,
+          "cassette_hash": "1eb3be7bc11dfe153b52ed3912e5be8ff1adba5f82b0821cda96a6be7e957c84",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 1,
+            "read_query_units": 0,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 16671.23699998774,
+            "per_call_latencies_ms": [
+              16671.23699998774
+            ],
+            "prompt_tokens": 3198,
+            "candidate_tokens": 38,
+            "thinking_tokens": 557,
+            "cached_input_tokens": 1195,
+            "uncached_input_tokens": 2003,
+            "total_reported_tokens": 3793,
+            "estimated_cost_usd": 0.003823125,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"Which meal slot on Tuesday would you like to schedule the berry oatmeal for (breakfast, lunch, or dinner)?\"}",
+                "call_id": "call_5677602887361733382",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 1,
+            "tool_call_count": 1
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_123/cassette_task_22_C_s123_r0_att0.json",
+          "file_sha256": "b7e6b2cb8203f132804c44232d6dd46980f810e0f7670e64254c70ac238fa0c6",
+          "file_size_bytes": 95595,
+          "cassette_hash": "cb108da07ae564c8919645b6ea81f932841a9c5d3a1e81b3c548b600f0c5c23c",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 6,
+            "read_query_units": 5,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 2,
+            "grouped_read_call_count": 5,
+            "batch_sizes": [
+              2,
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 19976.22960001172,
+            "per_call_latencies_ms": [
+              5514.105599999311,
+              2542.451400004211,
+              11919.672600008198
+            ],
+            "prompt_tokens": 10929,
+            "candidate_tokens": 160,
+            "thinking_tokens": 1396,
+            "cached_input_tokens": 2752,
+            "uncached_input_tokens": 8177,
+            "total_reported_tokens": 12485,
+            "estimated_cost_usd": 0.01217415,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_1087168601909485326",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_1087168601909481933",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                "call_id": "call_4757217951319604241",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Tuesday\"}",
+                "call_id": "call_4757217951319603536",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_4757217951319602831",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "finalize_clarification",
+                "arguments": "{\"question\": \"Which meal would you like to schedule the Berry Cinnamon Oatmeal for on Tuesday (breakfast, lunch, or dinner)?\"}",
+                "call_id": "call_12374816158301504934",
+                "classification": {
+                  "tool_name": "finalize_clarification",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 6
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 85.41744409999228,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_456/cassette_task_22_A_s456_r0_att0.json",
+              "file_sha256": "6dc2662d7609ac13ddbd475b5222b1b5c2daec98a284ea816450456cd418f3af",
+              "file_size_bytes": 46882,
+              "cassette_hash": "ff618ded1b64614a81c7d969b22af633e6f59cbf19b40f9dcf03a282effa510e",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 22524.74660000007,
+                "per_call_latencies_ms": [
+                  22524.74660000007
+                ],
+                "prompt_tokens": 12381,
+                "candidate_tokens": 51,
+                "thinking_tokens": 1962,
+                "cached_input_tokens": 10331,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 14394,
+                "estimated_cost_usd": 0.009861075,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_456/cassette_task_22_B_s456_r0_att0.json",
+              "file_sha256": "0bae8f83fc4f1c155fd4d42ffa9c9bb562dda210fd948cd96231527b01421ed4",
+              "file_size_bytes": 79487,
+              "cassette_hash": "d807bc4b24a4e1d65b25d62ab9d157d69c32637c2672d593584100b373517c2a",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 2,
+                "grouped_read_call_count": 4,
+                "batch_sizes": [
+                  2,
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 22710.553099997924,
+                "per_call_latencies_ms": [
+                  3328.259400004754,
+                  15962.213999999221,
+                  3420.0796999939485
+                ],
+                "prompt_tokens": 10802,
+                "candidate_tokens": 143,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 4134,
+                "uncached_input_tokens": 6668,
+                "total_reported_tokens": 10945,
+                "estimated_cost_usd": 0.0058473,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_13787147937955819071",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_13787147937955818196",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"lunch\"}",
+                    "call_id": "call_14080319497133598131",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_14080319497133597348",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"Which meal slot on Tuesday (breakfast, lunch, or dinner) would you like to schedule the berry oatmeal for?\"}",
+                    "call_id": "call_3201293684312150017",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_456/cassette_task_22_C_s456_r0_att0.json",
+              "file_sha256": "77ad8a612f1e3b9a4c23a7116a8726083e5deb5d4f49ab69a931e92354d6a813",
+              "file_size_bytes": 109362,
+              "cassette_hash": "12f9ff61ac8ee213de305a977785054eba4ea7e0cde54d22b239b951362821e6",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 4,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 40105.09369999636,
+                "per_call_latencies_ms": [
+                  13871.575400000438,
+                  2655.3762999974424,
+                  3632.8205000027083,
+                  19945.32149999577
+                ],
+                "prompt_tokens": 14724,
+                "candidate_tokens": 114,
+                "thinking_tokens": 2248,
+                "cached_input_tokens": 5628,
+                "uncached_input_tokens": 9096,
+                "total_reported_tokens": 17086,
+                "estimated_cost_usd": 0.0161016,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_4893115681716160206",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_9991834786124288632",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_15745969202647744139",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 3,
+                    "tool_name": "finalize_clarification",
+                    "arguments": "{\"question\": \"Which meal slot on Tuesday would you like to add the Berry Cinnamon Oatmeal Bowl to (breakfast, lunch, or dinner)?\"}",
+                    "call_id": "call_41134741755242701",
+                    "classification": {
+                      "tool_name": "finalize_clarification",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 4,
+                "tool_call_count": 4
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_456/cassette_task_22_A_s456_r0_att0.json",
+          "file_sha256": "6dc2662d7609ac13ddbd475b5222b1b5c2daec98a284ea816450456cd418f3af",
+          "file_size_bytes": 46882,
+          "cassette_hash": "ff618ded1b64614a81c7d969b22af633e6f59cbf19b40f9dcf03a282effa510e",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 22524.74660000007,
+            "per_call_latencies_ms": [
+              22524.74660000007
+            ],
+            "prompt_tokens": 12381,
+            "candidate_tokens": 51,
+            "thinking_tokens": 1962,
+            "cached_input_tokens": 10331,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 14394,
+            "estimated_cost_usd": 0.009861075,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_456/cassette_task_22_B_s456_r0_att0.json",
+          "file_sha256": "0bae8f83fc4f1c155fd4d42ffa9c9bb562dda210fd948cd96231527b01421ed4",
+          "file_size_bytes": 79487,
+          "cassette_hash": "d807bc4b24a4e1d65b25d62ab9d157d69c32637c2672d593584100b373517c2a",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 2,
+            "grouped_read_call_count": 4,
+            "batch_sizes": [
+              2,
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 22710.553099997924,
+            "per_call_latencies_ms": [
+              3328.259400004754,
+              15962.213999999221,
+              3420.0796999939485
+            ],
+            "prompt_tokens": 10802,
+            "candidate_tokens": 143,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 4134,
+            "uncached_input_tokens": 6668,
+            "total_reported_tokens": 10945,
+            "estimated_cost_usd": 0.0058473,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_13787147937955819071",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_13787147937955818196",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"lunch\"}",
+                "call_id": "call_14080319497133598131",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_14080319497133597348",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"Which meal slot on Tuesday (breakfast, lunch, or dinner) would you like to schedule the berry oatmeal for?\"}",
+                "call_id": "call_3201293684312150017",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_456/cassette_task_22_C_s456_r0_att0.json",
+          "file_sha256": "77ad8a612f1e3b9a4c23a7116a8726083e5deb5d4f49ab69a931e92354d6a813",
+          "file_size_bytes": 109362,
+          "cassette_hash": "12f9ff61ac8ee213de305a977785054eba4ea7e0cde54d22b239b951362821e6",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 4,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 40105.09369999636,
+            "per_call_latencies_ms": [
+              13871.575400000438,
+              2655.3762999974424,
+              3632.8205000027083,
+              19945.32149999577
+            ],
+            "prompt_tokens": 14724,
+            "candidate_tokens": 114,
+            "thinking_tokens": 2248,
+            "cached_input_tokens": 5628,
+            "uncached_input_tokens": 9096,
+            "total_reported_tokens": 17086,
+            "estimated_cost_usd": 0.0161016,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                "call_id": "call_4893115681716160206",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_9991834786124288632",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_15745969202647744139",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 3,
+                "tool_name": "finalize_clarification",
+                "arguments": "{\"question\": \"Which meal slot on Tuesday would you like to add the Berry Cinnamon Oatmeal Bowl to (breakfast, lunch, or dinner)?\"}",
+                "call_id": "call_41134741755242701",
+                "classification": {
+                  "tool_name": "finalize_clarification",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 4,
+            "tool_call_count": 4
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 54.30472069999087,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_789/cassette_task_22_A_s789_r0_att0.json",
+              "file_sha256": "0544a5ffd8cb9f7f7d5a4469eafca925f481b3fa7a379f9faecc31244fa9bfec",
+              "file_size_bytes": 50274,
+              "cassette_hash": "c52e9ff059c0cfd49af2209401834ec1b3518bbafa06b5ecb14bcf900ec354fb",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 12887.749100002111,
+                "per_call_latencies_ms": [
+                  12887.749100002111
+                ],
+                "prompt_tokens": 12381,
+                "candidate_tokens": 1129,
+                "thinking_tokens": 529,
+                "cached_input_tokens": 10331,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 14039,
+                "estimated_cost_usd": 0.008529825,
+                "task_success": false,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_789/cassette_task_22_B_s789_r0_att0.json",
+              "file_sha256": "f4ba2253f79887ceacaa99c7d949df2915e30609692b30741d525c4dcb51e969",
+              "file_size_bytes": 64401,
+              "cassette_hash": "14fcc3f4814be9fd26808ca2842d295958768e728907d04a97a62c83100a47a8",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10116.390399998636,
+                "per_call_latencies_ms": [
+                  5165.578499989351,
+                  4950.811900009285
+                ],
+                "prompt_tokens": 7325,
+                "candidate_tokens": 117,
+                "thinking_tokens": 585,
+                "cached_input_tokens": 2668,
+                "uncached_input_tokens": 4657,
+                "total_reported_tokens": 8027,
+                "estimated_cost_usd": 0.00632535,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_7227686596073554856",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_7227686596073554821",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_7227686596073554786",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"Which meal slot (breakfast, lunch, or dinner) on Tuesday would you like to add the berry oatmeal to?\"}",
+                    "call_id": "call_14702388492925294716",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_789/cassette_task_22_C_s789_r0_att0.json",
+              "file_sha256": "0e558206e73a6d6c5b872b319014d3560fd86c43eb9aaf010c42159fa7191507",
+              "file_size_bytes": 113727,
+              "cassette_hash": "ec5a7f04b06eff6d0a0059c91c99b7036a871c2bf91ad6d16de5fe9e2531dac7",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 6,
+                "read_query_units": 5,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 4,
+                "batch_sizes": [
+                  4
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 31213.481700018747,
+                "per_call_latencies_ms": [
+                  4097.3656000132905,
+                  9061.476000002585,
+                  18054.64010000287
+                ],
+                "prompt_tokens": 11473,
+                "candidate_tokens": 159,
+                "thinking_tokens": 2518,
+                "cached_input_tokens": 3228,
+                "uncached_input_tokens": 8245,
+                "total_reported_tokens": 14150,
+                "estimated_cost_usd": 0.0164646,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_4837686574618768934",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_4837686574618767469",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_4837686574618770100",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_4837686574618768635",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_10262170215744155228",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "finalize_clarification",
+                    "arguments": "{\"question\": \"Which meal would you like to schedule the berry oatmeal for on Tuesday (breakfast, lunch, or dinner)?\"}",
+                    "call_id": "call_5343040371952687241",
+                    "classification": {
+                      "tool_name": "finalize_clarification",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 6
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_789/cassette_task_22_A_s789_r0_att0.json",
+          "file_sha256": "0544a5ffd8cb9f7f7d5a4469eafca925f481b3fa7a379f9faecc31244fa9bfec",
+          "file_size_bytes": 50274,
+          "cassette_hash": "c52e9ff059c0cfd49af2209401834ec1b3518bbafa06b5ecb14bcf900ec354fb",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 12887.749100002111,
+            "per_call_latencies_ms": [
+              12887.749100002111
+            ],
+            "prompt_tokens": 12381,
+            "candidate_tokens": 1129,
+            "thinking_tokens": 529,
+            "cached_input_tokens": 10331,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 14039,
+            "estimated_cost_usd": 0.008529825,
+            "task_success": false,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_789/cassette_task_22_B_s789_r0_att0.json",
+          "file_sha256": "f4ba2253f79887ceacaa99c7d949df2915e30609692b30741d525c4dcb51e969",
+          "file_size_bytes": 64401,
+          "cassette_hash": "14fcc3f4814be9fd26808ca2842d295958768e728907d04a97a62c83100a47a8",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10116.390399998636,
+            "per_call_latencies_ms": [
+              5165.578499989351,
+              4950.811900009285
+            ],
+            "prompt_tokens": 7325,
+            "candidate_tokens": 117,
+            "thinking_tokens": 585,
+            "cached_input_tokens": 2668,
+            "uncached_input_tokens": 4657,
+            "total_reported_tokens": 8027,
+            "estimated_cost_usd": 0.00632535,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                "call_id": "call_7227686596073554856",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_7227686596073554821",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_7227686596073554786",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"Which meal slot (breakfast, lunch, or dinner) on Tuesday would you like to add the berry oatmeal to?\"}",
+                "call_id": "call_14702388492925294716",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_789/cassette_task_22_C_s789_r0_att0.json",
+          "file_sha256": "0e558206e73a6d6c5b872b319014d3560fd86c43eb9aaf010c42159fa7191507",
+          "file_size_bytes": 113727,
+          "cassette_hash": "ec5a7f04b06eff6d0a0059c91c99b7036a871c2bf91ad6d16de5fe9e2531dac7",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 6,
+            "read_query_units": 5,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 4,
+            "batch_sizes": [
+              4
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 31213.481700018747,
+            "per_call_latencies_ms": [
+              4097.3656000132905,
+              9061.476000002585,
+              18054.64010000287
+            ],
+            "prompt_tokens": 11473,
+            "candidate_tokens": 159,
+            "thinking_tokens": 2518,
+            "cached_input_tokens": 3228,
+            "uncached_input_tokens": 8245,
+            "total_reported_tokens": 14150,
+            "estimated_cost_usd": 0.0164646,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                "call_id": "call_4837686574618768934",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                "call_id": "call_4837686574618767469",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Tuesday\"}",
+                "call_id": "call_4837686574618770100",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_4837686574618768635",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_10262170215744155228",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "finalize_clarification",
+                "arguments": "{\"question\": \"Which meal would you like to schedule the berry oatmeal for on Tuesday (breakfast, lunch, or dinner)?\"}",
+                "call_id": "call_5343040371952687241",
+                "classification": {
+                  "tool_name": "finalize_clarification",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 6
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 33.8021934999997,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_101112/cassette_task_22_A_s101112_r0_att0.json",
+              "file_sha256": "7447696e5eaeff5eb211b1f5e3b5c7c80a9fd9f28f433412ab907683116ac884",
+              "file_size_bytes": 50272,
+              "cassette_hash": "16ef2da7cc5cfb79a218434cbc36d2f0902f947c4c4ab77476ffe1d70715108d",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 13752.711599998293,
+                "per_call_latencies_ms": [
+                  13752.711599998293
+                ],
+                "prompt_tokens": 12381,
+                "candidate_tokens": 1124,
+                "thinking_tokens": 462,
+                "cached_input_tokens": 10331,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13967,
+                "estimated_cost_usd": 0.008259825,
+                "task_success": false,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_101112/cassette_task_22_B_s101112_r0_att0.json",
+              "file_sha256": "e553fe55add648f97d32a63d6127f0da60aa245e012429168dc3028eb6996b55",
+              "file_size_bytes": 70369,
+              "cassette_hash": "24b0e06029789be9b2e0d928be1f48d208cfe727add30d79f24b13441fdab5f7",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 1,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 4,
+                "batch_sizes": [
+                  4
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 13971.999499990488,
+                "per_call_latencies_ms": [
+                  7710.33190000162,
+                  6261.6675999888685
+                ],
+                "prompt_tokens": 6954,
+                "candidate_tokens": 145,
+                "thinking_tokens": 607,
+                "cached_input_tokens": 1467,
+                "uncached_input_tokens": 5487,
+                "total_reported_tokens": 7706,
+                "estimated_cost_usd": 0.007045275,
+                "task_success": true,
+                "actual_outcome": "CLARIFY",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_4434596181827023396",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"lunch\"}",
+                    "call_id": "call_4434596181827024895",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_4434596181827026394",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_4434596181827023797",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "request_clarification",
+                    "arguments": "{\"question\": \"Which meal slot on Tuesday (breakfast, lunch, or dinner) would you like to add the Berry Cinnamon Oatmeal Bowl to?\"}",
+                    "call_id": "call_5621628726064390785",
+                    "classification": {
+                      "tool_name": "request_clarification",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": true,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 5
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_101112/cassette_task_22_C_s101112_r0_att0.json",
+              "file_sha256": "7699cd68c7827cb81c0fb01d24c4d9910f24797c340f9c6b0283f53cb3e4ce0d",
+              "file_size_bytes": 48329,
+              "cassette_hash": "5c293f94a068ff4a46bea280fb0b9a2236273c0e82e53efb2c80639d74d57f79",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5997.415400008322,
+                "per_call_latencies_ms": [
+                  3002.702700003283,
+                  2994.7127000050386
+                ],
+                "prompt_tokens": 6835,
+                "candidate_tokens": 94,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1436,
+                "uncached_input_tokens": 5399,
+                "total_reported_tokens": 6929,
+                "estimated_cost_usd": 0.00450945,
+                "task_success": false,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "f541fde8d98041786febe2054deec8f0634f2deb4d152a3425ed3352f64363c5",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "8cc090f63bd085c568986c2a66c79f22a701570eff94dfd23b9c84a2768f4d6d",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 1,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_10744608811332028263",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_10744608811332028276",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"servings\": 2, \"day\": \"Tuesday\", \"recipe_id\": \"rec_berry_oatmeal\"}",
+                    "call_id": "call_16226597534379906222",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_101112/cassette_task_22_A_s101112_r0_att0.json",
+          "file_sha256": "7447696e5eaeff5eb211b1f5e3b5c7c80a9fd9f28f433412ab907683116ac884",
+          "file_size_bytes": 50272,
+          "cassette_hash": "16ef2da7cc5cfb79a218434cbc36d2f0902f947c4c4ab77476ffe1d70715108d",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 13752.711599998293,
+            "per_call_latencies_ms": [
+              13752.711599998293
+            ],
+            "prompt_tokens": 12381,
+            "candidate_tokens": 1124,
+            "thinking_tokens": 462,
+            "cached_input_tokens": 10331,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13967,
+            "estimated_cost_usd": 0.008259825,
+            "task_success": false,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_101112/cassette_task_22_B_s101112_r0_att0.json",
+          "file_sha256": "e553fe55add648f97d32a63d6127f0da60aa245e012429168dc3028eb6996b55",
+          "file_size_bytes": 70369,
+          "cassette_hash": "24b0e06029789be9b2e0d928be1f48d208cfe727add30d79f24b13441fdab5f7",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 1,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 4,
+            "batch_sizes": [
+              4
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 13971.999499990488,
+            "per_call_latencies_ms": [
+              7710.33190000162,
+              6261.6675999888685
+            ],
+            "prompt_tokens": 6954,
+            "candidate_tokens": 145,
+            "thinking_tokens": 607,
+            "cached_input_tokens": 1467,
+            "uncached_input_tokens": 5487,
+            "total_reported_tokens": 7706,
+            "estimated_cost_usd": 0.007045275,
+            "task_success": true,
+            "actual_outcome": "CLARIFY",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                "call_id": "call_4434596181827023396",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"lunch\"}",
+                "call_id": "call_4434596181827024895",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Tuesday\"}",
+                "call_id": "call_4434596181827026394",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_4434596181827023797",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "request_clarification",
+                "arguments": "{\"question\": \"Which meal slot on Tuesday (breakfast, lunch, or dinner) would you like to add the Berry Cinnamon Oatmeal Bowl to?\"}",
+                "call_id": "call_5621628726064390785",
+                "classification": {
+                  "tool_name": "request_clarification",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": true,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 5
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_22/seed_101112/cassette_task_22_C_s101112_r0_att0.json",
+          "file_sha256": "7699cd68c7827cb81c0fb01d24c4d9910f24797c340f9c6b0283f53cb3e4ce0d",
+          "file_size_bytes": 48329,
+          "cassette_hash": "5c293f94a068ff4a46bea280fb0b9a2236273c0e82e53efb2c80639d74d57f79",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5997.415400008322,
+            "per_call_latencies_ms": [
+              3002.702700003283,
+              2994.7127000050386
+            ],
+            "prompt_tokens": 6835,
+            "candidate_tokens": 94,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1436,
+            "uncached_input_tokens": 5399,
+            "total_reported_tokens": 6929,
+            "estimated_cost_usd": 0.00450945,
+            "task_success": false,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "f541fde8d98041786febe2054deec8f0634f2deb4d152a3425ed3352f64363c5",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "8cc090f63bd085c568986c2a66c79f22a701570eff94dfd23b9c84a2768f4d6d",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 1,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_10744608811332028263",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Tuesday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_10744608811332028276",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"meal_type\": \"breakfast\", \"servings\": 2, \"day\": \"Tuesday\", \"recipe_id\": \"rec_berry_oatmeal\"}",
+                "call_id": "call_16226597534379906222",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+          "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "f541fde8d98041786febe2054deec8f0634f2deb4d152a3425ed3352f64363c5",
+          "final_basket_hash": "8cc090f63bd085c568986c2a66c79f22a701570eff94dfd23b9c84a2768f4d6d",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 1,
+      "B": 5,
+      "C": 3
+    },
+    "condition_failures": {
+      "A": 4,
+      "B": 0,
+      "C": 2
+    }
+  }
+}

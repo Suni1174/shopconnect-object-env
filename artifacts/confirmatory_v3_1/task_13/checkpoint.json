@@ -1,0 +1,3462 @@
+{
+  "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+  "short_task_id": "task_13",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 29.07315819998621,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_42/cassette_task_13_A_s42_r0_att0.json",
+              "file_sha256": "52a72e0a4cc2ea22de98e1145d29f1d0732b922ec1531426714e376c3f1142e8",
+              "file_size_bytes": 44523,
+              "cassette_hash": "810c4935609d0540ba7b628226d658d91bdf7882c47c9c3636bf51d5708f0f36",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 13490.406700002495,
+                "per_call_latencies_ms": [
+                  13490.406700002495
+                ],
+                "prompt_tokens": 10769,
+                "candidate_tokens": 1110,
+                "thinking_tokens": 280,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 10769,
+                "total_reported_tokens": 12159,
+                "estimated_cost_usd": 0.01328925,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_42/cassette_task_13_B_s42_r0_att0.json",
+              "file_sha256": "ad53b3c2705e05eb03a161dc453a82b1ce666f203394ad153d67a1aa4df07d5e",
+              "file_size_bytes": 79637,
+              "cassette_hash": "5c90c3ad0f27e2d8ec59e0158eeb8909a5c769b73a1fe143cfd052785e42f028",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 9627.178700000513,
+                "per_call_latencies_ms": [
+                  2638.625499996124,
+                  3868.04650000704,
+                  3120.5066999973496
+                ],
+                "prompt_tokens": 9911,
+                "candidate_tokens": 135,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2526,
+                "uncached_input_tokens": 7385,
+                "total_reported_tokens": 10046,
+                "estimated_cost_usd": 0.00623445,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_5012975624742228252",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_5012975624742228107",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_5012975624742232058",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_13500424042872890015",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"servings\": 1}",
+                    "call_id": "call_15390221034546286220",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_42/cassette_task_13_C_s42_r0_att0.json",
+              "file_sha256": "e028bec7e3b5b0dd1f8ff9d5c48ae1d6976e0bc7a6689ccb854d689e2b198b8e",
+              "file_size_bytes": 80706,
+              "cassette_hash": "7a198d54245ed5c45d40fc18114ff3c34336b0cf077100cdee91dc2422312055",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5863.246899985825,
+                "per_call_latencies_ms": [
+                  2268.2362999912584,
+                  1671.2980000011157,
+                  1923.7125999934506
+                ],
+                "prompt_tokens": 10201,
+                "candidate_tokens": 130,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2862,
+                "uncached_input_tokens": 7339,
+                "total_reported_tokens": 10331,
+                "estimated_cost_usd": 0.0062064,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_11500638803393288397",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_plan",
+                    "arguments": "{}",
+                    "call_id": "call_11500638803393290106",
+                    "classification": {
+                      "tool_name": "inspect_plan",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_11500638803393287719",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_6600699890844801646",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 1, \"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_104663247571879570",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_42/cassette_task_13_A_s42_r0_att0.json",
+          "file_sha256": "52a72e0a4cc2ea22de98e1145d29f1d0732b922ec1531426714e376c3f1142e8",
+          "file_size_bytes": 44523,
+          "cassette_hash": "810c4935609d0540ba7b628226d658d91bdf7882c47c9c3636bf51d5708f0f36",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 13490.406700002495,
+            "per_call_latencies_ms": [
+              13490.406700002495
+            ],
+            "prompt_tokens": 10769,
+            "candidate_tokens": 1110,
+            "thinking_tokens": 280,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 10769,
+            "total_reported_tokens": 12159,
+            "estimated_cost_usd": 0.01328925,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_42/cassette_task_13_B_s42_r0_att0.json",
+          "file_sha256": "ad53b3c2705e05eb03a161dc453a82b1ce666f203394ad153d67a1aa4df07d5e",
+          "file_size_bytes": 79637,
+          "cassette_hash": "5c90c3ad0f27e2d8ec59e0158eeb8909a5c769b73a1fe143cfd052785e42f028",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 9627.178700000513,
+            "per_call_latencies_ms": [
+              2638.625499996124,
+              3868.04650000704,
+              3120.5066999973496
+            ],
+            "prompt_tokens": 9911,
+            "candidate_tokens": 135,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2526,
+            "uncached_input_tokens": 7385,
+            "total_reported_tokens": 10046,
+            "estimated_cost_usd": 0.00623445,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_5012975624742228252",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_5012975624742228107",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_5012975624742232058",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_13500424042872890015",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"servings\": 1}",
+                "call_id": "call_15390221034546286220",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_42/cassette_task_13_C_s42_r0_att0.json",
+          "file_sha256": "e028bec7e3b5b0dd1f8ff9d5c48ae1d6976e0bc7a6689ccb854d689e2b198b8e",
+          "file_size_bytes": 80706,
+          "cassette_hash": "7a198d54245ed5c45d40fc18114ff3c34336b0cf077100cdee91dc2422312055",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5863.246899985825,
+            "per_call_latencies_ms": [
+              2268.2362999912584,
+              1671.2980000011157,
+              1923.7125999934506
+            ],
+            "prompt_tokens": 10201,
+            "candidate_tokens": 130,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2862,
+            "uncached_input_tokens": 7339,
+            "total_reported_tokens": 10331,
+            "estimated_cost_usd": 0.0062064,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_11500638803393288397",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_plan",
+                "arguments": "{}",
+                "call_id": "call_11500638803393290106",
+                "classification": {
+                  "tool_name": "inspect_plan",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_11500638803393287719",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_6600699890844801646",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 1, \"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_104663247571879570",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 26.92358349999995,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_123/cassette_task_13_A_s123_r0_att0.json",
+              "file_sha256": "35d37551c209913f8506c04f88c40c2559ea4eba2d19679f2a76accbad039373",
+              "file_size_bytes": 44514,
+              "cassette_hash": "c94e00379d32730d01806710cec265853b24a15484fd4f8a65d6ee059b3e3fb0",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11400.370799994562,
+                "per_call_latencies_ms": [
+                  11400.370799994562
+                ],
+                "prompt_tokens": 10769,
+                "candidate_tokens": 1105,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 8720,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 11874,
+                "estimated_cost_usd": 0.0063345,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_123/cassette_task_13_B_s123_r0_att0.json",
+              "file_sha256": "b9be4e236b83c0edffd1fccbf17635d0852e0abb6f2b1fb76e5670c161793b32",
+              "file_size_bytes": 71378,
+              "cassette_hash": "a265e28c54d5f5b42fdd10e29d66ad98f60110e10ecfd2da58c7e567a8c06898",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6879.343499997049,
+                "per_call_latencies_ms": [
+                  2164.3824000057066,
+                  2175.165399996331,
+                  2539.795699995011
+                ],
+                "prompt_tokens": 9749,
+                "candidate_tokens": 109,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 3421,
+                "uncached_input_tokens": 6328,
+                "total_reported_tokens": 9858,
+                "estimated_cost_usd": 0.005411325,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_3356945510601861067",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_3356945510601862170",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_3594282143138727854",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"servings\": 1, \"day\": \"Monday\", \"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_7448158060618903735",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_123/cassette_task_13_C_s123_r0_att0.json",
+              "file_sha256": "4ee7028ac9015b6f7224ead6e796d3734c614b3d760e9354f6fcc5b481072238",
+              "file_size_bytes": 80721,
+              "cassette_hash": "af9f2bd1084dc4ce0f78b3cf6c896580ae479d44ee063810b2d4866af5d5ce37",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 8548.102999993716,
+                "per_call_latencies_ms": [
+                  4689.099399998668,
+                  1801.952199995867,
+                  2057.0513999991817
+                ],
+                "prompt_tokens": 10201,
+                "candidate_tokens": 130,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 4050,
+                "uncached_input_tokens": 6151,
+                "total_reported_tokens": 10331,
+                "estimated_cost_usd": 0.0054045,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_12530540414330157545",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                    "call_id": "call_12530540414330157492",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_plan",
+                    "arguments": "{}",
+                    "call_id": "call_12530540414330157439",
+                    "classification": {
+                      "tool_name": "inspect_plan",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_16221192745525426635",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\", \"servings\": 1, \"day\": \"Monday\"}",
+                    "call_id": "call_9388438976238781911",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_123/cassette_task_13_A_s123_r0_att0.json",
+          "file_sha256": "35d37551c209913f8506c04f88c40c2559ea4eba2d19679f2a76accbad039373",
+          "file_size_bytes": 44514,
+          "cassette_hash": "c94e00379d32730d01806710cec265853b24a15484fd4f8a65d6ee059b3e3fb0",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11400.370799994562,
+            "per_call_latencies_ms": [
+              11400.370799994562
+            ],
+            "prompt_tokens": 10769,
+            "candidate_tokens": 1105,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 8720,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 11874,
+            "estimated_cost_usd": 0.0063345,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_123/cassette_task_13_B_s123_r0_att0.json",
+          "file_sha256": "b9be4e236b83c0edffd1fccbf17635d0852e0abb6f2b1fb76e5670c161793b32",
+          "file_size_bytes": 71378,
+          "cassette_hash": "a265e28c54d5f5b42fdd10e29d66ad98f60110e10ecfd2da58c7e567a8c06898",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6879.343499997049,
+            "per_call_latencies_ms": [
+              2164.3824000057066,
+              2175.165399996331,
+              2539.795699995011
+            ],
+            "prompt_tokens": 9749,
+            "candidate_tokens": 109,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 3421,
+            "uncached_input_tokens": 6328,
+            "total_reported_tokens": 9858,
+            "estimated_cost_usd": 0.005411325,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_3356945510601861067",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_3356945510601862170",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_3594282143138727854",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "replace_meal",
+                "arguments": "{\"meal_type\": \"breakfast\", \"servings\": 1, \"day\": \"Monday\", \"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_7448158060618903735",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_123/cassette_task_13_C_s123_r0_att0.json",
+          "file_sha256": "4ee7028ac9015b6f7224ead6e796d3734c614b3d760e9354f6fcc5b481072238",
+          "file_size_bytes": 80721,
+          "cassette_hash": "af9f2bd1084dc4ce0f78b3cf6c896580ae479d44ee063810b2d4866af5d5ce37",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 8548.102999993716,
+            "per_call_latencies_ms": [
+              4689.099399998668,
+              1801.952199995867,
+              2057.0513999991817
+            ],
+            "prompt_tokens": 10201,
+            "candidate_tokens": 130,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 4050,
+            "uncached_input_tokens": 6151,
+            "total_reported_tokens": 10331,
+            "estimated_cost_usd": 0.0054045,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_12530540414330157545",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                "call_id": "call_12530540414330157492",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_plan",
+                "arguments": "{}",
+                "call_id": "call_12530540414330157439",
+                "classification": {
+                  "tool_name": "inspect_plan",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_16221192745525426635",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\", \"servings\": 1, \"day\": \"Monday\"}",
+                "call_id": "call_9388438976238781911",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 28.35050390000106,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_456/cassette_task_13_A_s456_r0_att0.json",
+              "file_sha256": "fc0afdd82bf00edc0a62ed946f35268f5857ec03076203ce3860c5dd2baf577d",
+              "file_size_bytes": 44512,
+              "cassette_hash": "0c55eaf4ba5074487ad31bf431821bf1458488b211350f01b6aeabfa121c1857",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 15755.521099999896,
+                "per_call_latencies_ms": [
+                  15755.521099999896
+                ],
+                "prompt_tokens": 10769,
+                "candidate_tokens": 1105,
+                "thinking_tokens": 204,
+                "cached_input_tokens": 8720,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 12078,
+                "estimated_cost_usd": 0.0070995,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_456/cassette_task_13_B_s456_r0_att0.json",
+              "file_sha256": "55ab798db0d4140ec3cc3be90180f77524d7c79897e96aa953890c482fb378aa",
+              "file_size_bytes": 62574,
+              "cassette_hash": "7465ce1f109e65a7db94b808e9da6f812ea0f6fd6bdee0869c5a33ccd8a21d2e",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 6,
+                "read_query_units": 5,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 5,
+                "batch_sizes": [
+                  5
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6615.403600007994,
+                "per_call_latencies_ms": [
+                  4465.656000000308,
+                  2149.747600007686
+                ],
+                "prompt_tokens": 6210,
+                "candidate_tokens": 162,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 6210,
+                "total_reported_tokens": 6372,
+                "estimated_cost_usd": 0.005265,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_17583142679125275627",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_17583142679125274628",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_17583142679125277725",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_17583142679125276726",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_17583142679125275727",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_greek_yogurt_bowl\", \"servings\": 1, \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_17813955739569501064",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 6
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_456/cassette_task_13_C_s456_r0_att0.json",
+              "file_sha256": "1f6117d568d3d64fba516345e56a8b5bfc542afb80ef33237967c921f04148f8",
+              "file_size_bytes": 80630,
+              "cassette_hash": "43edb8567fa6daa288387222695327160564e314a888ec137adc534e76eb6ceb",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5883.728900007554,
+                "per_call_latencies_ms": [
+                  2370.6535999954212,
+                  1578.9107000018703,
+                  1934.1646000102628
+                ],
+                "prompt_tokens": 10201,
+                "candidate_tokens": 130,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 4050,
+                "uncached_input_tokens": 6151,
+                "total_reported_tokens": 10331,
+                "estimated_cost_usd": 0.0054045,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_856164856020232576",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                    "call_id": "call_856164856020233921",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_plan",
+                    "arguments": "{}",
+                    "call_id": "call_856164856020231170",
+                    "classification": {
+                      "tool_name": "inspect_plan",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_14892086095024188355",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"servings\": 1, \"meal_type\": \"breakfast\", \"recipe_id\": \"rec_greek_yogurt_bowl\", \"day\": \"Monday\"}",
+                    "call_id": "call_2295120099222131376",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_456/cassette_task_13_A_s456_r0_att0.json",
+          "file_sha256": "fc0afdd82bf00edc0a62ed946f35268f5857ec03076203ce3860c5dd2baf577d",
+          "file_size_bytes": 44512,
+          "cassette_hash": "0c55eaf4ba5074487ad31bf431821bf1458488b211350f01b6aeabfa121c1857",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 15755.521099999896,
+            "per_call_latencies_ms": [
+              15755.521099999896
+            ],
+            "prompt_tokens": 10769,
+            "candidate_tokens": 1105,
+            "thinking_tokens": 204,
+            "cached_input_tokens": 8720,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 12078,
+            "estimated_cost_usd": 0.0070995,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_456/cassette_task_13_B_s456_r0_att0.json",
+          "file_sha256": "55ab798db0d4140ec3cc3be90180f77524d7c79897e96aa953890c482fb378aa",
+          "file_size_bytes": 62574,
+          "cassette_hash": "7465ce1f109e65a7db94b808e9da6f812ea0f6fd6bdee0869c5a33ccd8a21d2e",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 6,
+            "read_query_units": 5,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 5,
+            "batch_sizes": [
+              5
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6615.403600007994,
+            "per_call_latencies_ms": [
+              4465.656000000308,
+              2149.747600007686
+            ],
+            "prompt_tokens": 6210,
+            "candidate_tokens": 162,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 6210,
+            "total_reported_tokens": 6372,
+            "estimated_cost_usd": 0.005265,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_17583142679125275627",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_17583142679125274628",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_17583142679125277725",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_17583142679125276726",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_17583142679125275727",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_greek_yogurt_bowl\", \"servings\": 1, \"meal_type\": \"breakfast\"}",
+                "call_id": "call_17813955739569501064",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 6
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_456/cassette_task_13_C_s456_r0_att0.json",
+          "file_sha256": "1f6117d568d3d64fba516345e56a8b5bfc542afb80ef33237967c921f04148f8",
+          "file_size_bytes": 80630,
+          "cassette_hash": "43edb8567fa6daa288387222695327160564e314a888ec137adc534e76eb6ceb",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5883.728900007554,
+            "per_call_latencies_ms": [
+              2370.6535999954212,
+              1578.9107000018703,
+              1934.1646000102628
+            ],
+            "prompt_tokens": 10201,
+            "candidate_tokens": 130,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 4050,
+            "uncached_input_tokens": 6151,
+            "total_reported_tokens": 10331,
+            "estimated_cost_usd": 0.0054045,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_856164856020232576",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                "call_id": "call_856164856020233921",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_plan",
+                "arguments": "{}",
+                "call_id": "call_856164856020231170",
+                "classification": {
+                  "tool_name": "inspect_plan",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_14892086095024188355",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"servings\": 1, \"meal_type\": \"breakfast\", \"recipe_id\": \"rec_greek_yogurt_bowl\", \"day\": \"Monday\"}",
+                "call_id": "call_2295120099222131376",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 29.237212600011844,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_789/cassette_task_13_A_s789_r0_att0.json",
+              "file_sha256": "fbac6ea193559f1c1677524cc12de37f8fc03c1b42e0c03882fd6293182fa74c",
+              "file_size_bytes": 44527,
+              "cassette_hash": "d765554433894bdee5b3e28880955916e3d4a657560aac93fe25d4a7a54838fd",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10365.884300001198,
+                "per_call_latencies_ms": [
+                  10365.884300001198
+                ],
+                "prompt_tokens": 10769,
+                "candidate_tokens": 1110,
+                "thinking_tokens": 248,
+                "cached_input_tokens": 8720,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 12127,
+                "estimated_cost_usd": 0.00728325,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_789/cassette_task_13_B_s789_r0_att0.json",
+              "file_sha256": "0b067fe7b2516463520dc61d7b7cc763ac079b2c20a04e611b04446c4daf6121",
+              "file_size_bytes": 75472,
+              "cassette_hash": "84bc207027dd05e786d986439b9026e4939c51dbc5364cd5407dfcea98702c11",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 2,
+                "grouped_read_call_count": 4,
+                "batch_sizes": [
+                  2,
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 12683.84500000684,
+                "per_call_latencies_ms": [
+                  2885.0977000111016,
+                  7249.460199993337,
+                  2549.2871000024024
+                ],
+                "prompt_tokens": 9889,
+                "candidate_tokens": 136,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2751,
+                "uncached_input_tokens": 7138,
+                "total_reported_tokens": 10025,
+                "estimated_cost_usd": 0.006069825,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_533341754825906585",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_533341754825907068",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_8900616474774707682",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_8900616474774705551",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\", \"servings\": 1, \"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_10258421838600733542",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_789/cassette_task_13_C_s789_r0_att0.json",
+              "file_sha256": "20506d4b97e68473c44dc88592fe1a6d005f090838afeb93cb2f9255a6728b57",
+              "file_size_bytes": 59026,
+              "cassette_hash": "fb1ba672703f1c55eed89566b010fb2b06e3b985e03807639502d39240bcfa47",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 4,
+                "batch_sizes": [
+                  4
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6116.732700000284,
+                "per_call_latencies_ms": [
+                  3715.3800999949453,
+                  2401.352600005339
+                ],
+                "prompt_tokens": 6750,
+                "candidate_tokens": 130,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2618,
+                "uncached_input_tokens": 4132,
+                "total_reported_tokens": 6880,
+                "estimated_cost_usd": 0.00378285,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_11349897269462900051",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_11349897269462896744",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_11349897269462897533",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_plan",
+                    "arguments": "{}",
+                    "call_id": "call_11349897269462898322",
+                    "classification": {
+                      "tool_name": "inspect_plan",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\", \"servings\": 1}",
+                    "call_id": "call_15544520648392584471",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 5
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_789/cassette_task_13_A_s789_r0_att0.json",
+          "file_sha256": "fbac6ea193559f1c1677524cc12de37f8fc03c1b42e0c03882fd6293182fa74c",
+          "file_size_bytes": 44527,
+          "cassette_hash": "d765554433894bdee5b3e28880955916e3d4a657560aac93fe25d4a7a54838fd",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10365.884300001198,
+            "per_call_latencies_ms": [
+              10365.884300001198
+            ],
+            "prompt_tokens": 10769,
+            "candidate_tokens": 1110,
+            "thinking_tokens": 248,
+            "cached_input_tokens": 8720,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 12127,
+            "estimated_cost_usd": 0.00728325,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_789/cassette_task_13_B_s789_r0_att0.json",
+          "file_sha256": "0b067fe7b2516463520dc61d7b7cc763ac079b2c20a04e611b04446c4daf6121",
+          "file_size_bytes": 75472,
+          "cassette_hash": "84bc207027dd05e786d986439b9026e4939c51dbc5364cd5407dfcea98702c11",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 2,
+            "grouped_read_call_count": 4,
+            "batch_sizes": [
+              2,
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 12683.84500000684,
+            "per_call_latencies_ms": [
+              2885.0977000111016,
+              7249.460199993337,
+              2549.2871000024024
+            ],
+            "prompt_tokens": 9889,
+            "candidate_tokens": 136,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2751,
+            "uncached_input_tokens": 7138,
+            "total_reported_tokens": 10025,
+            "estimated_cost_usd": 0.006069825,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_533341754825906585",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_533341754825907068",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_8900616474774707682",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_8900616474774705551",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\", \"servings\": 1, \"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_10258421838600733542",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_789/cassette_task_13_C_s789_r0_att0.json",
+          "file_sha256": "20506d4b97e68473c44dc88592fe1a6d005f090838afeb93cb2f9255a6728b57",
+          "file_size_bytes": 59026,
+          "cassette_hash": "fb1ba672703f1c55eed89566b010fb2b06e3b985e03807639502d39240bcfa47",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 4,
+            "batch_sizes": [
+              4
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6116.732700000284,
+            "per_call_latencies_ms": [
+              3715.3800999949453,
+              2401.352600005339
+            ],
+            "prompt_tokens": 6750,
+            "candidate_tokens": 130,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2618,
+            "uncached_input_tokens": 4132,
+            "total_reported_tokens": 6880,
+            "estimated_cost_usd": 0.00378285,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_11349897269462900051",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_11349897269462896744",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_11349897269462897533",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_plan",
+                "arguments": "{}",
+                "call_id": "call_11349897269462898322",
+                "classification": {
+                  "tool_name": "inspect_plan",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\", \"servings\": 1}",
+                "call_id": "call_15544520648392584471",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 5
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 57.29475719999755,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_101112/cassette_task_13_A_s101112_r0_att0.json",
+              "file_sha256": "bdf6c48f5e216f4912ec8b2846c9117455ff66c085f17b6125f6243b45ac6e6d",
+              "file_size_bytes": 44539,
+              "cassette_hash": "053923d89eb1f004cb872c0a9229c49c1bf9cd059cb20eb227e6d91f9ea6d673",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11539.651300001424,
+                "per_call_latencies_ms": [
+                  11539.651300001424
+                ],
+                "prompt_tokens": 10769,
+                "candidate_tokens": 1110,
+                "thinking_tokens": 305,
+                "cached_input_tokens": 8720,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 12184,
+                "estimated_cost_usd": 0.007497,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_101112/cassette_task_13_B_s101112_r0_att0.json",
+              "file_sha256": "6bad8909c35429fe68f786e02dcd05f227cba3dbc475307a4ed9833def29b3fc",
+              "file_size_bytes": 51522,
+              "cassette_hash": "46cab9d42b8396d32c9f0f5c16832ea73405dbd8a6d8487609549cf37781834b",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 40752.102400001604,
+                "per_call_latencies_ms": [
+                  35304.462500003865,
+                  5447.639899997739
+                ],
+                "prompt_tokens": 6466,
+                "candidate_tokens": 109,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1286,
+                "uncached_input_tokens": 5180,
+                "total_reported_tokens": 6575,
+                "estimated_cost_usd": 0.0043902,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_13049962378277402303",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_13049962378277403670",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_13049962378277400941",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 1, \"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                    "call_id": "call_879753004775958944",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_101112/cassette_task_13_C_s101112_r0_att0.json",
+              "file_sha256": "5e78898dbb76b01c9cef9e99209f828f1e10d9a86f5c31c714d77c08900b5c52",
+              "file_size_bytes": 52237,
+              "cassette_hash": "ea8757147b4999d21f415f59e2cd94f5b4a887808d238ff650676b25bdfd434f",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4954.592699985369,
+                "per_call_latencies_ms": [
+                  2786.244799994165,
+                  2168.347899991204
+                ],
+                "prompt_tokens": 6673,
+                "candidate_tokens": 106,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2621,
+                "uncached_input_tokens": 4052,
+                "total_reported_tokens": 6779,
+                "estimated_cost_usd": 0.003633075,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                    "call_id": "call_1995273507356567664",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_1995273507356566255",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_plan",
+                    "arguments": "{}",
+                    "call_id": "call_1995273507356568942",
+                    "classification": {
+                      "tool_name": "inspect_plan",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"servings\": 1, \"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_11244741260133619759",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_101112/cassette_task_13_A_s101112_r0_att0.json",
+          "file_sha256": "bdf6c48f5e216f4912ec8b2846c9117455ff66c085f17b6125f6243b45ac6e6d",
+          "file_size_bytes": 44539,
+          "cassette_hash": "053923d89eb1f004cb872c0a9229c49c1bf9cd059cb20eb227e6d91f9ea6d673",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11539.651300001424,
+            "per_call_latencies_ms": [
+              11539.651300001424
+            ],
+            "prompt_tokens": 10769,
+            "candidate_tokens": 1110,
+            "thinking_tokens": 305,
+            "cached_input_tokens": 8720,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 12184,
+            "estimated_cost_usd": 0.007497,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_101112/cassette_task_13_B_s101112_r0_att0.json",
+          "file_sha256": "6bad8909c35429fe68f786e02dcd05f227cba3dbc475307a4ed9833def29b3fc",
+          "file_size_bytes": 51522,
+          "cassette_hash": "46cab9d42b8396d32c9f0f5c16832ea73405dbd8a6d8487609549cf37781834b",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 40752.102400001604,
+            "per_call_latencies_ms": [
+              35304.462500003865,
+              5447.639899997739
+            ],
+            "prompt_tokens": 6466,
+            "candidate_tokens": 109,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1286,
+            "uncached_input_tokens": 5180,
+            "total_reported_tokens": 6575,
+            "estimated_cost_usd": 0.0043902,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_13049962378277402303",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_13049962378277403670",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_13049962378277400941",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 1, \"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                "call_id": "call_879753004775958944",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_13/seed_101112/cassette_task_13_C_s101112_r0_att0.json",
+          "file_sha256": "5e78898dbb76b01c9cef9e99209f828f1e10d9a86f5c31c714d77c08900b5c52",
+          "file_size_bytes": 52237,
+          "cassette_hash": "ea8757147b4999d21f415f59e2cd94f5b4a887808d238ff650676b25bdfd434f",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4954.592699985369,
+            "per_call_latencies_ms": [
+              2786.244799994165,
+              2168.347899991204
+            ],
+            "prompt_tokens": 6673,
+            "candidate_tokens": 106,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2621,
+            "uncached_input_tokens": 4052,
+            "total_reported_tokens": 6779,
+            "estimated_cost_usd": 0.003633075,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_greek_yogurt_bowl\"}",
+                "call_id": "call_1995273507356567664",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_1995273507356566255",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_plan",
+                "arguments": "{}",
+                "call_id": "call_1995273507356568942",
+                "classification": {
+                  "tool_name": "inspect_plan",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"servings\": 1, \"recipe_id\": \"rec_greek_yogurt_bowl\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_11244741260133619759",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "21a12d951eee67f24ac82a5ec90f59bf641c27a0b2f07fbcaddd184fafe743e7",
+          "final_basket_hash": "5e07b550a075c5c25daa1dcad7b67cc00cab8896cc4b6fea18e9b2f2964f3e6e",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "condition_failures": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  }
+}

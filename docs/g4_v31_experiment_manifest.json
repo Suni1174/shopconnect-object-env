@@ -1,0 +1,696 @@
+{
+  "manifest_version": "3.1.0",
+  "milestone": "G4.10.1.3.3",
+  "created_at_utc": "2026-11-26T05:52:00Z",
+  "protocol_version": "v3.1",
+  "task": "task_01_commit_replace_wed_dinner",
+  "repository": {
+    "branch": "main",
+    "head": "f4c30e2f9ca95e032f0e9ebbd38b90ff1c60e59e",
+    "working_tree_state": "v3.1_implementation_frozen"
+  },
+  "environment": {
+    "python_version": "3.14.7",
+    "platform": "win32",
+    "google_genai_sdk_version": "3.1.0"
+  },
+  "experiment_configuration": {
+    "model": "gemini-3.8-flash",
+    "thinking_level": "medium",
+    "max_output_tokens": 2048,
+    "temperature": null,
+    "temperature_status": "omitted_per_provider_specification",
+    "canonical_seeds": [
+      42,
+      123,
+      456,
+      789,
+      101112
+    ],
+    "conditions": [
+      "A",
+      "B",
+      "C"
+    ],
+    "protocol_version": "v3.1",
+    "target_artifact_namespace": "artifacts/confirmatory_v3_1/task_01/",
+    "expected_trial_identities_count": 15,
+    "max_block_reruns": 2
+  },
+  "summary_counts": {
+    "source": 43,
+    "test": 34,
+    "benchmark_data": 3,
+    "configuration": 3,
+    "execution_script": 2,
+    "documentation": 7,
+    "total_entries": 92
+  },
+  "root_manifest_sha256": "b0966da8d3478cc13ba23301281502fd0ce9424854a0939abcc39d66dff51d65",
+  "entries": {
+    "src/shopconnect_env/__init__.py": {
+      "relative_path": "src/shopconnect_env/__init__.py",
+      "category": "source",
+      "sha256": "e6a05e09a24917cf6c679d61a9d0fa8cf52176b2919c7b4026d40e6b32516778",
+      "size_bytes": 448,
+      "lines_of_code": 19
+    },
+    "src/shopconnect_env/agents/__init__.py": {
+      "relative_path": "src/shopconnect_env/agents/__init__.py",
+      "category": "source",
+      "sha256": "db5fbfca33fb751e15577b4898745ba9b2c2691a8b974e0e063e6c4c538d8572",
+      "size_bytes": 2399,
+      "lines_of_code": 89
+    },
+    "src/shopconnect_env/agents/base.py": {
+      "relative_path": "src/shopconnect_env/agents/base.py",
+      "category": "source",
+      "sha256": "766b677044a71f6dbc8b903dd5c0bcb1fcfc64568e6212a4ecd13943afdf8b1a",
+      "size_bytes": 6795,
+      "lines_of_code": 174
+    },
+    "src/shopconnect_env/agents/condition_a_agent.py": {
+      "relative_path": "src/shopconnect_env/agents/condition_a_agent.py",
+      "category": "source",
+      "sha256": "ed33ae46448c3915562b3e7e60fa3bec61686a46068e8c27cf449655df05a294",
+      "size_bytes": 28688,
+      "lines_of_code": 721
+    },
+    "src/shopconnect_env/agents/condition_b_agent.py": {
+      "relative_path": "src/shopconnect_env/agents/condition_b_agent.py",
+      "category": "source",
+      "sha256": "76a19e23f2870714976822dae0e98181a8e1a861acbb82dc2e5e70dea7b4025f",
+      "size_bytes": 46330,
+      "lines_of_code": 980
+    },
+    "src/shopconnect_env/agents/condition_c_agent.py": {
+      "relative_path": "src/shopconnect_env/agents/condition_c_agent.py",
+      "category": "source",
+      "sha256": "5a97adde88e596571389c05ccf98df11b61aa2e46ab12a48fc8ef40ad75dd199",
+      "size_bytes": 50178,
+      "lines_of_code": 1075
+    },
+    "src/shopconnect_env/agents/interaction_budget.py": {
+      "relative_path": "src/shopconnect_env/agents/interaction_budget.py",
+      "category": "source",
+      "sha256": "6707a8489ef855cc38d83b6c27b4f2958bc824946a7f22ff35821b7ea0ad00f5",
+      "size_bytes": 24928,
+      "lines_of_code": 564
+    },
+    "src/shopconnect_env/agents/mock_agent.py": {
+      "relative_path": "src/shopconnect_env/agents/mock_agent.py",
+      "category": "source",
+      "sha256": "3de15722cba7a55173b555762c89672275ef7c0b9255cbcbfcfdac8982fa4a7b",
+      "size_bytes": 18627,
+      "lines_of_code": 427
+    },
+    "src/shopconnect_env/agents/providers.py": {
+      "relative_path": "src/shopconnect_env/agents/providers.py",
+      "category": "source",
+      "sha256": "bd73555a6539b5acf93b277cd41b1486022186e3afcdb4ec8a439c0f6de26bd6",
+      "size_bytes": 111270,
+      "lines_of_code": 2583
+    },
+    "src/shopconnect_env/context/__init__.py": {
+      "relative_path": "src/shopconnect_env/context/__init__.py",
+      "category": "source",
+      "sha256": "e619c4b26e38c820b70b5843b4c843664e716cfb2d1a4d03a6b3da1134c0e464",
+      "size_bytes": 1630,
+      "lines_of_code": 52
+    },
+    "src/shopconnect_env/context/base.py": {
+      "relative_path": "src/shopconnect_env/context/base.py",
+      "category": "source",
+      "sha256": "73c1e7077ab1ccfec83c6a4d1c92ba7dd8a81812f879ecc7e7723d48aba40ae6",
+      "size_bytes": 10836,
+      "lines_of_code": 321
+    },
+    "src/shopconnect_env/context/full_state.py": {
+      "relative_path": "src/shopconnect_env/context/full_state.py",
+      "category": "source",
+      "sha256": "e98def8f0d13aa7504cb32476fe7354d3ab626fb08eae522d01f295d51a8711b",
+      "size_bytes": 5696,
+      "lines_of_code": 124
+    },
+    "src/shopconnect_env/context/object_context.py": {
+      "relative_path": "src/shopconnect_env/context/object_context.py",
+      "category": "source",
+      "sha256": "70403bdcde039d43330ee957a795daaa10667dc0d287178e491315667899118a",
+      "size_bytes": 28012,
+      "lines_of_code": 641
+    },
+    "src/shopconnect_env/context/tool_context.py": {
+      "relative_path": "src/shopconnect_env/context/tool_context.py",
+      "category": "source",
+      "sha256": "fb02be770bdfa548f8b8ac1857bb1b2332364577c57a5766d7943817152d5a97",
+      "size_bytes": 15695,
+      "lines_of_code": 343
+    },
+    "src/shopconnect_env/domain/__init__.py": {
+      "relative_path": "src/shopconnect_env/domain/__init__.py",
+      "category": "source",
+      "sha256": "4bafdfee6464e2f1b7f42bd72730b12dee2447acf02da30537cd758734c5101b",
+      "size_bytes": 763,
+      "lines_of_code": 39
+    },
+    "src/shopconnect_env/domain/models.py": {
+      "relative_path": "src/shopconnect_env/domain/models.py",
+      "category": "source",
+      "sha256": "f6b752f6f070f58cabccc9cea48ee91a10fbf4cc61bb7a9f0b10000fac6473ec",
+      "size_bytes": 17131,
+      "lines_of_code": 466
+    },
+    "src/shopconnect_env/domain/query_service.py": {
+      "relative_path": "src/shopconnect_env/domain/query_service.py",
+      "category": "source",
+      "sha256": "e222ebd86f2860244c87f7559799e998282e8f2c8acb14665136760789fc9a04",
+      "size_bytes": 12536,
+      "lines_of_code": 356
+    },
+    "src/shopconnect_env/evaluation/__init__.py": {
+      "relative_path": "src/shopconnect_env/evaluation/__init__.py",
+      "category": "source",
+      "sha256": "79d1898369c048346a852b9e1b64ab4328b85779ccbbba2a9c07d5277de79081",
+      "size_bytes": 10160,
+      "lines_of_code": 242
+    },
+    "src/shopconnect_env/evaluation/dialogue_trace.py": {
+      "relative_path": "src/shopconnect_env/evaluation/dialogue_trace.py",
+      "category": "source",
+      "sha256": "bf0882ef33a4e00ac47601518d7d0bc33833fcc665204973433578bdfcb1290d",
+      "size_bytes": 15283,
+      "lines_of_code": 418
+    },
+    "src/shopconnect_env/evaluation/gemini_pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/gemini_pilot.py",
+      "category": "source",
+      "sha256": "6ddd67cd9782072282d5924c5f97879a727980590e4607f7228099f1d7f01489",
+      "size_bytes": 58741,
+      "lines_of_code": 1335
+    },
+    "src/shopconnect_env/evaluation/groq_pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/groq_pilot.py",
+      "category": "source",
+      "sha256": "e6f21f7df90ac3844ab0201c58bb88761024c788c45ba5551fa9ad7df23c8ffd",
+      "size_bytes": 93577,
+      "lines_of_code": 2236
+    },
+    "src/shopconnect_env/evaluation/metrics.py": {
+      "relative_path": "src/shopconnect_env/evaluation/metrics.py",
+      "category": "source",
+      "sha256": "beb10b11aad7031e93dbcc25dbfd8ae50334a4f4fd6e3fb61f2a493c898655bf",
+      "size_bytes": 32494,
+      "lines_of_code": 800
+    },
+    "src/shopconnect_env/evaluation/ollama_pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/ollama_pilot.py",
+      "category": "source",
+      "sha256": "a56374f6ca4faa3061ebd0d3999bd6e037d5b6f20f0c42e1cb961556386dac1d",
+      "size_bytes": 44311,
+      "lines_of_code": 1069
+    },
+    "src/shopconnect_env/evaluation/openrouter_pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/openrouter_pilot.py",
+      "category": "source",
+      "sha256": "bdf3dadb40fe78cdb71ac33439736c4e1c8f4d4e29360a235759e7ef68ab3d84",
+      "size_bytes": 42011,
+      "lines_of_code": 1030
+    },
+    "src/shopconnect_env/evaluation/pilot.py": {
+      "relative_path": "src/shopconnect_env/evaluation/pilot.py",
+      "category": "source",
+      "sha256": "60cda08d4aa6de8706b84173acdf1d7c8f2ffd467046b7850211f4be7ffc36b7",
+      "size_bytes": 31778,
+      "lines_of_code": 754
+    },
+    "src/shopconnect_env/evaluation/quota_preflight.py": {
+      "relative_path": "src/shopconnect_env/evaluation/quota_preflight.py",
+      "category": "source",
+      "sha256": "a6871f57df19ee9bd685232e8a66801977df0b1e2a8c79d1a0cca07ae2f50f8c",
+      "size_bytes": 7322,
+      "lines_of_code": 175
+    },
+    "src/shopconnect_env/evaluation/repetition_runner.py": {
+      "relative_path": "src/shopconnect_env/evaluation/repetition_runner.py",
+      "category": "source",
+      "sha256": "8de54975952174a2005a3cd5ba9f3f0c604592fd97a9a6859b6ea168240c3397",
+      "size_bytes": 58176,
+      "lines_of_code": 1237
+    },
+    "src/shopconnect_env/evaluation/runner.py": {
+      "relative_path": "src/shopconnect_env/evaluation/runner.py",
+      "category": "source",
+      "sha256": "cc213b1943a504f4f0120b12a47f7418f2c3e62fefd7ec3efdf5f09fa1a4f774",
+      "size_bytes": 99516,
+      "lines_of_code": 2052
+    },
+    "src/shopconnect_env/evaluation/state_hasher.py": {
+      "relative_path": "src/shopconnect_env/evaluation/state_hasher.py",
+      "category": "source",
+      "sha256": "863c0670e5e826db0d93b621dc7e7a9b2f01858580fa097d2fc9b1522b9c5442",
+      "size_bytes": 5619,
+      "lines_of_code": 146
+    },
+    "src/shopconnect_env/evaluation/tasks.py": {
+      "relative_path": "src/shopconnect_env/evaluation/tasks.py",
+      "category": "source",
+      "sha256": "d0276a09f238ad024c66d9a334d5e39fb820dbb3b0bdb1f0c987b314a65da3b6",
+      "size_bytes": 21101,
+      "lines_of_code": 465
+    },
+    "src/shopconnect_env/operations/__init__.py": {
+      "relative_path": "src/shopconnect_env/operations/__init__.py",
+      "category": "source",
+      "sha256": "44f07b45ae63ab80e63599b59891b8a5d6b1bbea483c56cdb0de184a746b03ae",
+      "size_bytes": 374,
+      "lines_of_code": 13
+    },
+    "src/shopconnect_env/operations/basket_calculator.py": {
+      "relative_path": "src/shopconnect_env/operations/basket_calculator.py",
+      "category": "source",
+      "sha256": "55a38b698e125e571c6d2c0a8345d13030ae8932d439e58d33ab4d6b1a3030f9",
+      "size_bytes": 1363,
+      "lines_of_code": 46
+    },
+    "src/shopconnect_env/operations/mutations.py": {
+      "relative_path": "src/shopconnect_env/operations/mutations.py",
+      "category": "source",
+      "sha256": "67b7dc76159fc6f0d01e6cf866cd745c7c1fc4441eefcbe49e0af6d7cf0fd1c6",
+      "size_bytes": 4986,
+      "lines_of_code": 153
+    },
+    "src/shopconnect_env/protocol.py": {
+      "relative_path": "src/shopconnect_env/protocol.py",
+      "category": "source",
+      "sha256": "5af3fdb1688e4ab359dd0f8ab62334f0e16cc5e9dc45d96b3656cb751be12277",
+      "size_bytes": 4160,
+      "lines_of_code": 119
+    },
+    "src/shopconnect_env/providers/__init__.py": {
+      "relative_path": "src/shopconnect_env/providers/__init__.py",
+      "category": "source",
+      "sha256": "33d4a58b427325f784cdabda33da50dfc67cadaabced792fa71b06b5e57513b0",
+      "size_bytes": 1206,
+      "lines_of_code": 41
+    },
+    "src/shopconnect_env/providers/cache_replay_provider.py": {
+      "relative_path": "src/shopconnect_env/providers/cache_replay_provider.py",
+      "category": "source",
+      "sha256": "66e843f2884658c780acfa3e18124f389bb56e2e16b79f59e8f51aeec400b9aa",
+      "size_bytes": 12523,
+      "lines_of_code": 331
+    },
+    "src/shopconnect_env/providers/cassette.py": {
+      "relative_path": "src/shopconnect_env/providers/cassette.py",
+      "category": "source",
+      "sha256": "ed9bc3bf4f596be06f45a1a8caf790376cae58caa64cb99704cc76bd1569143e",
+      "size_bytes": 10045,
+      "lines_of_code": 247
+    },
+    "src/shopconnect_env/providers/fingerprint.py": {
+      "relative_path": "src/shopconnect_env/providers/fingerprint.py",
+      "category": "source",
+      "sha256": "e28cfdba4835c55243d795ce216261eed96cf2fdb355b8d50f682f959769a3cb",
+      "size_bytes": 6580,
+      "lines_of_code": 179
+    },
+    "src/shopconnect_env/providers/recording_provider.py": {
+      "relative_path": "src/shopconnect_env/providers/recording_provider.py",
+      "category": "source",
+      "sha256": "4d7910df7460b049fdb06bcf8477f8fc26cabd4ea5e1f61cd98c796aa11e8641",
+      "size_bytes": 14606,
+      "lines_of_code": 346
+    },
+    "src/shopconnect_env/validation/__init__.py": {
+      "relative_path": "src/shopconnect_env/validation/__init__.py",
+      "category": "source",
+      "sha256": "941b3399a095d0af165b6dcd38a07d4fcea00175e56e7329d5528f44c72187c6",
+      "size_bytes": 878,
+      "lines_of_code": 38
+    },
+    "src/shopconnect_env/validation/broker.py": {
+      "relative_path": "src/shopconnect_env/validation/broker.py",
+      "category": "source",
+      "sha256": "17ed17380547a3071d23e19153f7f615875845790434558ef047c51e101ba43f",
+      "size_bytes": 15339,
+      "lines_of_code": 371
+    },
+    "src/shopconnect_env/validation/policy_engine.py": {
+      "relative_path": "src/shopconnect_env/validation/policy_engine.py",
+      "category": "source",
+      "sha256": "17e0a70e081b64f02c1fccf2794ce885264e7d7b3d4dd14cb16935de8282f26b",
+      "size_bytes": 16617,
+      "lines_of_code": 388
+    },
+    "src/shopconnect_env/validation/schemas.py": {
+      "relative_path": "src/shopconnect_env/validation/schemas.py",
+      "category": "source",
+      "sha256": "bd65782264f6f2e701c8aebe2f655f7a276b7bab2206ae5988cd1a85428e6abc",
+      "size_bytes": 10333,
+      "lines_of_code": 238
+    },
+    "tests/test_action_broker.py": {
+      "relative_path": "tests/test_action_broker.py",
+      "category": "test",
+      "sha256": "149277848a7ed84b0cc2e19cdc7a47e78e8def2c32e94def88926b2d595d3c55",
+      "size_bytes": 17150,
+      "lines_of_code": 487
+    },
+    "tests/test_cache_replay.py": {
+      "relative_path": "tests/test_cache_replay.py",
+      "category": "test",
+      "sha256": "9906a84ec8117dc88e9dc52d74d6c2f4e8e2f1f68be73fd3831805c2d2807f9a",
+      "size_bytes": 46944,
+      "lines_of_code": 1208
+    },
+    "tests/test_condition_agents.py": {
+      "relative_path": "tests/test_condition_agents.py",
+      "category": "test",
+      "sha256": "c4e526888f964727a6012b4e88f3e9cd72d249653e50f4d29bedd221da170116",
+      "size_bytes": 56473,
+      "lines_of_code": 1449
+    },
+    "tests/test_condition_b_agent.py": {
+      "relative_path": "tests/test_condition_b_agent.py",
+      "category": "test",
+      "sha256": "70f314f1ea7eb3b223c2933229ec5c9b0cf5dceb82ec0cea5eb5aad4deca6121",
+      "size_bytes": 40581,
+      "lines_of_code": 1090
+    },
+    "tests/test_context_builders.py": {
+      "relative_path": "tests/test_context_builders.py",
+      "category": "test",
+      "sha256": "faceb28cd3ff6c43c59700e641f7047b1ffeba11cb07181129c2537594ae01df",
+      "size_bytes": 26506,
+      "lines_of_code": 663
+    },
+    "tests/test_dialogue_tracing.py": {
+      "relative_path": "tests/test_dialogue_tracing.py",
+      "category": "test",
+      "sha256": "c3b8ced88bef391a5c8aeecfe9c485cf9e0ad80c572af03cf1c16a4ade406df9",
+      "size_bytes": 40611,
+      "lines_of_code": 1044
+    },
+    "tests/test_domain_models.py": {
+      "relative_path": "tests/test_domain_models.py",
+      "category": "test",
+      "sha256": "9b7d3e1660dbe03945aca00878a5471449bdcd41383c8b8209774cf7e84b4fef",
+      "size_bytes": 7574,
+      "lines_of_code": 242
+    },
+    "tests/test_evaluation_runner.py": {
+      "relative_path": "tests/test_evaluation_runner.py",
+      "category": "test",
+      "sha256": "0b1d464eb90772ae7ba3a3eed7b3217a7f50cb2b2d3d8ce3bcd4e7ac6604ab0c",
+      "size_bytes": 37040,
+      "lines_of_code": 975
+    },
+    "tests/test_evaluation_tasks.py": {
+      "relative_path": "tests/test_evaluation_tasks.py",
+      "category": "test",
+      "sha256": "3f15a4d6206b0aef511d26e6b44e97aa5ab1db129d3eafa73bb5cafecd3e5096",
+      "size_bytes": 21802,
+      "lines_of_code": 504
+    },
+    "tests/test_gemini_guardrails.py": {
+      "relative_path": "tests/test_gemini_guardrails.py",
+      "category": "test",
+      "sha256": "d18b838f27a2fd78e9663bd26851b5136ff1a6f301ff17e89237c9b4af89316e",
+      "size_bytes": 47800,
+      "lines_of_code": 1227
+    },
+    "tests/test_gemini_pilot.py": {
+      "relative_path": "tests/test_gemini_pilot.py",
+      "category": "test",
+      "sha256": "5eecae0815f17caac1fce800417adf3240315d3c651218cc08ae383bdddcdec3",
+      "size_bytes": 49769,
+      "lines_of_code": 1284
+    },
+    "tests/test_gemini_pilot_preparation.py": {
+      "relative_path": "tests/test_gemini_pilot_preparation.py",
+      "category": "test",
+      "sha256": "62a7a2038d465ed1c8aed089c05912a072e20aaebefb1360b4f9d8f96ec0c73d",
+      "size_bytes": 13854,
+      "lines_of_code": 362
+    },
+    "tests/test_gemini_provider.py": {
+      "relative_path": "tests/test_gemini_provider.py",
+      "category": "test",
+      "sha256": "bb1213427cc7f213b7ae874f3d262abe1cba651649647856b55325ea1c234e9a",
+      "size_bytes": 27122,
+      "lines_of_code": 708
+    },
+    "tests/test_groq_pilot.py": {
+      "relative_path": "tests/test_groq_pilot.py",
+      "category": "test",
+      "sha256": "534cd8ecf8072cbf44b6eb3532de8cbfff3a371083925f543c52b1691fd65e82",
+      "size_bytes": 83172,
+      "lines_of_code": 2137
+    },
+    "tests/test_groq_provider.py": {
+      "relative_path": "tests/test_groq_provider.py",
+      "category": "test",
+      "sha256": "3b4d3c6442520a7e799bef2b24cd973a951a3985b995714c30579814f34b493b",
+      "size_bytes": 12106,
+      "lines_of_code": 325
+    },
+    "tests/test_interaction_budget.py": {
+      "relative_path": "tests/test_interaction_budget.py",
+      "category": "test",
+      "sha256": "9e67d44d3f42c204aa945cbcfa17bb7f843d764207d89c0cbb32dcc9101c0749",
+      "size_bytes": 31897,
+      "lines_of_code": 836
+    },
+    "tests/test_llm_providers.py": {
+      "relative_path": "tests/test_llm_providers.py",
+      "category": "test",
+      "sha256": "ff1a182ceaec2394c362af4b29e3b109ebe53776e49f0220efd9cef750ba16b2",
+      "size_bytes": 19719,
+      "lines_of_code": 524
+    },
+    "tests/test_m1_contracts.py": {
+      "relative_path": "tests/test_m1_contracts.py",
+      "category": "test",
+      "sha256": "7b2f3ba9a3eca5b25d2cbb2371701194064c0be49c990eab11c1b0f645798d5d",
+      "size_bytes": 25488,
+      "lines_of_code": 585
+    },
+    "tests/test_observatory.py": {
+      "relative_path": "tests/test_observatory.py",
+      "category": "test",
+      "sha256": "1f9402ada92e24d6f25c03fa6f0ff8f7a981afc06fef321c397897b0bc7c97b4",
+      "size_bytes": 23969,
+      "lines_of_code": 534
+    },
+    "tests/test_offline_pipeline.py": {
+      "relative_path": "tests/test_offline_pipeline.py",
+      "category": "test",
+      "sha256": "2ac0887cb1499aa40e1f95e0bb3bceed4c585a85e1cca3816da4cc4e399b85bf",
+      "size_bytes": 31846,
+      "lines_of_code": 792
+    },
+    "tests/test_ollama_pilot.py": {
+      "relative_path": "tests/test_ollama_pilot.py",
+      "category": "test",
+      "sha256": "38de8dced438024080f0fc8f7db3ee57dfbc0c7934629823e45377359b4a98e6",
+      "size_bytes": 16092,
+      "lines_of_code": 440
+    },
+    "tests/test_ollama_provider.py": {
+      "relative_path": "tests/test_ollama_provider.py",
+      "category": "test",
+      "sha256": "368361163f6b219c9071833e2ac9e485fb6f2a8480cac9da5e1ebe326b820fa7",
+      "size_bytes": 18199,
+      "lines_of_code": 444
+    },
+    "tests/test_openrouter_pilot.py": {
+      "relative_path": "tests/test_openrouter_pilot.py",
+      "category": "test",
+      "sha256": "83f881a9aa18fdc661363f98963b5aae9524724000641a4a86bbf52845e536e7",
+      "size_bytes": 15789,
+      "lines_of_code": 417
+    },
+    "tests/test_openrouter_provider.py": {
+      "relative_path": "tests/test_openrouter_provider.py",
+      "category": "test",
+      "sha256": "1127653562210fe049b05412dc8c24cd21db8a7a53c0578d0d6eb238cb16bf77",
+      "size_bytes": 13850,
+      "lines_of_code": 353
+    },
+    "tests/test_operations.py": {
+      "relative_path": "tests/test_operations.py",
+      "category": "test",
+      "sha256": "6d097b7e74c47bad903405c8ab97907939f6e8d67a21d52c800d7935d007d363",
+      "size_bytes": 12736,
+      "lines_of_code": 338
+    },
+    "tests/test_parallel_read_tools.py": {
+      "relative_path": "tests/test_parallel_read_tools.py",
+      "category": "test",
+      "sha256": "0f5ea8718a838680d55f9d3cf70b32c3867aa277f884957f881fd31e3daf0fe4",
+      "size_bytes": 37735,
+      "lines_of_code": 907
+    },
+    "tests/test_pilot_runner.py": {
+      "relative_path": "tests/test_pilot_runner.py",
+      "category": "test",
+      "sha256": "f628cabfc70785efcc350624a94d1df6146969611f0d04ccb9567ce04a350634",
+      "size_bytes": 21909,
+      "lines_of_code": 547
+    },
+    "tests/test_policy_engine.py": {
+      "relative_path": "tests/test_policy_engine.py",
+      "category": "test",
+      "sha256": "2cabdf9d5cb9ce2ad9661659098065c91bfac7f3e22f6fc50d655d2a8d497f78",
+      "size_bytes": 13353,
+      "lines_of_code": 322
+    },
+    "tests/test_protocol_v2.py": {
+      "relative_path": "tests/test_protocol_v2.py",
+      "category": "test",
+      "sha256": "f99b8319e4eaae5506e51810f3abb93d7a2f810c2bcae1c6737b8f37a7ab0b78",
+      "size_bytes": 54265,
+      "lines_of_code": 1360
+    },
+    "tests/test_protocol_version_matrix.py": {
+      "relative_path": "tests/test_protocol_version_matrix.py",
+      "category": "test",
+      "sha256": "d54e3e6a0502ec327646ae226da33ac8dc4507c6cf32f20dbe420adfb5b2d5af",
+      "size_bytes": 30226,
+      "lines_of_code": 619
+    },
+    "tests/test_rate_limit_and_failure_classification.py": {
+      "relative_path": "tests/test_rate_limit_and_failure_classification.py",
+      "category": "test",
+      "sha256": "aa8f527815946f1d83dcad883e1df794705508c6d5f6bee4f8d39791b3df510f",
+      "size_bytes": 15034,
+      "lines_of_code": 377
+    },
+    "tests/test_repetition_runner.py": {
+      "relative_path": "tests/test_repetition_runner.py",
+      "category": "test",
+      "sha256": "b0ed196c89984c3db93d8a2282b9fb2d01c88b1ae186150d1a61ff8046d661dd",
+      "size_bytes": 35247,
+      "lines_of_code": 850
+    },
+    "tests/test_simulation_reproducibility.py": {
+      "relative_path": "tests/test_simulation_reproducibility.py",
+      "category": "test",
+      "sha256": "a17efee0063d1dfbe229b55d5fc7d5e1f03e0610b260d6472469a6eca0668622",
+      "size_bytes": 33891,
+      "lines_of_code": 888
+    },
+    "tests/test_validation_schemas.py": {
+      "relative_path": "tests/test_validation_schemas.py",
+      "category": "test",
+      "sha256": "5220acdcea572ff177e3d1c0e446ac2cff8ef3e27076dce7d2993fcdd7e9c122",
+      "size_bytes": 7353,
+      "lines_of_code": 217
+    },
+    "data/catalog_seed.json": {
+      "relative_path": "data/catalog_seed.json",
+      "category": "benchmark_data",
+      "sha256": "7fc5b5f9f2e3fd0aa819f9eba1e111d1d17b19f432b49a10dac40b867c6b6aad",
+      "size_bytes": 16610,
+      "lines_of_code": 462
+    },
+    "data/plan_fixtures.json": {
+      "relative_path": "data/plan_fixtures.json",
+      "category": "benchmark_data",
+      "sha256": "2f35d03eed7c72e40719d01fa353316549d1e37099629938f2fe8886e3586805",
+      "size_bytes": 34298,
+      "lines_of_code": 1266
+    },
+    "data/tasks.jsonl": {
+      "relative_path": "data/tasks.jsonl",
+      "category": "benchmark_data",
+      "sha256": "ee5c03e6ed281e4aa81922bd5c61276551bfc5d913caf3d5f5a9776b227c6df4",
+      "size_bytes": 14476,
+      "lines_of_code": 25
+    },
+    ".env.example": {
+      "relative_path": ".env.example",
+      "category": "configuration",
+      "sha256": "a6a3dedcfe4cada3defb8c62f8c2458e89ff240f2a514d20723f4174abbeb30f",
+      "size_bytes": 98,
+      "lines_of_code": 3
+    },
+    "pytest.ini": {
+      "relative_path": "pytest.ini",
+      "category": "configuration",
+      "sha256": "912940e318aa5af038380a007a259b0c05d095759a3f135dc028f4ee602c6ea7",
+      "size_bytes": 76,
+      "lines_of_code": 4
+    },
+    "requirements.txt": {
+      "relative_path": "requirements.txt",
+      "category": "configuration",
+      "sha256": "d0a50e7112508db3ac2bd9e2fe28cd531c8e6573ce2dfcbd4655467ba1945bd5",
+      "size_bytes": 343,
+      "lines_of_code": 9
+    },
+    "scripts/run_gemini_function_calling_smoke_test.py": {
+      "relative_path": "scripts/run_gemini_function_calling_smoke_test.py",
+      "category": "execution_script",
+      "sha256": "c353409a7e8ee204540beca2bc5571f07a1aff202f5a006a852e3198dfcabf45",
+      "size_bytes": 22484,
+      "lines_of_code": 566
+    },
+    "scripts/run_gemini_pilot.py": {
+      "relative_path": "scripts/run_gemini_pilot.py",
+      "category": "execution_script",
+      "sha256": "86cdda301909fdfa0231daa7e5a2997fd655b72f079a8c39eca62ab096069a71",
+      "size_bytes": 22626,
+      "lines_of_code": 608
+    },
+    "docs/EXPERIMENTAL_PROTOCOL_V3.md": {
+      "relative_path": "docs/EXPERIMENTAL_PROTOCOL_V3.md",
+      "category": "documentation",
+      "sha256": "21940bc2a2bd29343e7d6a9173692f2a9690eadec9072ec8b473a7947c1b3d06",
+      "size_bytes": 61171,
+      "lines_of_code": 681
+    },
+    "docs/EXPERIMENTAL_PROTOCOL_V3_1.md": {
+      "relative_path": "docs/EXPERIMENTAL_PROTOCOL_V3_1.md",
+      "category": "documentation",
+      "sha256": "0f743f7dde6827b83eaead1a9e1d3637bbd2e5b849e8fd529ee5225030510f1f",
+      "size_bytes": 21506,
+      "lines_of_code": 238
+    },
+    "docs/G4_10_1_2_V31_AMENDMENT_RATIONALE.md": {
+      "relative_path": "docs/G4_10_1_2_V31_AMENDMENT_RATIONALE.md",
+      "category": "documentation",
+      "sha256": "29c939b11b58df97f656ce5b3d8074be6619a117cf741a7b00725f29af531cf6",
+      "size_bytes": 17866,
+      "lines_of_code": 172
+    },
+    "docs/G4_10_1_3_1_VERSION_ISOLATION_AUDIT.md": {
+      "relative_path": "docs/G4_10_1_3_1_VERSION_ISOLATION_AUDIT.md",
+      "category": "documentation",
+      "sha256": "9dbf3f8f6b08dc288284750743b03ad0063aeb050de096eeb4e8c67eeb427859",
+      "size_bytes": 22643,
+      "lines_of_code": 259
+    },
+    "docs/G4_10_1_3_2_VERSION_SCOPING_REPORT.md": {
+      "relative_path": "docs/G4_10_1_3_2_VERSION_SCOPING_REPORT.md",
+      "category": "documentation",
+      "sha256": "dd31368687b52ee492d2690fc25543c4e6b81cead168c40205993354e1aa8619",
+      "size_bytes": 20675,
+      "lines_of_code": 304
+    },
+    "docs/IMPLEMENTATION_STATUS.md": {
+      "relative_path": "docs/IMPLEMENTATION_STATUS.md",
+      "category": "documentation",
+      "sha256": "336dd31198b5f6d1ec5cc9b76e4bb4de73319188c16f0397766ad9db9f811d4f",
+      "size_bytes": 26221,
+      "lines_of_code": 287
+    },
+    "docs/RESEARCH_SPEC.md": {
+      "relative_path": "docs/RESEARCH_SPEC.md",
+      "category": "documentation",
+      "sha256": "f9700e01a17a737403a2f47ac8b2c3f496d36ae598f0418e2181a685f17f424b",
+      "size_bytes": 45158,
+      "lines_of_code": 707
+    }
+  }
+}

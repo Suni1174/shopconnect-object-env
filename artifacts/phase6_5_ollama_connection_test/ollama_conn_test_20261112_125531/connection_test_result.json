@@ -1,0 +1,28 @@
+{
+  "status": "failed",
+  "success": false,
+  "model_requested": "qwen3.5:0.8b",
+  "actual_model_identifier": "qwen3.5:0.8b",
+  "provider_request_id": "chatcmpl-356",
+  "system_fingerprint": "fp_ollama",
+  "latency_ms": 13736.08,
+  "timestamp_utc": "2026-11-12T12:55:31.454902+00:00",
+  "prompt_sent": "Reply with exactly: SHOPCONNECT_OLLAMA_CONNECTION_OK",
+  "response_text": "",
+  "token_usage": {
+    "input_tokens": 21,
+    "output_tokens": 64,
+    "total_tokens": 85,
+    "derived_total_tokens": null,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": null,
+    "is_provider_reported": true
+  },
+  "usage_provenance": "local_inference",
+  "billing_tier": "local_inference",
+  "artifact_file": "artifacts\\phase6_5_ollama_connection_test\\ollama_conn_test_20261112_125531\\connection_test_result.json",
+  "requests_made": 1,
+  "max_requests_allowed": 1,
+  "error": "Response validation failed: expected confirmation token 'SHOPCONNECT_OLLAMA_CONNECTION_OK' was not found in response text: ''",
+  "error_type": "ResponseValidationError"
+}

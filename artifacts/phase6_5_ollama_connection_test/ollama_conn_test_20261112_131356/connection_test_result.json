@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "success": true,
+  "model_requested": "qwen3.5:0.8b",
+  "actual_model_identifier": "qwen3.5:0.8b",
+  "provider_request_id": "chatcmpl-594",
+  "system_fingerprint": "fp_ollama",
+  "latency_ms": 9762.73,
+  "timestamp_utc": "2026-11-12T13:13:56.253246+00:00",
+  "prompt_sent": "Reply with exactly: SHOPCONNECT_OLLAMA_CONNECTION_OK",
+  "response_text": "SHOPCONNECT_OLLAMA_CONNECTION_OK",
+  "finish_reason": "stop",
+  "reasoning_present": false,
+  "reasoning_length": 0,
+  "token_usage": {
+    "input_tokens": 23,
+    "output_tokens": 8,
+    "total_tokens": 31,
+    "derived_total_tokens": null,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": null,
+    "is_provider_reported": true
+  },
+  "usage_provenance": "local_inference",
+  "billing_tier": "local_inference",
+  "artifact_file": "artifacts\\phase6_5_ollama_connection_test\\ollama_conn_test_20261112_131356\\connection_test_result.json",
+  "requests_made": 1,
+  "max_requests_allowed": 1,
+  "error": null,
+  "error_type": null
+}

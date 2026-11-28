@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "success": true,
+  "model_requested": "qwen/qwen3.8-27b",
+  "actual_model_identifier": "qwen/qwen3.8-27b",
+  "provider_request_id": "chatcmpl-0c07f5ee-e446-4ca7-817a-5c17d6dbcd6a",
+  "system_fingerprint": "fp_424cb89518",
+  "latency_ms": 2139.09,
+  "timestamp_utc": "2026-11-16T07:19:30.474592+00:00",
+  "prompt_sent": "Reply with exactly: SHOPCONNECT_GROQ_CONNECTION_OK",
+  "response_text": "SHOPCONNECT_GROQ_CONNECTION_OK",
+  "token_usage": {
+    "input_tokens": 23,
+    "output_tokens": 8,
+    "total_tokens": 31,
+    "cached_input_tokens": null,
+    "reasoning_tokens": null,
+    "is_provider_reported": true
+  },
+  "usage_provenance": "provider_reported",
+  "billing_tier": "free",
+  "artifact_file": "artifacts\\protocol_v2_pilot\\groq_connection_test_20261116_071930\\connection_test_result.json",
+  "requests_made": 1,
+  "max_requests_allowed": 1,
+  "error": null,
+  "error_type": null
+}

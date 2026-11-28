@@ -1,0 +1,2608 @@
+{
+  "task_id": "task_05_commit_assign_tue_lunch_tofu",
+  "short_task_id": "task_05",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 20.78506190000917,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_42/cassette_task_05_A_s42_r0_att0.json",
+              "file_sha256": "7d3353c2dce424f8f448a049e6654926a65054f629974541cbdada1f0e547be8",
+              "file_size_bytes": 50308,
+              "cassette_hash": "8ee0769b1ed855c38ba82685fa72adb6b319becc8e17aaca8d34197473b0d555",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 12803.614500007825,
+                "per_call_latencies_ms": [
+                  12803.614500007825
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1130,
+                "thinking_tokens": 263,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 12388,
+                "total_reported_tokens": 13781,
+                "estimated_cost_usd": 0.01451475,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_42/cassette_task_05_B_s42_r0_att0.json",
+              "file_sha256": "055465c02cad738078443681f167f13a088b0ad6dfea1ea67ec36e930aac4cdc",
+              "file_size_bytes": 48706,
+              "cassette_hash": "0019a7098423f1978963549e9e39fc4008df1e8d0af6ea6a579f674dd8388dbf",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4170.143000010285,
+                "per_call_latencies_ms": [
+                  2113.868900007219,
+                  2056.2741000030655
+                ],
+                "prompt_tokens": 7069,
+                "candidate_tokens": 98,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1474,
+                "uncached_input_tokens": 5595,
+                "total_reported_tokens": 7167,
+                "estimated_cost_usd": 0.0046743,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_4699483761611690046",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_4699483761611692051",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\", \"day\": \"Tuesday\", \"servings\": 2, \"meal_type\": \"lunch\"}",
+                    "call_id": "call_10415864801338707608",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_42/cassette_task_05_C_s42_r0_att0.json",
+              "file_sha256": "fdd39129e01f81d98d64c79e06b6689845574ae4e1036f7df9a6fef47c588efc",
+              "file_size_bytes": 44796,
+              "cassette_hash": "3093180d9dd5b4a9af823b2688d50412c2d4a80e276bdee7b0456c80fe76fe00",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 3749.640299996827,
+                "per_call_latencies_ms": [
+                  1799.2876999924192,
+                  1950.3526000044076
+                ],
+                "prompt_tokens": 6905,
+                "candidate_tokens": 74,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1440,
+                "uncached_input_tokens": 5465,
+                "total_reported_tokens": 6979,
+                "estimated_cost_usd": 0.00448425,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_6294948155044336923",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"servings\": 2, \"meal_type\": \"lunch\", \"recipe_id\": \"rec_tofu_stir_fry\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_16586574571686121937",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_42/cassette_task_05_A_s42_r0_att0.json",
+          "file_sha256": "7d3353c2dce424f8f448a049e6654926a65054f629974541cbdada1f0e547be8",
+          "file_size_bytes": 50308,
+          "cassette_hash": "8ee0769b1ed855c38ba82685fa72adb6b319becc8e17aaca8d34197473b0d555",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 12803.614500007825,
+            "per_call_latencies_ms": [
+              12803.614500007825
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1130,
+            "thinking_tokens": 263,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 12388,
+            "total_reported_tokens": 13781,
+            "estimated_cost_usd": 0.01451475,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_42/cassette_task_05_B_s42_r0_att0.json",
+          "file_sha256": "055465c02cad738078443681f167f13a088b0ad6dfea1ea67ec36e930aac4cdc",
+          "file_size_bytes": 48706,
+          "cassette_hash": "0019a7098423f1978963549e9e39fc4008df1e8d0af6ea6a579f674dd8388dbf",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4170.143000010285,
+            "per_call_latencies_ms": [
+              2113.868900007219,
+              2056.2741000030655
+            ],
+            "prompt_tokens": 7069,
+            "candidate_tokens": 98,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1474,
+            "uncached_input_tokens": 5595,
+            "total_reported_tokens": 7167,
+            "estimated_cost_usd": 0.0046743,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_4699483761611690046",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_4699483761611692051",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\", \"day\": \"Tuesday\", \"servings\": 2, \"meal_type\": \"lunch\"}",
+                "call_id": "call_10415864801338707608",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_42/cassette_task_05_C_s42_r0_att0.json",
+          "file_sha256": "fdd39129e01f81d98d64c79e06b6689845574ae4e1036f7df9a6fef47c588efc",
+          "file_size_bytes": 44796,
+          "cassette_hash": "3093180d9dd5b4a9af823b2688d50412c2d4a80e276bdee7b0456c80fe76fe00",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 3749.640299996827,
+            "per_call_latencies_ms": [
+              1799.2876999924192,
+              1950.3526000044076
+            ],
+            "prompt_tokens": 6905,
+            "candidate_tokens": 74,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1440,
+            "uncached_input_tokens": 5465,
+            "total_reported_tokens": 6979,
+            "estimated_cost_usd": 0.00448425,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_6294948155044336923",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"servings\": 2, \"meal_type\": \"lunch\", \"recipe_id\": \"rec_tofu_stir_fry\", \"day\": \"Tuesday\"}",
+                "call_id": "call_16586574571686121937",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 21.61625649999769,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_123/cassette_task_05_A_s123_r0_att0.json",
+              "file_sha256": "3c2fed9504818a877a8322d077249e26a28d4eecbec03266f068a5cad4d2cdf3",
+              "file_size_bytes": 50312,
+              "cassette_hash": "e123badd2b403d54f3ce33e9153d47c8b5564b474a8c7b80497a26e1bbb0ac9d",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11691.726700009895,
+                "per_call_latencies_ms": [
+                  11691.726700009895
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1130,
+                "thinking_tokens": 151,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13669,
+                "estimated_cost_usd": 0.0071166,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_123/cassette_task_05_B_s123_r0_att0.json",
+              "file_sha256": "469530aa95a3d9ba379fd8cf640fa17d8fcd5fbe8b91ed10cfcb22e1452c75a9",
+              "file_size_bytes": 44690,
+              "cassette_hash": "e0948214d9792f78a6d987d451688ba3d5522ab5be4414cd9f67ad59ab67a563",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4582.780900003854,
+                "per_call_latencies_ms": [
+                  2542.1051000012085,
+                  2040.6758000026457
+                ],
+                "prompt_tokens": 6932,
+                "candidate_tokens": 71,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2677,
+                "uncached_input_tokens": 4255,
+                "total_reported_tokens": 7003,
+                "estimated_cost_usd": 0.003658275,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_4021559359957201683",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 2, \"day\": \"Tuesday\", \"meal_type\": \"lunch\", \"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_5378847055413264347",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_123/cassette_task_05_C_s123_r0_att0.json",
+              "file_sha256": "c475c908a644ad91fd0d2c98cd36e8fab93343808ef926036039c130b2e85a9b",
+              "file_size_bytes": 48801,
+              "cassette_hash": "03a4b80aa83190e724599fa79424a7b1a9268dd1735d6c7a9cbe311b596b18ae",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5282.069400011096,
+                "per_call_latencies_ms": [
+                  1555.7739000068977,
+                  3726.2955000041984
+                ],
+                "prompt_tokens": 6982,
+                "candidate_tokens": 98,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2758,
+                "uncached_input_tokens": 4224,
+                "total_reported_tokens": 7080,
+                "estimated_cost_usd": 0.00374235,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_56644228874713236",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_56644228874712223",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Tuesday\", \"recipe_id\": \"rec_tofu_stir_fry\", \"servings\": 2, \"meal_type\": \"lunch\"}",
+                    "call_id": "call_5943749084195317746",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_123/cassette_task_05_A_s123_r0_att0.json",
+          "file_sha256": "3c2fed9504818a877a8322d077249e26a28d4eecbec03266f068a5cad4d2cdf3",
+          "file_size_bytes": 50312,
+          "cassette_hash": "e123badd2b403d54f3ce33e9153d47c8b5564b474a8c7b80497a26e1bbb0ac9d",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11691.726700009895,
+            "per_call_latencies_ms": [
+              11691.726700009895
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1130,
+            "thinking_tokens": 151,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13669,
+            "estimated_cost_usd": 0.0071166,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_123/cassette_task_05_B_s123_r0_att0.json",
+          "file_sha256": "469530aa95a3d9ba379fd8cf640fa17d8fcd5fbe8b91ed10cfcb22e1452c75a9",
+          "file_size_bytes": 44690,
+          "cassette_hash": "e0948214d9792f78a6d987d451688ba3d5522ab5be4414cd9f67ad59ab67a563",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4582.780900003854,
+            "per_call_latencies_ms": [
+              2542.1051000012085,
+              2040.6758000026457
+            ],
+            "prompt_tokens": 6932,
+            "candidate_tokens": 71,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2677,
+            "uncached_input_tokens": 4255,
+            "total_reported_tokens": 7003,
+            "estimated_cost_usd": 0.003658275,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_4021559359957201683",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 2, \"day\": \"Tuesday\", \"meal_type\": \"lunch\", \"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_5378847055413264347",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_123/cassette_task_05_C_s123_r0_att0.json",
+          "file_sha256": "c475c908a644ad91fd0d2c98cd36e8fab93343808ef926036039c130b2e85a9b",
+          "file_size_bytes": 48801,
+          "cassette_hash": "03a4b80aa83190e724599fa79424a7b1a9268dd1735d6c7a9cbe311b596b18ae",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5282.069400011096,
+            "per_call_latencies_ms": [
+              1555.7739000068977,
+              3726.2955000041984
+            ],
+            "prompt_tokens": 6982,
+            "candidate_tokens": 98,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2758,
+            "uncached_input_tokens": 4224,
+            "total_reported_tokens": 7080,
+            "estimated_cost_usd": 0.00374235,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_56644228874713236",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                "call_id": "call_56644228874712223",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Tuesday\", \"recipe_id\": \"rec_tofu_stir_fry\", \"servings\": 2, \"meal_type\": \"lunch\"}",
+                "call_id": "call_5943749084195317746",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 19.477607399996486,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_456/cassette_task_05_A_s456_r0_att0.json",
+              "file_sha256": "a74acb806a80ea786c66798ec2da2187f1af5d24c55a8f9bbfd4e9c92c135e58",
+              "file_size_bytes": 50313,
+              "cassette_hash": "e6ce8c12161944a419c59e5c76ae1dd44cb948aece8f5b50332cd31b52658227",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10572.60800000222,
+                "per_call_latencies_ms": [
+                  10572.60800000222
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1130,
+                "thinking_tokens": 200,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13718,
+                "estimated_cost_usd": 0.00730035,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_456/cassette_task_05_B_s456_r0_att0.json",
+              "file_sha256": "1c18a3b24a9354e4f9ff670fd3399f5a29c9c7a1931034db221849b9dd41c911",
+              "file_size_bytes": 44683,
+              "cassette_hash": "e3f51e8b3c7d4de56f0afa114981bdc85cfd0e691451f85a56b48bb25b45d10b",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5009.8145000083605,
+                "per_call_latencies_ms": [
+                  2386.917900003027,
+                  2622.8966000053333
+                ],
+                "prompt_tokens": 6932,
+                "candidate_tokens": 71,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2677,
+                "uncached_input_tokens": 4255,
+                "total_reported_tokens": 7003,
+                "estimated_cost_usd": 0.003658275,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_301153268492482167",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 2, \"recipe_id\": \"rec_tofu_stir_fry\", \"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_6968534659774959784",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_456/cassette_task_05_C_s456_r0_att0.json",
+              "file_sha256": "d3c8b9921425b34c541805738a7736b62cb8d5133fb6903bad1ba992e27bf87e",
+              "file_size_bytes": 48830,
+              "cassette_hash": "7016980a0b32d6e104e1d41cb34115cdbd7e4fa51ee6f5df4f5235ca42339f08",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 3830.2107000054093,
+                "per_call_latencies_ms": [
+                  2275.5365000048187,
+                  1554.6742000005906
+                ],
+                "prompt_tokens": 6982,
+                "candidate_tokens": 98,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2758,
+                "uncached_input_tokens": 4224,
+                "total_reported_tokens": 7080,
+                "estimated_cost_usd": 0.00374235,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_8141733188941677241",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_8141733188941677364",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Tuesday\", \"servings\": 2, \"recipe_id\": \"rec_tofu_stir_fry\", \"meal_type\": \"lunch\"}",
+                    "call_id": "call_9087671356921829301",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_456/cassette_task_05_A_s456_r0_att0.json",
+          "file_sha256": "a74acb806a80ea786c66798ec2da2187f1af5d24c55a8f9bbfd4e9c92c135e58",
+          "file_size_bytes": 50313,
+          "cassette_hash": "e6ce8c12161944a419c59e5c76ae1dd44cb948aece8f5b50332cd31b52658227",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10572.60800000222,
+            "per_call_latencies_ms": [
+              10572.60800000222
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1130,
+            "thinking_tokens": 200,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13718,
+            "estimated_cost_usd": 0.00730035,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_456/cassette_task_05_B_s456_r0_att0.json",
+          "file_sha256": "1c18a3b24a9354e4f9ff670fd3399f5a29c9c7a1931034db221849b9dd41c911",
+          "file_size_bytes": 44683,
+          "cassette_hash": "e3f51e8b3c7d4de56f0afa114981bdc85cfd0e691451f85a56b48bb25b45d10b",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5009.8145000083605,
+            "per_call_latencies_ms": [
+              2386.917900003027,
+              2622.8966000053333
+            ],
+            "prompt_tokens": 6932,
+            "candidate_tokens": 71,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2677,
+            "uncached_input_tokens": 4255,
+            "total_reported_tokens": 7003,
+            "estimated_cost_usd": 0.003658275,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_301153268492482167",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 2, \"recipe_id\": \"rec_tofu_stir_fry\", \"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                "call_id": "call_6968534659774959784",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_456/cassette_task_05_C_s456_r0_att0.json",
+          "file_sha256": "d3c8b9921425b34c541805738a7736b62cb8d5133fb6903bad1ba992e27bf87e",
+          "file_size_bytes": 48830,
+          "cassette_hash": "7016980a0b32d6e104e1d41cb34115cdbd7e4fa51ee6f5df4f5235ca42339f08",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 3830.2107000054093,
+            "per_call_latencies_ms": [
+              2275.5365000048187,
+              1554.6742000005906
+            ],
+            "prompt_tokens": 6982,
+            "candidate_tokens": 98,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2758,
+            "uncached_input_tokens": 4224,
+            "total_reported_tokens": 7080,
+            "estimated_cost_usd": 0.00374235,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_8141733188941677241",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                "call_id": "call_8141733188941677364",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Tuesday\", \"servings\": 2, \"recipe_id\": \"rec_tofu_stir_fry\", \"meal_type\": \"lunch\"}",
+                "call_id": "call_9087671356921829301",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 20.411653900009696,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_789/cassette_task_05_A_s789_r0_att0.json",
+              "file_sha256": "cc06b7a894729fc55733b6873cf8ee7eee5fea887bd6116667acf9746aef8298",
+              "file_size_bytes": 50312,
+              "cassette_hash": "806851b6065ada3dcbbb043f8dbd010a646fb78962a1088891131ee0f625d550",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 9379.032099997858,
+                "per_call_latencies_ms": [
+                  9379.032099997858
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1130,
+                "thinking_tokens": 158,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13676,
+                "estimated_cost_usd": 0.00714285,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_789/cassette_task_05_B_s789_r0_att0.json",
+              "file_sha256": "5f6b3b61bcc3e5e20c097cb44150fa3ee99d742eb01a46e21d5ce480321889f3",
+              "file_size_bytes": 44690,
+              "cassette_hash": "a3feb5b7fdf811a59efda0bbf78d7ef6f7125b3caa39de1bfd5fa5ed4fe07161",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5556.503300002078,
+                "per_call_latencies_ms": [
+                  1931.5161999984412,
+                  3624.9871000036364
+                ],
+                "prompt_tokens": 6932,
+                "candidate_tokens": 71,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2677,
+                "uncached_input_tokens": 4255,
+                "total_reported_tokens": 7003,
+                "estimated_cost_usd": 0.003658275,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_9043475647765982672",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"meal_type\": \"lunch\", \"recipe_id\": \"rec_tofu_stir_fry\", \"servings\": 2, \"day\": \"Tuesday\"}",
+                    "call_id": "call_6387875014239488443",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_789/cassette_task_05_C_s789_r0_att0.json",
+              "file_sha256": "94ac5b659829bd7cd5bce8f0fd8c44bd9c5185038779d67f3f73ae3e35acf923",
+              "file_size_bytes": 48851,
+              "cassette_hash": "08f4fcad77270bd622b3755d06b54b50ebf037f67a1c707a94d338705d5e8f94",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5439.944300000207,
+                "per_call_latencies_ms": [
+                  3761.6823999996996,
+                  1678.261900000507
+                ],
+                "prompt_tokens": 6982,
+                "candidate_tokens": 98,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2758,
+                "uncached_input_tokens": 4224,
+                "total_reported_tokens": 7080,
+                "estimated_cost_usd": 0.00374235,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_17335038108638433899",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                    "call_id": "call_17335038108638434190",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\", \"meal_type\": \"lunch\", \"servings\": 2, \"day\": \"Tuesday\"}",
+                    "call_id": "call_12179543036960382493",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_789/cassette_task_05_A_s789_r0_att0.json",
+          "file_sha256": "cc06b7a894729fc55733b6873cf8ee7eee5fea887bd6116667acf9746aef8298",
+          "file_size_bytes": 50312,
+          "cassette_hash": "806851b6065ada3dcbbb043f8dbd010a646fb78962a1088891131ee0f625d550",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 9379.032099997858,
+            "per_call_latencies_ms": [
+              9379.032099997858
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1130,
+            "thinking_tokens": 158,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13676,
+            "estimated_cost_usd": 0.00714285,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_789/cassette_task_05_B_s789_r0_att0.json",
+          "file_sha256": "5f6b3b61bcc3e5e20c097cb44150fa3ee99d742eb01a46e21d5ce480321889f3",
+          "file_size_bytes": 44690,
+          "cassette_hash": "a3feb5b7fdf811a59efda0bbf78d7ef6f7125b3caa39de1bfd5fa5ed4fe07161",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5556.503300002078,
+            "per_call_latencies_ms": [
+              1931.5161999984412,
+              3624.9871000036364
+            ],
+            "prompt_tokens": 6932,
+            "candidate_tokens": 71,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2677,
+            "uncached_input_tokens": 4255,
+            "total_reported_tokens": 7003,
+            "estimated_cost_usd": 0.003658275,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_9043475647765982672",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"meal_type\": \"lunch\", \"recipe_id\": \"rec_tofu_stir_fry\", \"servings\": 2, \"day\": \"Tuesday\"}",
+                "call_id": "call_6387875014239488443",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_789/cassette_task_05_C_s789_r0_att0.json",
+          "file_sha256": "94ac5b659829bd7cd5bce8f0fd8c44bd9c5185038779d67f3f73ae3e35acf923",
+          "file_size_bytes": 48851,
+          "cassette_hash": "08f4fcad77270bd622b3755d06b54b50ebf037f67a1c707a94d338705d5e8f94",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5439.944300000207,
+            "per_call_latencies_ms": [
+              3761.6823999996996,
+              1678.261900000507
+            ],
+            "prompt_tokens": 6982,
+            "candidate_tokens": 98,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2758,
+            "uncached_input_tokens": 4224,
+            "total_reported_tokens": 7080,
+            "estimated_cost_usd": 0.00374235,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_17335038108638433899",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Tuesday\"}",
+                "call_id": "call_17335038108638434190",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\", \"meal_type\": \"lunch\", \"servings\": 2, \"day\": \"Tuesday\"}",
+                "call_id": "call_12179543036960382493",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 20.436522100004368,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_101112/cassette_task_05_A_s101112_r0_att0.json",
+              "file_sha256": "6bcbd07bd6cb7b1b4d8974fa839d04f27d3c77bfe2f7fcf882c4a95b8d54ccc6",
+              "file_size_bytes": 50324,
+              "cassette_hash": "c1db64d9f1f85e6bbda7e975c805e6067b411427ae6c7b814e4751a76b510877",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10904.146300003049,
+                "per_call_latencies_ms": [
+                  10904.146300003049
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1130,
+                "thinking_tokens": 363,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13881,
+                "estimated_cost_usd": 0.0079116,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_101112/cassette_task_05_B_s101112_r0_att0.json",
+              "file_sha256": "0d00cb8093fa764d1f0eab44984b28cd4c5705e6c5ccd4eb4052ae49788b6f2d",
+              "file_size_bytes": 44709,
+              "cassette_hash": "e3b86a86aefe03dd7b2f3ae740c6a891bd8945cfb6f0a215c42a5d342456f8de",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4317.261999996845,
+                "per_call_latencies_ms": [
+                  2137.0446999935666,
+                  2180.217300003278
+                ],
+                "prompt_tokens": 6932,
+                "candidate_tokens": 71,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2677,
+                "uncached_input_tokens": 4255,
+                "total_reported_tokens": 7003,
+                "estimated_cost_usd": 0.003658275,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_4036419555299224648",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\", \"day\": \"Tuesday\", \"meal_type\": \"lunch\", \"servings\": 2}",
+                    "call_id": "call_10888004930120979101",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_101112/cassette_task_05_C_s101112_r0_att0.json",
+              "file_sha256": "4072432f76fb015b54cf3bf6802307226ceeb98388319d14a3cce7ce572b37f6",
+              "file_size_bytes": 44826,
+              "cassette_hash": "46452c25e13efde9062b27d906fa5b95113b0f18878df7677e18a2db519401a3",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5162.490100003197,
+                "per_call_latencies_ms": [
+                  1798.8068999984534,
+                  3363.6832000047434
+                ],
+                "prompt_tokens": 6905,
+                "candidate_tokens": 74,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2760,
+                "uncached_input_tokens": 4145,
+                "total_reported_tokens": 6979,
+                "estimated_cost_usd": 0.00359325,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                    "call_id": "call_11792472120396821927",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"servings\": 2, \"day\": \"Tuesday\", \"recipe_id\": \"rec_tofu_stir_fry\", \"meal_type\": \"lunch\"}",
+                    "call_id": "call_13576085302176962596",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_101112/cassette_task_05_A_s101112_r0_att0.json",
+          "file_sha256": "6bcbd07bd6cb7b1b4d8974fa839d04f27d3c77bfe2f7fcf882c4a95b8d54ccc6",
+          "file_size_bytes": 50324,
+          "cassette_hash": "c1db64d9f1f85e6bbda7e975c805e6067b411427ae6c7b814e4751a76b510877",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10904.146300003049,
+            "per_call_latencies_ms": [
+              10904.146300003049
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1130,
+            "thinking_tokens": 363,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13881,
+            "estimated_cost_usd": 0.0079116,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_101112/cassette_task_05_B_s101112_r0_att0.json",
+          "file_sha256": "0d00cb8093fa764d1f0eab44984b28cd4c5705e6c5ccd4eb4052ae49788b6f2d",
+          "file_size_bytes": 44709,
+          "cassette_hash": "e3b86a86aefe03dd7b2f3ae740c6a891bd8945cfb6f0a215c42a5d342456f8de",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4317.261999996845,
+            "per_call_latencies_ms": [
+              2137.0446999935666,
+              2180.217300003278
+            ],
+            "prompt_tokens": 6932,
+            "candidate_tokens": 71,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2677,
+            "uncached_input_tokens": 4255,
+            "total_reported_tokens": 7003,
+            "estimated_cost_usd": 0.003658275,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_4036419555299224648",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\", \"day\": \"Tuesday\", \"meal_type\": \"lunch\", \"servings\": 2}",
+                "call_id": "call_10888004930120979101",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_05/seed_101112/cassette_task_05_C_s101112_r0_att0.json",
+          "file_sha256": "4072432f76fb015b54cf3bf6802307226ceeb98388319d14a3cce7ce572b37f6",
+          "file_size_bytes": 44826,
+          "cassette_hash": "46452c25e13efde9062b27d906fa5b95113b0f18878df7677e18a2db519401a3",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5162.490100003197,
+            "per_call_latencies_ms": [
+              1798.8068999984534,
+              3363.6832000047434
+            ],
+            "prompt_tokens": 6905,
+            "candidate_tokens": 74,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2760,
+            "uncached_input_tokens": 4145,
+            "total_reported_tokens": 6979,
+            "estimated_cost_usd": 0.00359325,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_tofu_stir_fry\"}",
+                "call_id": "call_11792472120396821927",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"servings\": 2, \"day\": \"Tuesday\", \"recipe_id\": \"rec_tofu_stir_fry\", \"meal_type\": \"lunch\"}",
+                "call_id": "call_13576085302176962596",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "a6ee4278447b28b25e82ebc5bc330a3406b404565c9a76e1e0c3ebbd549a4197",
+          "final_basket_hash": "73cd550c48822f09ec3b225cd2a8b22eeb1f26e29cb505b99d51a00e3acf046b",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "condition_failures": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  }
+}

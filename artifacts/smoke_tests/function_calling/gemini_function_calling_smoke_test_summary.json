@@ -1,0 +1,24 @@
+{
+  "task": "G4.2.2",
+  "timestamp": "2026-11-24T12:14:36Z",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "condition_b": {
+    "status": "SUCCESS",
+    "requests_made": 2,
+    "state_preserved": true,
+    "tool_call_name": "get_full_plan",
+    "has_thought_signature": true
+  },
+  "condition_c": {
+    "status": "SUCCESS",
+    "requests_made": 2,
+    "state_preserved": true,
+    "tool_call_name": "inspect_plan",
+    "parallel_tool_calls_detected": false,
+    "has_thought_signature": true
+  },
+  "total_requests_made": 4,
+  "max_allowed_requests": 4,
+  "limits_respected": true
+}

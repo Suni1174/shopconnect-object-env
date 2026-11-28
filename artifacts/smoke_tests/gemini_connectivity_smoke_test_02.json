@@ -1,0 +1,24 @@
+{
+  "test_id": "gemini_connectivity_smoke_test_02",
+  "timestamp_utc": "2026-11-24T11:27:52.517258+00:00",
+  "connection_success": true,
+  "generation_success": true,
+  "overall_success": true,
+  "provider": "GeminiProvider",
+  "requested_model": "gemini-3.8-flash",
+  "returned_model": "gemini-3.8-flash",
+  "response_text": "SHOPCONNECT GEMINI OK",
+  "finish_reason": "stop",
+  "is_truncated": false,
+  "text_matches_expected": true,
+  "latency_ms": 4001.57,
+  "provider_latency_ms": 3141.16,
+  "usage": {
+    "input_tokens": 10,
+    "output_tokens": 5,
+    "reasoning_tokens": 94,
+    "total_tokens": 109,
+    "cached_input_tokens": null
+  },
+  "error": null
+}

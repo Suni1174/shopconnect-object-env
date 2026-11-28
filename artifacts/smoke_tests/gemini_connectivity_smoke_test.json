@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "timestamp_utc": "2026-11-24T11:12:34.364930+00:00",
+  "provider": "GeminiProvider",
+  "requested_model": "gemini-3.8-flash",
+  "returned_model": "gemini-3.8-flash",
+  "response_text": null,
+  "latency_ms": 21457.98,
+  "provider_latency_ms": 2294.18,
+  "finish_reason": "max_tokens",
+  "usage": {
+    "input_tokens": 10,
+    "output_tokens": 0,
+    "total_tokens": 38,
+    "reasoning_tokens": 28,
+    "cached_input_tokens": null
+  },
+  "last_response_headers": {},
+  "error": null
+}

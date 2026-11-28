@@ -1,0 +1,157 @@
+{
+  "attempt_0": {
+    "A": {
+      "cassette_id": "cassette_pilot_qwen",
+      "cassette_hash": "c873717929df19a1c2cb9c88ef8151afac39e7f5f25316fc40db9730fe6fe432",
+      "hash_matches_record": true,
+      "interactions_count": 1,
+      "cursor_exhausted": true,
+      "actual_outcome": "ERROR",
+      "task_success": false,
+      "infra_success": false,
+      "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "tokens": null,
+      "rationale": "Agent exception during completion: Groq API provider error (APIStatusError): Error code: 413 - Request too large for model `qwen/qwen3.8-27b` in organization `org_01jxkmc221e4y8m0x935rzvvxk` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 12169, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+      "replay_mode": "replay"
+    },
+    "B": {
+      "cassette_id": "cassette_pilot_qwen_B_attempt_0",
+      "cassette_hash": "9da743d825c45d5d3da31ee5393e0c50eb24f9fd673d75bf4c108286a7cb50f4",
+      "hash_matches_record": true,
+      "interactions_count": 1,
+      "cursor_exhausted": true,
+      "actual_outcome": "COMMIT",
+      "task_success": true,
+      "infra_success": true,
+      "final_plan_hash": "1d38b85489245f3e50e6b943bd877bdb5bc46d1f500b885882690b80de661239",
+      "final_basket_hash": "cf9950f9dd6301c06edb2927c19001f455a2056368f17465a6134b3bbfb19981",
+      "tokens": {
+        "input_tokens": 3533,
+        "output_tokens": 237,
+        "total_tokens": 3770,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "is_provider_reported": true
+      },
+      "rationale": "Tool call change_servings(Friday, dinner, 4)",
+      "replay_mode": "replay"
+    },
+    "C": {
+      "cassette_id": "cassette_pilot_qwen_C_attempt_0",
+      "cassette_hash": "876af1e3f8e7dba2616caa92c5717cd23576a8a5f860ef03a7e656ed79280e5b",
+      "hash_matches_record": true,
+      "interactions_count": 2,
+      "cursor_exhausted": true,
+      "actual_outcome": "ERROR",
+      "task_success": false,
+      "infra_success": false,
+      "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "tokens": {
+        "input_tokens": 3500,
+        "output_tokens": 62,
+        "total_tokens": 3562,
+        "cached_input_tokens": null,
+        "reasoning_tokens": null,
+        "is_provider_reported": true
+      },
+      "rationale": "Agent exception during interaction: Groq API rate limit or quota exceeded.",
+      "replay_mode": "replay"
+    }
+  },
+  "attempt_1": {
+    "A": {
+      "cassette_id": "cassette_pilot_qwen_A_attempt_1",
+      "cassette_hash": "8e8111aae0ae7e317745006db98c0eb35947d6430edceac06d00ba9d726b9245",
+      "hash_matches_record": true,
+      "interactions_count": 1,
+      "cursor_exhausted": true,
+      "actual_outcome": "ERROR",
+      "task_success": false,
+      "infra_success": false,
+      "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "tokens": null,
+      "rationale": "Agent exception during completion: Groq API provider error (APIStatusError): Error code: 413 - Request too large for model `qwen/qwen3.8-27b` in organization `org_01jxkmc221e4y8m0x935rzvvxk` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 12169, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+      "replay_mode": "replay"
+    },
+    "B": {
+      "cassette_id": "cassette_pilot_qwen_B_attempt_1",
+      "cassette_hash": "0ccefda0476417adaef4e312c807335f5020a9df624e5628c8eecb3df1c81c97",
+      "hash_matches_record": true,
+      "interactions_count": 1,
+      "cursor_exhausted": true,
+      "actual_outcome": "ERROR",
+      "task_success": false,
+      "infra_success": false,
+      "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "tokens": null,
+      "rationale": "Agent exception during interaction: Groq API rate limit or quota exceeded.",
+      "replay_mode": "replay"
+    },
+    "C": {
+      "cassette_id": "cassette_pilot_qwen_C_attempt_1",
+      "cassette_hash": "e5e2e5fb2f3ca89426866e6fb6e568fabf375d59677bb549bbe8bf215d310c40",
+      "hash_matches_record": true,
+      "interactions_count": 1,
+      "cursor_exhausted": true,
+      "actual_outcome": "ERROR",
+      "task_success": false,
+      "infra_success": false,
+      "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "tokens": null,
+      "rationale": "Agent exception during interaction: Groq API rate limit or quota exceeded.",
+      "replay_mode": "replay"
+    }
+  },
+  "attempt_2": {
+    "A": {
+      "cassette_id": "cassette_pilot_qwen_A_attempt_2",
+      "cassette_hash": "e8ee90461c7007ab25f9ff463290a99f21eddc69c99c09e8f349419ef073d3b4",
+      "hash_matches_record": true,
+      "interactions_count": 1,
+      "cursor_exhausted": true,
+      "actual_outcome": "ERROR",
+      "task_success": false,
+      "infra_success": false,
+      "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "tokens": null,
+      "rationale": "Agent exception during completion: Groq API provider error (APIStatusError): Error code: 413 - Request too large for model `qwen/qwen3.8-27b` in organization `org_01jxkmc221e4y8m0x935rzvvxk` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 12169, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+      "replay_mode": "replay"
+    },
+    "B": {
+      "cassette_id": "cassette_pilot_qwen_B_attempt_2",
+      "cassette_hash": "db467914e78adabc0aa2c41083362c447a86ef24a34c32202b0e72bb3b221516",
+      "hash_matches_record": true,
+      "interactions_count": 1,
+      "cursor_exhausted": true,
+      "actual_outcome": "ERROR",
+      "task_success": false,
+      "infra_success": true,
+      "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "tokens": null,
+      "rationale": "Agent exception during interaction: Groq API provider error (BadRequestError): Error code: 400 - tool call validation failed: parameters for tool get_recipe_details did not match schema: errors: [missing properties: 'recipe_id']",
+      "replay_mode": "replay"
+    },
+    "C": {
+      "cassette_id": "cassette_pilot_qwen_C_attempt_2",
+      "cassette_hash": "1cf495adc896df2a189c8914681fe1b704e41e12daf5a47bc4c0377645db7585",
+      "hash_matches_record": true,
+      "interactions_count": 1,
+      "cursor_exhausted": true,
+      "actual_outcome": "ERROR",
+      "task_success": false,
+      "infra_success": false,
+      "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "tokens": null,
+      "rationale": "Agent exception during interaction: Groq API rate limit or quota exceeded.",
+      "replay_mode": "replay"
+    }
+  }
+}

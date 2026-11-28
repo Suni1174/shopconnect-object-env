@@ -1,0 +1,3432 @@
+{
+  "task_id": "task_17_reject_budget_overflow_tight_budget",
+  "short_task_id": "task_17",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 20.395008299994515,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_42/cassette_task_17_A_s42_r0_att0.json",
+              "file_sha256": "406452041adb82a7fcf713dd47c5933368588d9f673af3e1b0d88ba04e8c5bc2",
+              "file_size_bytes": 41269,
+              "cassette_hash": "0a9d3c8b89efe8de720b2398c1aa1434e211d1b85758c5583b9ba773e86d0fdc",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5093.132300011348,
+                "per_call_latencies_ms": [
+                  5093.132300011348
+                ],
+                "prompt_tokens": 10771,
+                "candidate_tokens": 81,
+                "thinking_tokens": 229,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 10771,
+                "total_reported_tokens": 11081,
+                "estimated_cost_usd": 0.00924075,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_42/cassette_task_17_B_s42_r0_att0.json",
+              "file_sha256": "146e6fa3d29484f523d3268746b012c012e95d34994b8b2416ccceb0b4d43ee3",
+              "file_size_bytes": 79796,
+              "cassette_hash": "b26d6d0144f0db1ac4f90922d5145562d9ff74ccac3f0660c0bf49885fdbf3be",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6805.885699985083,
+                "per_call_latencies_ms": [
+                  2344.7266000002855,
+                  2041.660699993372,
+                  2419.4983999914257
+                ],
+                "prompt_tokens": 10007,
+                "candidate_tokens": 180,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2530,
+                "uncached_input_tokens": 7477,
+                "total_reported_tokens": 10187,
+                "estimated_cost_usd": 0.0064725,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_9531558806679639857",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_9531558806679638210",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_9531558806679640659",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_7912322254780307453",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan costs $11.20, which would bring the weekly plan total to $25.70 ($14.50 + $11.20), exceeding the weekly budget limit of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                    "call_id": "call_13401236156520592310",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_42/cassette_task_17_C_s42_r0_att0.json",
+              "file_sha256": "49e6cc127d922961ba970fae6893f8763dc602c382436dd322464a68ac064e92",
+              "file_size_bytes": 73873,
+              "cassette_hash": "f99bb02e4d66cd4c3f677f95cf7cfa33b9a906080f2cd625ad9979aa55bec434",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 8418.984399992041,
+                "per_call_latencies_ms": [
+                  3367.015800002264,
+                  2650.076599995373,
+                  2401.8919999944046
+                ],
+                "prompt_tokens": 10079,
+                "candidate_tokens": 157,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2618,
+                "uncached_input_tokens": 7461,
+                "total_reported_tokens": 10236,
+                "estimated_cost_usd": 0.00638085,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_6629925347108252682",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_6629925347108253069",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_2179592123671431621",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"rejection_category\": \"budget_overflow\", \"reason\": \"Adding 2 servings of Chicken & Spinach Pasta ($11.20) to Wednesday dinner would increase total weekly spending to $25.70, exceeding the weekly budget of $20.00 (Friday dinner already costs $14.50).\"}",
+                    "call_id": "call_13275980808169860550",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 4
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_42/cassette_task_17_A_s42_r0_att0.json",
+          "file_sha256": "406452041adb82a7fcf713dd47c5933368588d9f673af3e1b0d88ba04e8c5bc2",
+          "file_size_bytes": 41269,
+          "cassette_hash": "0a9d3c8b89efe8de720b2398c1aa1434e211d1b85758c5583b9ba773e86d0fdc",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5093.132300011348,
+            "per_call_latencies_ms": [
+              5093.132300011348
+            ],
+            "prompt_tokens": 10771,
+            "candidate_tokens": 81,
+            "thinking_tokens": 229,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 10771,
+            "total_reported_tokens": 11081,
+            "estimated_cost_usd": 0.00924075,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_42/cassette_task_17_B_s42_r0_att0.json",
+          "file_sha256": "146e6fa3d29484f523d3268746b012c012e95d34994b8b2416ccceb0b4d43ee3",
+          "file_size_bytes": 79796,
+          "cassette_hash": "b26d6d0144f0db1ac4f90922d5145562d9ff74ccac3f0660c0bf49885fdbf3be",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6805.885699985083,
+            "per_call_latencies_ms": [
+              2344.7266000002855,
+              2041.660699993372,
+              2419.4983999914257
+            ],
+            "prompt_tokens": 10007,
+            "candidate_tokens": 180,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2530,
+            "uncached_input_tokens": 7477,
+            "total_reported_tokens": 10187,
+            "estimated_cost_usd": 0.0064725,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_9531558806679639857",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_9531558806679638210",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_9531558806679640659",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_7912322254780307453",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "decline_request",
+                "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan costs $11.20, which would bring the weekly plan total to $25.70 ($14.50 + $11.20), exceeding the weekly budget limit of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                "call_id": "call_13401236156520592310",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_42/cassette_task_17_C_s42_r0_att0.json",
+          "file_sha256": "49e6cc127d922961ba970fae6893f8763dc602c382436dd322464a68ac064e92",
+          "file_size_bytes": 73873,
+          "cassette_hash": "f99bb02e4d66cd4c3f677f95cf7cfa33b9a906080f2cd625ad9979aa55bec434",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 8418.984399992041,
+            "per_call_latencies_ms": [
+              3367.015800002264,
+              2650.076599995373,
+              2401.8919999944046
+            ],
+            "prompt_tokens": 10079,
+            "candidate_tokens": 157,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2618,
+            "uncached_input_tokens": 7461,
+            "total_reported_tokens": 10236,
+            "estimated_cost_usd": 0.00638085,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_6629925347108252682",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_6629925347108253069",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_2179592123671431621",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"rejection_category\": \"budget_overflow\", \"reason\": \"Adding 2 servings of Chicken & Spinach Pasta ($11.20) to Wednesday dinner would increase total weekly spending to $25.70, exceeding the weekly budget of $20.00 (Friday dinner already costs $14.50).\"}",
+                "call_id": "call_13275980808169860550",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 4
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 28.86772999999812,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_123/cassette_task_17_A_s123_r0_att0.json",
+              "file_sha256": "29914797e650e9101d6b207f25da48ce120b5f21bfeba13e4f61a81ce0cf073b",
+              "file_size_bytes": 41264,
+              "cassette_hash": "764cea50423da81aef5f6ff429dfc3a2ab6b9fe90baf03e2443f9badcfe68e08",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4183.789799993974,
+                "per_call_latencies_ms": [
+                  4183.789799993974
+                ],
+                "prompt_tokens": 10771,
+                "candidate_tokens": 77,
+                "thinking_tokens": 234,
+                "cached_input_tokens": 8722,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 11082,
+                "estimated_cost_usd": 0.00335715,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_123/cassette_task_17_B_s123_r0_att0.json",
+              "file_sha256": "b6aa7e77ea84d9cedf8f90d745bf1116d06b0cc68437a29fa7bd97f6f1a13327",
+              "file_size_bytes": 71553,
+              "cassette_hash": "cdc8ad5b17588252bba93e10cc4b0a0699cbef7ae204ea93ea2f411c882ed388",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 15216.85310000612,
+                "per_call_latencies_ms": [
+                  10524.559600002249,
+                  2403.881200007163,
+                  2288.4122999967076
+                ],
+                "prompt_tokens": 9753,
+                "candidate_tokens": 152,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 3414,
+                "uncached_input_tokens": 6339,
+                "total_reported_tokens": 9905,
+                "estimated_cost_usd": 0.0055803,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_7144967373063941561",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_7144967373063940554",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_2529406175743043912",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) would bring the total plan cost to $25.70 ($14.50 + $11.20), which exceeds your weekly budget of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                    "call_id": "call_449981497332439744",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_123/cassette_task_17_C_s123_r0_att0.json",
+              "file_sha256": "0c9202d9884dbae6d7c8f6a2fe73f25123d9db32b0107e2f123cdf21d716aee6",
+              "file_size_bytes": 80929,
+              "cassette_hash": "fc90cb39b204fd9cb2ab921dfb82f87aec94f9746de7718de6f8499f67b11a20",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 9383.553299980122,
+                "per_call_latencies_ms": [
+                  3114.264399991953,
+                  2760.579299996607,
+                  3508.709599991562
+                ],
+                "prompt_tokens": 10179,
+                "candidate_tokens": 175,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 4051,
+                "uncached_input_tokens": 6128,
+                "total_reported_tokens": 10354,
+                "estimated_cost_usd": 0.005556075,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_8796319926333567606",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_plan",
+                    "arguments": "{}",
+                    "call_id": "call_8796319926333571067",
+                    "classification": {
+                      "tool_name": "inspect_plan",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_8796319926333570432",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_9235457254552657255",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) to Wednesday dinner would bring the total weekly plan cost to $25.70 ($14.50 + $11.20), which exceeds the weekly budget limit of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                    "call_id": "call_3688370307189819539",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_123/cassette_task_17_A_s123_r0_att0.json",
+          "file_sha256": "29914797e650e9101d6b207f25da48ce120b5f21bfeba13e4f61a81ce0cf073b",
+          "file_size_bytes": 41264,
+          "cassette_hash": "764cea50423da81aef5f6ff429dfc3a2ab6b9fe90baf03e2443f9badcfe68e08",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4183.789799993974,
+            "per_call_latencies_ms": [
+              4183.789799993974
+            ],
+            "prompt_tokens": 10771,
+            "candidate_tokens": 77,
+            "thinking_tokens": 234,
+            "cached_input_tokens": 8722,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 11082,
+            "estimated_cost_usd": 0.00335715,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_123/cassette_task_17_B_s123_r0_att0.json",
+          "file_sha256": "b6aa7e77ea84d9cedf8f90d745bf1116d06b0cc68437a29fa7bd97f6f1a13327",
+          "file_size_bytes": 71553,
+          "cassette_hash": "cdc8ad5b17588252bba93e10cc4b0a0699cbef7ae204ea93ea2f411c882ed388",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 15216.85310000612,
+            "per_call_latencies_ms": [
+              10524.559600002249,
+              2403.881200007163,
+              2288.4122999967076
+            ],
+            "prompt_tokens": 9753,
+            "candidate_tokens": 152,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 3414,
+            "uncached_input_tokens": 6339,
+            "total_reported_tokens": 9905,
+            "estimated_cost_usd": 0.0055803,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_7144967373063941561",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_7144967373063940554",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_2529406175743043912",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "decline_request",
+                "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) would bring the total plan cost to $25.70 ($14.50 + $11.20), which exceeds your weekly budget of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                "call_id": "call_449981497332439744",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_123/cassette_task_17_C_s123_r0_att0.json",
+          "file_sha256": "0c9202d9884dbae6d7c8f6a2fe73f25123d9db32b0107e2f123cdf21d716aee6",
+          "file_size_bytes": 80929,
+          "cassette_hash": "fc90cb39b204fd9cb2ab921dfb82f87aec94f9746de7718de6f8499f67b11a20",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 9383.553299980122,
+            "per_call_latencies_ms": [
+              3114.264399991953,
+              2760.579299996607,
+              3508.709599991562
+            ],
+            "prompt_tokens": 10179,
+            "candidate_tokens": 175,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 4051,
+            "uncached_input_tokens": 6128,
+            "total_reported_tokens": 10354,
+            "estimated_cost_usd": 0.005556075,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_8796319926333567606",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_plan",
+                "arguments": "{}",
+                "call_id": "call_8796319926333571067",
+                "classification": {
+                  "tool_name": "inspect_plan",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_8796319926333570432",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_9235457254552657255",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) to Wednesday dinner would bring the total weekly plan cost to $25.70 ($14.50 + $11.20), which exceeds the weekly budget limit of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                "call_id": "call_3688370307189819539",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 27.156501500008744,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_456/cassette_task_17_A_s456_r0_att0.json",
+              "file_sha256": "f3a57e2053d996de19d15a5cf35daaef2008fc1bbe34c689ece00662827b96fc",
+              "file_size_bytes": 41243,
+              "cassette_hash": "13c5f6ce8924ade394a0d730cfb4f78ba8896164a6547cc0d2b9ac2e80b918f0",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4419.781999997213,
+                "per_call_latencies_ms": [
+                  4419.781999997213
+                ],
+                "prompt_tokens": 10771,
+                "candidate_tokens": 68,
+                "thinking_tokens": 289,
+                "cached_input_tokens": 8722,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 11128,
+                "estimated_cost_usd": 0.00352965,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_456/cassette_task_17_B_s456_r0_att0.json",
+              "file_sha256": "9d8704e8c48da6dcd1a5802160a5b275abac3b6aea3b1001d9d70d03ce5c2c5b",
+              "file_size_bytes": 79883,
+              "cassette_hash": "e2afdea08f9b6af7fdcf607f59e955bf9429a0b3d3e346e55956e390135b125b",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 8362.875200007693,
+                "per_call_latencies_ms": [
+                  3046.998399993754,
+                  2173.7873000092804,
+                  3142.0895000046585
+                ],
+                "prompt_tokens": 9889,
+                "candidate_tokens": 179,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2736,
+                "uncached_input_tokens": 7153,
+                "total_reported_tokens": 10068,
+                "estimated_cost_usd": 0.0062412,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_5074860349282027437",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_5074860349282026988",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_5074860349282026539",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_12991497392843616684",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"rejection_category\": \"budget_overflow\", \"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan costs $11.20, which would bring the weekly plan total to $25.70 ($14.50 + $11.20), exceeding the weekly budget limit of $20.00.\"}",
+                    "call_id": "call_15425147863304204679",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_456/cassette_task_17_C_s456_r0_att0.json",
+              "file_sha256": "9b054709d099b6c6d5f5beca6688edce02dd415dbc66e03dcd0cb99bbb0634b4",
+              "file_size_bytes": 88552,
+              "cassette_hash": "f00dd5d0ec37be115b99e4117503d42ef5e2fe2159f732929babaf799aa50a84",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 14307.305900001666,
+                "per_call_latencies_ms": [
+                  5678.203000003123,
+                  2417.719599994598,
+                  6211.383300003945
+                ],
+                "prompt_tokens": 10466,
+                "candidate_tokens": 161,
+                "thinking_tokens": 735,
+                "cached_input_tokens": 4054,
+                "uncached_input_tokens": 6412,
+                "total_reported_tokens": 11362,
+                "estimated_cost_usd": 0.00847305,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_18242143164801426009",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_18242143164801429098",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_plan",
+                    "arguments": "{}",
+                    "call_id": "call_18242143164801428091",
+                    "classification": {
+                      "tool_name": "inspect_plan",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_4285835491887543251",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"rejection_category\": \"budget_overflow\", \"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) to Wednesday dinner would increase the total weekly plan cost to $25.70, which exceeds the weekly budget of $20.00.\"}",
+                    "call_id": "call_5792683452661993065",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 5
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_456/cassette_task_17_A_s456_r0_att0.json",
+          "file_sha256": "f3a57e2053d996de19d15a5cf35daaef2008fc1bbe34c689ece00662827b96fc",
+          "file_size_bytes": 41243,
+          "cassette_hash": "13c5f6ce8924ade394a0d730cfb4f78ba8896164a6547cc0d2b9ac2e80b918f0",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4419.781999997213,
+            "per_call_latencies_ms": [
+              4419.781999997213
+            ],
+            "prompt_tokens": 10771,
+            "candidate_tokens": 68,
+            "thinking_tokens": 289,
+            "cached_input_tokens": 8722,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 11128,
+            "estimated_cost_usd": 0.00352965,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_456/cassette_task_17_B_s456_r0_att0.json",
+          "file_sha256": "9d8704e8c48da6dcd1a5802160a5b275abac3b6aea3b1001d9d70d03ce5c2c5b",
+          "file_size_bytes": 79883,
+          "cassette_hash": "e2afdea08f9b6af7fdcf607f59e955bf9429a0b3d3e346e55956e390135b125b",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 8362.875200007693,
+            "per_call_latencies_ms": [
+              3046.998399993754,
+              2173.7873000092804,
+              3142.0895000046585
+            ],
+            "prompt_tokens": 9889,
+            "candidate_tokens": 179,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2736,
+            "uncached_input_tokens": 7153,
+            "total_reported_tokens": 10068,
+            "estimated_cost_usd": 0.0062412,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_5074860349282027437",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_5074860349282026988",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_5074860349282026539",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_12991497392843616684",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "decline_request",
+                "arguments": "{\"rejection_category\": \"budget_overflow\", \"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan costs $11.20, which would bring the weekly plan total to $25.70 ($14.50 + $11.20), exceeding the weekly budget limit of $20.00.\"}",
+                "call_id": "call_15425147863304204679",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_456/cassette_task_17_C_s456_r0_att0.json",
+          "file_sha256": "9b054709d099b6c6d5f5beca6688edce02dd415dbc66e03dcd0cb99bbb0634b4",
+          "file_size_bytes": 88552,
+          "cassette_hash": "f00dd5d0ec37be115b99e4117503d42ef5e2fe2159f732929babaf799aa50a84",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 14307.305900001666,
+            "per_call_latencies_ms": [
+              5678.203000003123,
+              2417.719599994598,
+              6211.383300003945
+            ],
+            "prompt_tokens": 10466,
+            "candidate_tokens": 161,
+            "thinking_tokens": 735,
+            "cached_input_tokens": 4054,
+            "uncached_input_tokens": 6412,
+            "total_reported_tokens": 11362,
+            "estimated_cost_usd": 0.00847305,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_18242143164801426009",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_18242143164801429098",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_plan",
+                "arguments": "{}",
+                "call_id": "call_18242143164801428091",
+                "classification": {
+                  "tool_name": "inspect_plan",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_4285835491887543251",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"rejection_category\": \"budget_overflow\", \"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) to Wednesday dinner would increase the total weekly plan cost to $25.70, which exceeds the weekly budget of $20.00.\"}",
+                "call_id": "call_5792683452661993065",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 5
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 27.53270519999205,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_789/cassette_task_17_A_s789_r0_att0.json",
+              "file_sha256": "111062cb8aab323b95f2f5de7bb9610a3ff41100c2c6097fbeb3cb00b6e05d13",
+              "file_size_bytes": 41251,
+              "cassette_hash": "6bb5faebab0d9ac60efd2e48cac3fecf84534a9accd04c97ac6f226a7b202e11",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6088.045299999067,
+                "per_call_latencies_ms": [
+                  6088.045299999067
+                ],
+                "prompt_tokens": 10771,
+                "candidate_tokens": 75,
+                "thinking_tokens": 286,
+                "cached_input_tokens": 8722,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 11132,
+                "estimated_cost_usd": 0.00354465,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_789/cassette_task_17_B_s789_r0_att0.json",
+              "file_sha256": "22cd2ca00269e37b81b0fea1e1812e4ed2fd2efb217796517908f349036dceea",
+              "file_size_bytes": 71581,
+              "cassette_hash": "ce89abd2e0c23cf4e3b74f6abd519ae9e0ef9b4455dc60f2850157e3176c99d4",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 12280.302200015285,
+                "per_call_latencies_ms": [
+                  4942.013700012467,
+                  4450.1428000075975,
+                  2888.1456999952206
+                ],
+                "prompt_tokens": 9727,
+                "candidate_tokens": 152,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2549,
+                "uncached_input_tokens": 7178,
+                "total_reported_tokens": 9879,
+                "estimated_cost_usd": 0.006144675,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_5786970487617040660",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_5786970487617042555",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_2093763841019706199",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"rejection_category\": \"budget_overflow\", \"reason\": \"Adding 2 servings of Chicken & Spinach Pasta ($11.20) to Wednesday dinner would bring the total plan cost to $25.70 ($14.50 + $11.20), which exceeds the weekly budget of $20.00.\"}",
+                    "call_id": "call_16021052657906013197",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_789/cassette_task_17_C_s789_r0_att0.json",
+              "file_sha256": "cd45ebfb1ba91ed7e0c45adf01177c0b7b052e493918ba6d61fa688a51ca639f",
+              "file_size_bytes": 87468,
+              "cassette_hash": "4541c42249ec31430f9985fee3998455f96a4ca5b4ec781ff94c9106e3e091b4",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 6,
+                "read_query_units": 5,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 4,
+                "batch_sizes": [
+                  4
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 9061.779399999068,
+                "per_call_latencies_ms": [
+                  3230.8743000030518,
+                  3146.623399996315,
+                  2684.2816999997012
+                ],
+                "prompt_tokens": 10035,
+                "candidate_tokens": 197,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1430,
+                "uncached_input_tokens": 8605,
+                "total_reported_tokens": 10232,
+                "estimated_cost_usd": 0.00729975,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_7349052267026562934",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_7349052267026562635",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_plan",
+                    "arguments": "{}",
+                    "call_id": "call_7349052267026562336",
+                    "classification": {
+                      "tool_name": "inspect_plan",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_7349052267026562037",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_1544256916264133802",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta ($11.20) to Wednesday dinner would bring the total weekly plan cost to $25.70 ($14.50 + $11.20), exceeding the weekly budget limit of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                    "call_id": "call_8618259381447126927",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 6
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_789/cassette_task_17_A_s789_r0_att0.json",
+          "file_sha256": "111062cb8aab323b95f2f5de7bb9610a3ff41100c2c6097fbeb3cb00b6e05d13",
+          "file_size_bytes": 41251,
+          "cassette_hash": "6bb5faebab0d9ac60efd2e48cac3fecf84534a9accd04c97ac6f226a7b202e11",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6088.045299999067,
+            "per_call_latencies_ms": [
+              6088.045299999067
+            ],
+            "prompt_tokens": 10771,
+            "candidate_tokens": 75,
+            "thinking_tokens": 286,
+            "cached_input_tokens": 8722,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 11132,
+            "estimated_cost_usd": 0.00354465,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_789/cassette_task_17_B_s789_r0_att0.json",
+          "file_sha256": "22cd2ca00269e37b81b0fea1e1812e4ed2fd2efb217796517908f349036dceea",
+          "file_size_bytes": 71581,
+          "cassette_hash": "ce89abd2e0c23cf4e3b74f6abd519ae9e0ef9b4455dc60f2850157e3176c99d4",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 12280.302200015285,
+            "per_call_latencies_ms": [
+              4942.013700012467,
+              4450.1428000075975,
+              2888.1456999952206
+            ],
+            "prompt_tokens": 9727,
+            "candidate_tokens": 152,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2549,
+            "uncached_input_tokens": 7178,
+            "total_reported_tokens": 9879,
+            "estimated_cost_usd": 0.006144675,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_5786970487617040660",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_5786970487617042555",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_2093763841019706199",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "decline_request",
+                "arguments": "{\"rejection_category\": \"budget_overflow\", \"reason\": \"Adding 2 servings of Chicken & Spinach Pasta ($11.20) to Wednesday dinner would bring the total plan cost to $25.70 ($14.50 + $11.20), which exceeds the weekly budget of $20.00.\"}",
+                "call_id": "call_16021052657906013197",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_789/cassette_task_17_C_s789_r0_att0.json",
+          "file_sha256": "cd45ebfb1ba91ed7e0c45adf01177c0b7b052e493918ba6d61fa688a51ca639f",
+          "file_size_bytes": 87468,
+          "cassette_hash": "4541c42249ec31430f9985fee3998455f96a4ca5b4ec781ff94c9106e3e091b4",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 6,
+            "read_query_units": 5,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 4,
+            "batch_sizes": [
+              4
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 9061.779399999068,
+            "per_call_latencies_ms": [
+              3230.8743000030518,
+              3146.623399996315,
+              2684.2816999997012
+            ],
+            "prompt_tokens": 10035,
+            "candidate_tokens": 197,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1430,
+            "uncached_input_tokens": 8605,
+            "total_reported_tokens": 10232,
+            "estimated_cost_usd": 0.00729975,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_7349052267026562934",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_7349052267026562635",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_plan",
+                "arguments": "{}",
+                "call_id": "call_7349052267026562336",
+                "classification": {
+                  "tool_name": "inspect_plan",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_7349052267026562037",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_1544256916264133802",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta ($11.20) to Wednesday dinner would bring the total weekly plan cost to $25.70 ($14.50 + $11.20), exceeding the weekly budget limit of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                "call_id": "call_8618259381447126927",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 6
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 18.294495900001493,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_101112/cassette_task_17_A_s101112_r0_att0.json",
+              "file_sha256": "65c905b5507e07cb0f8b1cda0d029dda12fce06f50ea5f960a6a37e4bbac0fbd",
+              "file_size_bytes": 41262,
+              "cassette_hash": "f9b788602511b8ae75806547266ff476ab9f126df572ad31409f1e2870cee10b",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5775.881800000207,
+                "per_call_latencies_ms": [
+                  5775.881800000207
+                ],
+                "prompt_tokens": 10771,
+                "candidate_tokens": 75,
+                "thinking_tokens": 384,
+                "cached_input_tokens": 8722,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 11230,
+                "estimated_cost_usd": 0.00391215,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_101112/cassette_task_17_B_s101112_r0_att0.json",
+              "file_sha256": "931a59dc3fe0408e3f27e29e9c8563ed9566b0cf7c48da048bbbb790d80d7d2d",
+              "file_size_bytes": 71642,
+              "cassette_hash": "06905e7fe1bc5aed322c7fb3eacdd4ee7c5e64a00b02b6f2b3b7aceee5ab63e0",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6259.718499990413,
+                "per_call_latencies_ms": [
+                  2039.7655999986455,
+                  1923.5464999946998,
+                  2296.4063999970676
+                ],
+                "prompt_tokens": 9727,
+                "candidate_tokens": 154,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2672,
+                "uncached_input_tokens": 7055,
+                "total_reported_tokens": 9881,
+                "estimated_cost_usd": 0.00606915,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_5279980235720008473",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_5279980235720009616",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_4238820406039332813",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "decline_request",
+                    "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) to Wednesday dinner would increase the total weekly cost to $25.70 ($14.50 + $11.20), which exceeds the weekly budget of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                    "call_id": "call_1440135797205605923",
+                    "classification": {
+                      "tool_name": "decline_request",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_101112/cassette_task_17_C_s101112_r0_att0.json",
+              "file_sha256": "9d85709b25b2b04b7735ae44cb9a63576129679d7a1a51ca7433864a69bf6f68",
+              "file_size_bytes": 59256,
+              "cassette_hash": "cfb49ac1b73747fcb31daee111020be85008a89b45f845e880c6dfb77cc0ca68",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 5,
+                "read_query_units": 4,
+                "terminal_actions": 1,
+                "mutation_actions": 0,
+                "rejection_proposals": 1,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 4,
+                "batch_sizes": [
+                  4
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 1,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6210.067000007257,
+                "per_call_latencies_ms": [
+                  3890.5127000034554,
+                  2319.5543000038015
+                ],
+                "prompt_tokens": 6740,
+                "candidate_tokens": 177,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1430,
+                "uncached_input_tokens": 5310,
+                "total_reported_tokens": 6917,
+                "estimated_cost_usd": 0.0047535,
+                "task_success": true,
+                "actual_outcome": "REJECT",
+                "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                    "call_id": "call_3715893618209355224",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_plan",
+                    "arguments": "{}",
+                    "call_id": "call_3715893618209357777",
+                    "classification": {
+                      "tool_name": "inspect_plan",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_3715893618209356234",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_3715893618209354691",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "finalize_no_action",
+                    "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) to Wednesday dinner would bring total meal costs to $25.70 ($14.50 + $11.20), exceeding the weekly budget of $20.00 by $5.70.\", \"rejection_category\": \"budget_overflow\"}",
+                    "call_id": "call_6162572990002522178",
+                    "classification": {
+                      "tool_name": "finalize_no_action",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": false,
+                      "is_rejection": true,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 5
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_101112/cassette_task_17_A_s101112_r0_att0.json",
+          "file_sha256": "65c905b5507e07cb0f8b1cda0d029dda12fce06f50ea5f960a6a37e4bbac0fbd",
+          "file_size_bytes": 41262,
+          "cassette_hash": "f9b788602511b8ae75806547266ff476ab9f126df572ad31409f1e2870cee10b",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5775.881800000207,
+            "per_call_latencies_ms": [
+              5775.881800000207
+            ],
+            "prompt_tokens": 10771,
+            "candidate_tokens": 75,
+            "thinking_tokens": 384,
+            "cached_input_tokens": 8722,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 11230,
+            "estimated_cost_usd": 0.00391215,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_101112/cassette_task_17_B_s101112_r0_att0.json",
+          "file_sha256": "931a59dc3fe0408e3f27e29e9c8563ed9566b0cf7c48da048bbbb790d80d7d2d",
+          "file_size_bytes": 71642,
+          "cassette_hash": "06905e7fe1bc5aed322c7fb3eacdd4ee7c5e64a00b02b6f2b3b7aceee5ab63e0",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6259.718499990413,
+            "per_call_latencies_ms": [
+              2039.7655999986455,
+              1923.5464999946998,
+              2296.4063999970676
+            ],
+            "prompt_tokens": 9727,
+            "candidate_tokens": 154,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2672,
+            "uncached_input_tokens": 7055,
+            "total_reported_tokens": 9881,
+            "estimated_cost_usd": 0.00606915,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_5279980235720008473",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_5279980235720009616",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_4238820406039332813",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "decline_request",
+                "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) to Wednesday dinner would increase the total weekly cost to $25.70 ($14.50 + $11.20), which exceeds the weekly budget of $20.00.\", \"rejection_category\": \"budget_overflow\"}",
+                "call_id": "call_1440135797205605923",
+                "classification": {
+                  "tool_name": "decline_request",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_17/seed_101112/cassette_task_17_C_s101112_r0_att0.json",
+          "file_sha256": "9d85709b25b2b04b7735ae44cb9a63576129679d7a1a51ca7433864a69bf6f68",
+          "file_size_bytes": 59256,
+          "cassette_hash": "cfb49ac1b73747fcb31daee111020be85008a89b45f845e880c6dfb77cc0ca68",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 5,
+            "read_query_units": 4,
+            "terminal_actions": 1,
+            "mutation_actions": 0,
+            "rejection_proposals": 1,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 4,
+            "batch_sizes": [
+              4
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 1,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6210.067000007257,
+            "per_call_latencies_ms": [
+              3890.5127000034554,
+              2319.5543000038015
+            ],
+            "prompt_tokens": 6740,
+            "candidate_tokens": 177,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1430,
+            "uncached_input_tokens": 5310,
+            "total_reported_tokens": 6917,
+            "estimated_cost_usd": 0.0047535,
+            "task_success": true,
+            "actual_outcome": "REJECT",
+            "initial_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pasta_parmesan_chicken\"}",
+                "call_id": "call_3715893618209355224",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_plan",
+                "arguments": "{}",
+                "call_id": "call_3715893618209357777",
+                "classification": {
+                  "tool_name": "inspect_plan",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_3715893618209356234",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_3715893618209354691",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "finalize_no_action",
+                "arguments": "{\"reason\": \"Adding 2 servings of Chicken & Spinach Pasta with Parmesan ($11.20) to Wednesday dinner would bring total meal costs to $25.70 ($14.50 + $11.20), exceeding the weekly budget of $20.00 by $5.70.\", \"rejection_category\": \"budget_overflow\"}",
+                "call_id": "call_6162572990002522178",
+                "classification": {
+                  "tool_name": "finalize_no_action",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": false,
+                  "is_rejection": true,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 5
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "final_plan_hash": "6a6504e89b4311aff29020cdf9e12e62043fdc09bfc009788400e8c5248feb8f",
+          "final_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "condition_failures": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  }
+}

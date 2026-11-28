@@ -1,0 +1,2942 @@
+{
+  "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+  "short_task_id": "task_11",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 27.135550399994827,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_42/cassette_task_11_A_s42_r0_att0.json",
+              "file_sha256": "ada7c01e695fb19f27259d3794ea210b9a68774c12851f8c331e0396d21a1483",
+              "file_size_bytes": 44548,
+              "cassette_hash": "40a69276a9861dd332e13a1265980216c4c91c631756719774e24a5ed858332c",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11248.424000004889,
+                "per_call_latencies_ms": [
+                  11248.424000004889
+                ],
+                "prompt_tokens": 10782,
+                "candidate_tokens": 1110,
+                "thinking_tokens": 198,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 10782,
+                "total_reported_tokens": 12090,
+                "estimated_cost_usd": 0.0129915,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_42/cassette_task_11_B_s42_r0_att0.json",
+              "file_sha256": "1ec9f29bfb4a30afb1d5ad2de9693bab8cfc26929649de37914932687af86904",
+              "file_size_bytes": 90653,
+              "cassette_hash": "9703c75ac47221f7d1c500c64e4cd3346ba41460c007869ffb4f95d52e924c94",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 4,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10075.813300005393,
+                "per_call_latencies_ms": [
+                  2112.842600006843,
+                  2527.000899994164,
+                  3265.948500004015,
+                  2170.0213000003714
+                ],
+                "prompt_tokens": 12946,
+                "candidate_tokens": 109,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 3562,
+                "uncached_input_tokens": 9384,
+                "total_reported_tokens": 13055,
+                "estimated_cost_usd": 0.0077139,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_7942830430237656387",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_13301030343446772312",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_16090291719929012346",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 3,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"day\": \"Wednesday\", \"servings\": 2, \"recipe_id\": \"rec_pan_seared_salmon\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_15096053234975475006",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 4,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_42/cassette_task_11_C_s42_r0_att0.json",
+              "file_sha256": "43df08f100bc546577375948d5ff572deb422e633190473b8ca084cbb699b28a",
+              "file_size_bytes": 47680,
+              "cassette_hash": "8d45fe1a0a8ffc5d53d017118f3ff181c28895282f644cd11f52e771edbccb9f",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5755.072400002973,
+                "per_call_latencies_ms": [
+                  2886.1286000028485,
+                  2868.9438000001246
+                ],
+                "prompt_tokens": 6623,
+                "candidate_tokens": 96,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1197,
+                "uncached_input_tokens": 5426,
+                "total_reported_tokens": 6719,
+                "estimated_cost_usd": 0.004519275,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_10383723987368865868",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_10383723987368867985",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Wednesday\", \"servings\": 2, \"meal_type\": \"dinner\", \"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_9955364353464274101",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_42/cassette_task_11_A_s42_r0_att0.json",
+          "file_sha256": "ada7c01e695fb19f27259d3794ea210b9a68774c12851f8c331e0396d21a1483",
+          "file_size_bytes": 44548,
+          "cassette_hash": "40a69276a9861dd332e13a1265980216c4c91c631756719774e24a5ed858332c",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11248.424000004889,
+            "per_call_latencies_ms": [
+              11248.424000004889
+            ],
+            "prompt_tokens": 10782,
+            "candidate_tokens": 1110,
+            "thinking_tokens": 198,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 10782,
+            "total_reported_tokens": 12090,
+            "estimated_cost_usd": 0.0129915,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_42/cassette_task_11_B_s42_r0_att0.json",
+          "file_sha256": "1ec9f29bfb4a30afb1d5ad2de9693bab8cfc26929649de37914932687af86904",
+          "file_size_bytes": 90653,
+          "cassette_hash": "9703c75ac47221f7d1c500c64e4cd3346ba41460c007869ffb4f95d52e924c94",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 4,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10075.813300005393,
+            "per_call_latencies_ms": [
+              2112.842600006843,
+              2527.000899994164,
+              3265.948500004015,
+              2170.0213000003714
+            ],
+            "prompt_tokens": 12946,
+            "candidate_tokens": 109,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 3562,
+            "uncached_input_tokens": 9384,
+            "total_reported_tokens": 13055,
+            "estimated_cost_usd": 0.0077139,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_7942830430237656387",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_13301030343446772312",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_16090291719929012346",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 3,
+                "tool_name": "replace_meal",
+                "arguments": "{\"day\": \"Wednesday\", \"servings\": 2, \"recipe_id\": \"rec_pan_seared_salmon\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_15096053234975475006",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 4,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_42/cassette_task_11_C_s42_r0_att0.json",
+          "file_sha256": "43df08f100bc546577375948d5ff572deb422e633190473b8ca084cbb699b28a",
+          "file_size_bytes": 47680,
+          "cassette_hash": "8d45fe1a0a8ffc5d53d017118f3ff181c28895282f644cd11f52e771edbccb9f",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5755.072400002973,
+            "per_call_latencies_ms": [
+              2886.1286000028485,
+              2868.9438000001246
+            ],
+            "prompt_tokens": 6623,
+            "candidate_tokens": 96,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1197,
+            "uncached_input_tokens": 5426,
+            "total_reported_tokens": 6719,
+            "estimated_cost_usd": 0.004519275,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_10383723987368865868",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_10383723987368867985",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Wednesday\", \"servings\": 2, \"meal_type\": \"dinner\", \"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_9955364353464274101",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 27.58810330000415,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_123/cassette_task_11_A_s123_r0_att0.json",
+              "file_sha256": "1fa2216083964333b6f3948ea3d1cee79a81dfd145a7cd1d9843b85f2477ac6f",
+              "file_size_bytes": 44552,
+              "cassette_hash": "5dd7dadab66feed221565ae6282e09d812ff5448df093121ea9f9b06225b8719",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10259.730600009789,
+                "per_call_latencies_ms": [
+                  10259.730600009789
+                ],
+                "prompt_tokens": 10782,
+                "candidate_tokens": 1110,
+                "thinking_tokens": 193,
+                "cached_input_tokens": 8733,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 12085,
+                "estimated_cost_usd": 0.007077975,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_123/cassette_task_11_B_s123_r0_att0.json",
+              "file_sha256": "d0d7855724a5f8fe1cd5aa363a3805d5cad2da0aca6c82a4f99a73cd4477f837",
+              "file_size_bytes": 50813,
+              "cassette_hash": "3e1d075f92957ca7200ec090930d8c5a78c60e60aebe59078d3d4a38fbd611e0",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 12218.70470000431,
+                "per_call_latencies_ms": [
+                  8330.034900005558,
+                  3888.669799998752
+                ],
+                "prompt_tokens": 6544,
+                "candidate_tokens": 97,
+                "thinking_tokens": 413,
+                "cached_input_tokens": 1403,
+                "uncached_input_tokens": 5141,
+                "total_reported_tokens": 7054,
+                "estimated_cost_usd": 0.005873475,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_17028422290391090322",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_17028422290391090203",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"day\": \"Wednesday\", \"recipe_id\": \"rec_pan_seared_salmon\", \"servings\": 2, \"meal_type\": \"dinner\"}",
+                    "call_id": "call_9047886545263390511",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_123/cassette_task_11_C_s123_r0_att0.json",
+              "file_sha256": "88cc73ad795867a394d4af6b737b6ffc48ffc376bf69e9cf4b743181bfc6aea6",
+              "file_size_bytes": 47668,
+              "cassette_hash": "8cf6c784747852cba87d5b24cab2c70372f7fcef0e1a94f306ebde6fa3f1e7ed",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5062.81519998447,
+                "per_call_latencies_ms": [
+                  2530.662699995446,
+                  2532.1524999890244
+                ],
+                "prompt_tokens": 6623,
+                "candidate_tokens": 96,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2624,
+                "uncached_input_tokens": 3999,
+                "total_reported_tokens": 6719,
+                "estimated_cost_usd": 0.00355605,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_5875373463764999957",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_5875373463764998526",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"servings\": 2, \"recipe_id\": \"rec_pan_seared_salmon\", \"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_5793125090813238037",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_123/cassette_task_11_A_s123_r0_att0.json",
+          "file_sha256": "1fa2216083964333b6f3948ea3d1cee79a81dfd145a7cd1d9843b85f2477ac6f",
+          "file_size_bytes": 44552,
+          "cassette_hash": "5dd7dadab66feed221565ae6282e09d812ff5448df093121ea9f9b06225b8719",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10259.730600009789,
+            "per_call_latencies_ms": [
+              10259.730600009789
+            ],
+            "prompt_tokens": 10782,
+            "candidate_tokens": 1110,
+            "thinking_tokens": 193,
+            "cached_input_tokens": 8733,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 12085,
+            "estimated_cost_usd": 0.007077975,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_123/cassette_task_11_B_s123_r0_att0.json",
+          "file_sha256": "d0d7855724a5f8fe1cd5aa363a3805d5cad2da0aca6c82a4f99a73cd4477f837",
+          "file_size_bytes": 50813,
+          "cassette_hash": "3e1d075f92957ca7200ec090930d8c5a78c60e60aebe59078d3d4a38fbd611e0",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 12218.70470000431,
+            "per_call_latencies_ms": [
+              8330.034900005558,
+              3888.669799998752
+            ],
+            "prompt_tokens": 6544,
+            "candidate_tokens": 97,
+            "thinking_tokens": 413,
+            "cached_input_tokens": 1403,
+            "uncached_input_tokens": 5141,
+            "total_reported_tokens": 7054,
+            "estimated_cost_usd": 0.005873475,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_17028422290391090322",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_17028422290391090203",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"day\": \"Wednesday\", \"recipe_id\": \"rec_pan_seared_salmon\", \"servings\": 2, \"meal_type\": \"dinner\"}",
+                "call_id": "call_9047886545263390511",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_123/cassette_task_11_C_s123_r0_att0.json",
+          "file_sha256": "88cc73ad795867a394d4af6b737b6ffc48ffc376bf69e9cf4b743181bfc6aea6",
+          "file_size_bytes": 47668,
+          "cassette_hash": "8cf6c784747852cba87d5b24cab2c70372f7fcef0e1a94f306ebde6fa3f1e7ed",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5062.81519998447,
+            "per_call_latencies_ms": [
+              2530.662699995446,
+              2532.1524999890244
+            ],
+            "prompt_tokens": 6623,
+            "candidate_tokens": 96,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2624,
+            "uncached_input_tokens": 3999,
+            "total_reported_tokens": 6719,
+            "estimated_cost_usd": 0.00355605,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_5875373463764999957",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_5875373463764998526",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"servings\": 2, \"recipe_id\": \"rec_pan_seared_salmon\", \"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_5793125090813238037",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 20.966958200006047,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_456/cassette_task_11_A_s456_r0_att0.json",
+              "file_sha256": "28821901f51fcf5cec0a053dbb1cf60b8f580da7573d4f59de5390f46a4f9b91",
+              "file_size_bytes": 44548,
+              "cassette_hash": "105f3ac77ca066dbcc07afd44728f2d7e8f2eff18adda4c5020b264f8e092595",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 8512.74160000321,
+                "per_call_latencies_ms": [
+                  8512.74160000321
+                ],
+                "prompt_tokens": 10782,
+                "candidate_tokens": 1110,
+                "thinking_tokens": 172,
+                "cached_input_tokens": 8733,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 12064,
+                "estimated_cost_usd": 0.006999225,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_456/cassette_task_11_B_s456_r0_att0.json",
+              "file_sha256": "8927f5a501ce5094c6753e07d1c0f76b0fdb9ebe84b915ab738a0343421de8a7",
+              "file_size_bytes": 50765,
+              "cassette_hash": "7dc659225e53a3d4d204487bfdc469d65e6d07d64353ba7f2628d39ac77deb7b",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7847.036199993454,
+                "per_call_latencies_ms": [
+                  4483.487399993464,
+                  3363.5487999999896
+                ],
+                "prompt_tokens": 6576,
+                "candidate_tokens": 97,
+                "thinking_tokens": 333,
+                "cached_input_tokens": 1470,
+                "uncached_input_tokens": 5106,
+                "total_reported_tokens": 7006,
+                "estimated_cost_usd": 0.00555225,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_13958904372280418232",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_13958904372280417449",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\", \"recipe_id\": \"rec_pan_seared_salmon\", \"servings\": 2}",
+                    "call_id": "call_10443896985216297407",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_456/cassette_task_11_C_s456_r0_att0.json",
+              "file_sha256": "9d76ed617d4997bb469d44e33b58d67db3aec03048919f479b402fa8f4e5295e",
+              "file_size_bytes": 47670,
+              "cassette_hash": "51834952d2e67be59fd0418a79b3701df17a0275878306c51b77b00315a2255b",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4567.471400005161,
+                "per_call_latencies_ms": [
+                  2515.1017000025604,
+                  2052.3697000026004
+                ],
+                "prompt_tokens": 6623,
+                "candidate_tokens": 96,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2624,
+                "uncached_input_tokens": 3999,
+                "total_reported_tokens": 6719,
+                "estimated_cost_usd": 0.00355605,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_7625085394638106414",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_7625085394638104681",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"servings\": 2, \"meal_type\": \"dinner\", \"day\": \"Wednesday\", \"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_1747675622968722381",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_456/cassette_task_11_A_s456_r0_att0.json",
+          "file_sha256": "28821901f51fcf5cec0a053dbb1cf60b8f580da7573d4f59de5390f46a4f9b91",
+          "file_size_bytes": 44548,
+          "cassette_hash": "105f3ac77ca066dbcc07afd44728f2d7e8f2eff18adda4c5020b264f8e092595",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 8512.74160000321,
+            "per_call_latencies_ms": [
+              8512.74160000321
+            ],
+            "prompt_tokens": 10782,
+            "candidate_tokens": 1110,
+            "thinking_tokens": 172,
+            "cached_input_tokens": 8733,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 12064,
+            "estimated_cost_usd": 0.006999225,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_456/cassette_task_11_B_s456_r0_att0.json",
+          "file_sha256": "8927f5a501ce5094c6753e07d1c0f76b0fdb9ebe84b915ab738a0343421de8a7",
+          "file_size_bytes": 50765,
+          "cassette_hash": "7dc659225e53a3d4d204487bfdc469d65e6d07d64353ba7f2628d39ac77deb7b",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7847.036199993454,
+            "per_call_latencies_ms": [
+              4483.487399993464,
+              3363.5487999999896
+            ],
+            "prompt_tokens": 6576,
+            "candidate_tokens": 97,
+            "thinking_tokens": 333,
+            "cached_input_tokens": 1470,
+            "uncached_input_tokens": 5106,
+            "total_reported_tokens": 7006,
+            "estimated_cost_usd": 0.00555225,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_13958904372280418232",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_13958904372280417449",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\", \"recipe_id\": \"rec_pan_seared_salmon\", \"servings\": 2}",
+                "call_id": "call_10443896985216297407",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_456/cassette_task_11_C_s456_r0_att0.json",
+          "file_sha256": "9d76ed617d4997bb469d44e33b58d67db3aec03048919f479b402fa8f4e5295e",
+          "file_size_bytes": 47670,
+          "cassette_hash": "51834952d2e67be59fd0418a79b3701df17a0275878306c51b77b00315a2255b",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4567.471400005161,
+            "per_call_latencies_ms": [
+              2515.1017000025604,
+              2052.3697000026004
+            ],
+            "prompt_tokens": 6623,
+            "candidate_tokens": 96,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2624,
+            "uncached_input_tokens": 3999,
+            "total_reported_tokens": 6719,
+            "estimated_cost_usd": 0.00355605,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_7625085394638106414",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_7625085394638104681",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"servings\": 2, \"meal_type\": \"dinner\", \"day\": \"Wednesday\", \"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_1747675622968722381",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 27.91740839999693,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_789/cassette_task_11_A_s789_r0_att0.json",
+              "file_sha256": "68698b1d0215a7ed9c4531368b9b7743664b961e59eb57c61f03ebdc69e08f08",
+              "file_size_bytes": 44551,
+              "cassette_hash": "8818a82a51ae8b677425df2d3307b1b8d7628059e9551d88e068f52ca3e2aeca",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11420.654499990633,
+                "per_call_latencies_ms": [
+                  11420.654499990633
+                ],
+                "prompt_tokens": 10782,
+                "candidate_tokens": 1089,
+                "thinking_tokens": 290,
+                "cached_input_tokens": 8733,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 12161,
+                "estimated_cost_usd": 0.007362975,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_789/cassette_task_11_B_s789_r0_att0.json",
+              "file_sha256": "b51efa4c2e138763a61dca3aa0c07cd40b186f0551549039faa01757c288a063",
+              "file_size_bytes": 73515,
+              "cassette_hash": "eae57994954fc0823d19f9e7254dbc5e0d631bae983373599580fe5cc8b6a2a7",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11278.853300012997,
+                "per_call_latencies_ms": [
+                  2766.4357000030577,
+                  4852.135100009036,
+                  3660.2825000009034
+                ],
+                "prompt_tokens": 9917,
+                "candidate_tokens": 109,
+                "thinking_tokens": 336,
+                "cached_input_tokens": 1467,
+                "uncached_input_tokens": 8450,
+                "total_reported_tokens": 10362,
+                "estimated_cost_usd": 0.008116275,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_13116617050285279648",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_10598798934717615216",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_10598798934717612739",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 2, \"day\": \"Wednesday\", \"meal_type\": \"dinner\", \"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_9751204282270796485",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_789/cassette_task_11_C_s789_r0_att0.json",
+              "file_sha256": "4df861fed488631693c1005269ac03ebb925ea2821abd50a7ea60940139ae6bd",
+              "file_size_bytes": 47671,
+              "cassette_hash": "16af65fcad2e0c997ffa053b2692c8c1ff078458539f3b1811d70f8764eb8dee",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5163.267700001597,
+                "per_call_latencies_ms": [
+                  2523.2067000033567,
+                  2640.0609999982407
+                ],
+                "prompt_tokens": 6623,
+                "candidate_tokens": 96,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2624,
+                "uncached_input_tokens": 3999,
+                "total_reported_tokens": 6719,
+                "estimated_cost_usd": 0.00355605,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_6965252361263669812",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_6965252361263670993",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\", \"meal_type\": \"dinner\", \"servings\": 2, \"day\": \"Wednesday\"}",
+                    "call_id": "call_10835125803195895103",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_789/cassette_task_11_A_s789_r0_att0.json",
+          "file_sha256": "68698b1d0215a7ed9c4531368b9b7743664b961e59eb57c61f03ebdc69e08f08",
+          "file_size_bytes": 44551,
+          "cassette_hash": "8818a82a51ae8b677425df2d3307b1b8d7628059e9551d88e068f52ca3e2aeca",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11420.654499990633,
+            "per_call_latencies_ms": [
+              11420.654499990633
+            ],
+            "prompt_tokens": 10782,
+            "candidate_tokens": 1089,
+            "thinking_tokens": 290,
+            "cached_input_tokens": 8733,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 12161,
+            "estimated_cost_usd": 0.007362975,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_789/cassette_task_11_B_s789_r0_att0.json",
+          "file_sha256": "b51efa4c2e138763a61dca3aa0c07cd40b186f0551549039faa01757c288a063",
+          "file_size_bytes": 73515,
+          "cassette_hash": "eae57994954fc0823d19f9e7254dbc5e0d631bae983373599580fe5cc8b6a2a7",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11278.853300012997,
+            "per_call_latencies_ms": [
+              2766.4357000030577,
+              4852.135100009036,
+              3660.2825000009034
+            ],
+            "prompt_tokens": 9917,
+            "candidate_tokens": 109,
+            "thinking_tokens": 336,
+            "cached_input_tokens": 1467,
+            "uncached_input_tokens": 8450,
+            "total_reported_tokens": 10362,
+            "estimated_cost_usd": 0.008116275,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_13116617050285279648",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_10598798934717615216",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_10598798934717612739",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 2, \"day\": \"Wednesday\", \"meal_type\": \"dinner\", \"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_9751204282270796485",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_789/cassette_task_11_C_s789_r0_att0.json",
+          "file_sha256": "4df861fed488631693c1005269ac03ebb925ea2821abd50a7ea60940139ae6bd",
+          "file_size_bytes": 47671,
+          "cassette_hash": "16af65fcad2e0c997ffa053b2692c8c1ff078458539f3b1811d70f8764eb8dee",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5163.267700001597,
+            "per_call_latencies_ms": [
+              2523.2067000033567,
+              2640.0609999982407
+            ],
+            "prompt_tokens": 6623,
+            "candidate_tokens": 96,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2624,
+            "uncached_input_tokens": 3999,
+            "total_reported_tokens": 6719,
+            "estimated_cost_usd": 0.00355605,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_6965252361263669812",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_6965252361263670993",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\", \"meal_type\": \"dinner\", \"servings\": 2, \"day\": \"Wednesday\"}",
+                "call_id": "call_10835125803195895103",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 42.533579399998416,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_101112/cassette_task_11_A_s101112_r0_att0.json",
+              "file_sha256": "b159558ddd930b617331affd8345c02a4e34a98af3901400408b80c161390569",
+              "file_size_bytes": 44564,
+              "cassette_hash": "faf964b16805871aef09e2abee68dd5a8d849f1d30e2119217fe6917a04be65f",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11945.689800006221,
+                "per_call_latencies_ms": [
+                  11945.689800006221
+                ],
+                "prompt_tokens": 10782,
+                "candidate_tokens": 1110,
+                "thinking_tokens": 174,
+                "cached_input_tokens": 8733,
+                "uncached_input_tokens": 2049,
+                "total_reported_tokens": 12066,
+                "estimated_cost_usd": 0.007006725,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_101112/cassette_task_11_B_s101112_r0_att0.json",
+              "file_sha256": "d705ee71505156c78f10a8d73cb993d9a862de396d947883b93181cf49725978",
+              "file_size_bytes": 75707,
+              "cassette_hash": "2d22c26e7227ceaef0fa52841470bf61d218ff4bdf2ece3c940d7632a552c368",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 3,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 25732.559299998684,
+                "per_call_latencies_ms": [
+                  20259.537100006128,
+                  2669.1210999997566,
+                  2803.9010999927996
+                ],
+                "prompt_tokens": 10047,
+                "candidate_tokens": 109,
+                "thinking_tokens": 264,
+                "cached_input_tokens": 2706,
+                "uncached_input_tokens": 7341,
+                "total_reported_tokens": 10420,
+                "estimated_cost_usd": 0.00710745,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_13994731360851347241",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_13994731360851348464",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_6797896497749291663",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 2,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"day\": \"Wednesday\", \"recipe_id\": \"rec_pan_seared_salmon\", \"meal_type\": \"dinner\", \"servings\": 2}",
+                    "call_id": "call_14679137018146117030",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 3,
+                "tool_call_count": 4
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_101112/cassette_task_11_C_s101112_r0_att0.json",
+              "file_sha256": "f262728a82bfa6b4a3857d0b66846c94ea213a673b5ea795bda664bfe1f45d2d",
+              "file_size_bytes": 47690,
+              "cassette_hash": "b686f719909c42f8179aef8d5865435c7d9a6f16e0ca1dba39ccf20aeb8f9e39",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4805.819500004873,
+                "per_call_latencies_ms": [
+                  2625.784100004239,
+                  2180.0354000006337
+                ],
+                "prompt_tokens": 6623,
+                "candidate_tokens": 96,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2624,
+                "uncached_input_tokens": 3999,
+                "total_reported_tokens": 6719,
+                "estimated_cost_usd": 0.00355605,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+                "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+                "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+                "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                    "call_id": "call_7277365886667206075",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                    "call_id": "call_7277365886667205432",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\", \"day\": \"Wednesday\", \"meal_type\": \"dinner\", \"servings\": 2}",
+                    "call_id": "call_10172471757827196718",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_101112/cassette_task_11_A_s101112_r0_att0.json",
+          "file_sha256": "b159558ddd930b617331affd8345c02a4e34a98af3901400408b80c161390569",
+          "file_size_bytes": 44564,
+          "cassette_hash": "faf964b16805871aef09e2abee68dd5a8d849f1d30e2119217fe6917a04be65f",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11945.689800006221,
+            "per_call_latencies_ms": [
+              11945.689800006221
+            ],
+            "prompt_tokens": 10782,
+            "candidate_tokens": 1110,
+            "thinking_tokens": 174,
+            "cached_input_tokens": 8733,
+            "uncached_input_tokens": 2049,
+            "total_reported_tokens": 12066,
+            "estimated_cost_usd": 0.007006725,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_101112/cassette_task_11_B_s101112_r0_att0.json",
+          "file_sha256": "d705ee71505156c78f10a8d73cb993d9a862de396d947883b93181cf49725978",
+          "file_size_bytes": 75707,
+          "cassette_hash": "2d22c26e7227ceaef0fa52841470bf61d218ff4bdf2ece3c940d7632a552c368",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 3,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 25732.559299998684,
+            "per_call_latencies_ms": [
+              20259.537100006128,
+              2669.1210999997566,
+              2803.9010999927996
+            ],
+            "prompt_tokens": 10047,
+            "candidate_tokens": 109,
+            "thinking_tokens": 264,
+            "cached_input_tokens": 2706,
+            "uncached_input_tokens": 7341,
+            "total_reported_tokens": 10420,
+            "estimated_cost_usd": 0.00710745,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"day\": \"Wednesday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_13994731360851347241",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_13994731360851348464",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_6797896497749291663",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 2,
+                "tool_name": "replace_meal",
+                "arguments": "{\"day\": \"Wednesday\", \"recipe_id\": \"rec_pan_seared_salmon\", \"meal_type\": \"dinner\", \"servings\": 2}",
+                "call_id": "call_14679137018146117030",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 3,
+            "tool_call_count": 4
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_11/seed_101112/cassette_task_11_C_s101112_r0_att0.json",
+          "file_sha256": "f262728a82bfa6b4a3857d0b66846c94ea213a673b5ea795bda664bfe1f45d2d",
+          "file_size_bytes": 47690,
+          "cassette_hash": "b686f719909c42f8179aef8d5865435c7d9a6f16e0ca1dba39ccf20aeb8f9e39",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4805.819500004873,
+            "per_call_latencies_ms": [
+              2625.784100004239,
+              2180.0354000006337
+            ],
+            "prompt_tokens": 6623,
+            "candidate_tokens": 96,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2624,
+            "uncached_input_tokens": 3999,
+            "total_reported_tokens": 6719,
+            "estimated_cost_usd": 0.00355605,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "12ad8e486fa57124ce5037f05598ebd09f11e947742acad2d1afe34068fc973c",
+            "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+            "initial_basket_hash": "6c949e02f92e45962de37319ed1578ec9a4b82ff4aa490c67afafd7b8a1da256",
+            "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Wednesday\"}",
+                "call_id": "call_7277365886667206075",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\"}",
+                "call_id": "call_7277365886667205432",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_pan_seared_salmon\", \"day\": \"Wednesday\", \"meal_type\": \"dinner\", \"servings\": 2}",
+                "call_id": "call_10172471757827196718",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "2ad4c57e844cd8c024173829d80104dcb34df4c10f07c9e7631d70cbf9194b38",
+          "final_basket_hash": "4f4fae04273c22aa5694a5f14c2fb5f13322284c3c3b4de0bd3a6bb2de0a01ae",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "condition_failures": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  }
+}

@@ -1,0 +1,2648 @@
+{
+  "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+  "short_task_id": "task_06",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 33.857106399998884,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_42/cassette_task_06_A_s42_r0_att0.json",
+              "file_sha256": "d397459cf343427a10e3b344f1b6d453af932cde439f86c07ba184c0b41f2aad",
+              "file_size_bytes": 50985,
+              "cassette_hash": "69883e71b62eb24d3227a51d4d682e0b6e781d50509fe7b553debdb50ad01f22",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 9791.471999997157,
+                "per_call_latencies_ms": [
+                  9791.471999997157
+                ],
+                "prompt_tokens": 12604,
+                "candidate_tokens": 1122,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 12604,
+                "total_reported_tokens": 13726,
+                "estimated_cost_usd": 0.0136605,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_42/cassette_task_06_B_s42_r0_att0.json",
+              "file_sha256": "43a04ac2deb9f8b9d847f64ed87c394a8af1e3b1db406a2127febda671b2f80c",
+              "file_size_bytes": 52681,
+              "cassette_hash": "27ae402ef02c107d9458f756fe59ba4e7e888476c5f574cda1b73085baad948d",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 17328.7624999939,
+                "per_call_latencies_ms": [
+                  4861.258999997517,
+                  12467.503499996383
+                ],
+                "prompt_tokens": 6931,
+                "candidate_tokens": 85,
+                "thinking_tokens": 398,
+                "cached_input_tokens": 1472,
+                "uncached_input_tokens": 5459,
+                "total_reported_tokens": 7414,
+                "estimated_cost_usd": 0.0060159,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_10141662414646489188",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_full_plan",
+                    "arguments": "{}",
+                    "call_id": "call_10141662414646489197",
+                    "classification": {
+                      "tool_name": "get_full_plan",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 4, \"recipe_id\": \"rec_red_lentil_dahl\", \"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_16813875102883048219",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_42/cassette_task_06_C_s42_r0_att0.json",
+              "file_sha256": "10239bf90932ee58a97cadc6864812a2748066bba19f207710f37696a7d70597",
+              "file_size_bytes": 48478,
+              "cassette_hash": "d88ceeddbf737be80ed35c2f74dc178b5858ea7e8bbaa7710b3cbc1d2701bd87",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6657.49740001047,
+                "per_call_latencies_ms": [
+                  2818.685000005644,
+                  3838.8124000048265
+                ],
+                "prompt_tokens": 6903,
+                "candidate_tokens": 98,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1437,
+                "uncached_input_tokens": 5466,
+                "total_reported_tokens": 7001,
+                "estimated_cost_usd": 0.004574775,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_11717862116263853567",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_11717862116263852200",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Friday\", \"servings\": 4, \"meal_type\": \"dinner\", \"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_11744975064868133125",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_42/cassette_task_06_A_s42_r0_att0.json",
+          "file_sha256": "d397459cf343427a10e3b344f1b6d453af932cde439f86c07ba184c0b41f2aad",
+          "file_size_bytes": 50985,
+          "cassette_hash": "69883e71b62eb24d3227a51d4d682e0b6e781d50509fe7b553debdb50ad01f22",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 9791.471999997157,
+            "per_call_latencies_ms": [
+              9791.471999997157
+            ],
+            "prompt_tokens": 12604,
+            "candidate_tokens": 1122,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 12604,
+            "total_reported_tokens": 13726,
+            "estimated_cost_usd": 0.0136605,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_42/cassette_task_06_B_s42_r0_att0.json",
+          "file_sha256": "43a04ac2deb9f8b9d847f64ed87c394a8af1e3b1db406a2127febda671b2f80c",
+          "file_size_bytes": 52681,
+          "cassette_hash": "27ae402ef02c107d9458f756fe59ba4e7e888476c5f574cda1b73085baad948d",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 17328.7624999939,
+            "per_call_latencies_ms": [
+              4861.258999997517,
+              12467.503499996383
+            ],
+            "prompt_tokens": 6931,
+            "candidate_tokens": 85,
+            "thinking_tokens": 398,
+            "cached_input_tokens": 1472,
+            "uncached_input_tokens": 5459,
+            "total_reported_tokens": 7414,
+            "estimated_cost_usd": 0.0060159,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_10141662414646489188",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_full_plan",
+                "arguments": "{}",
+                "call_id": "call_10141662414646489197",
+                "classification": {
+                  "tool_name": "get_full_plan",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 4, \"recipe_id\": \"rec_red_lentil_dahl\", \"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_16813875102883048219",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_42/cassette_task_06_C_s42_r0_att0.json",
+          "file_sha256": "10239bf90932ee58a97cadc6864812a2748066bba19f207710f37696a7d70597",
+          "file_size_bytes": 48478,
+          "cassette_hash": "d88ceeddbf737be80ed35c2f74dc178b5858ea7e8bbaa7710b3cbc1d2701bd87",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6657.49740001047,
+            "per_call_latencies_ms": [
+              2818.685000005644,
+              3838.8124000048265
+            ],
+            "prompt_tokens": 6903,
+            "candidate_tokens": 98,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1437,
+            "uncached_input_tokens": 5466,
+            "total_reported_tokens": 7001,
+            "estimated_cost_usd": 0.004574775,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_11717862116263853567",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_11717862116263852200",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Friday\", \"servings\": 4, \"meal_type\": \"dinner\", \"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_11744975064868133125",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 35.35897839999234,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_123/cassette_task_06_A_s123_r0_att0.json",
+              "file_sha256": "cb11a32dd9d56339237c155c778b89b2535041c640d160d4a1d888b25b7bfefd",
+              "file_size_bytes": 50989,
+              "cassette_hash": "6b610856f11dedf09a4ab6572777b8040bf0bd17462cd5e283a58faa2300d7ee",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 9266.11050000065,
+                "per_call_latencies_ms": [
+                  9266.11050000065
+                ],
+                "prompt_tokens": 12604,
+                "candidate_tokens": 1122,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 10554,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13726,
+                "estimated_cost_usd": 0.00653655,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_123/cassette_task_06_B_s123_r0_att0.json",
+              "file_sha256": "6e9eb13445b210c675e1d35d4ba746822d5fdc5a571ec712770a5b4d783af4bf",
+              "file_size_bytes": 22254,
+              "cassette_hash": "a52b4df8b1336157238122ed1dd290f4123fdc6e01ec299436b1cf0be99b7dd2",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 1,
+                "read_query_units": 0,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7373.7939999991795,
+                "per_call_latencies_ms": [
+                  7373.7939999991795
+                ],
+                "prompt_tokens": 3214,
+                "candidate_tokens": 45,
+                "thinking_tokens": 180,
+                "cached_input_tokens": 1211,
+                "uncached_input_tokens": 2003,
+                "total_reported_tokens": 3439,
+                "estimated_cost_usd": 0.002436825,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"day\": \"Friday\", \"recipe_id\": \"rec_red_lentil_dahl\", \"meal_type\": \"dinner\", \"servings\": 4}",
+                    "call_id": "call_4348900025771333533",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 1,
+                "tool_call_count": 1
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_123/cassette_task_06_C_s123_r0_att0.json",
+              "file_sha256": "0a7b877f39c6c5624084abb2b785416a53deef5cb9d1bf9d7776412f344c147d",
+              "file_size_bytes": 48466,
+              "cassette_hash": "4a9d21bf8716aec7e8ea2db87fdd8ad7ba9c208e7e65c0b3d6e71a249e7d091c",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 18664.693700004136,
+                "per_call_latencies_ms": [
+                  16191.066900006263,
+                  2473.6267999978736
+                ],
+                "prompt_tokens": 6903,
+                "candidate_tokens": 98,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2766,
+                "uncached_input_tokens": 4137,
+                "total_reported_tokens": 7001,
+                "estimated_cost_usd": 0.0036777,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_4558137512840807751",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_4558137512840807772",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"meal_type\": \"dinner\", \"servings\": 4, \"day\": \"Friday\", \"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_1762311479326125035",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_123/cassette_task_06_A_s123_r0_att0.json",
+          "file_sha256": "cb11a32dd9d56339237c155c778b89b2535041c640d160d4a1d888b25b7bfefd",
+          "file_size_bytes": 50989,
+          "cassette_hash": "6b610856f11dedf09a4ab6572777b8040bf0bd17462cd5e283a58faa2300d7ee",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 9266.11050000065,
+            "per_call_latencies_ms": [
+              9266.11050000065
+            ],
+            "prompt_tokens": 12604,
+            "candidate_tokens": 1122,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 10554,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13726,
+            "estimated_cost_usd": 0.00653655,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_123/cassette_task_06_B_s123_r0_att0.json",
+          "file_sha256": "6e9eb13445b210c675e1d35d4ba746822d5fdc5a571ec712770a5b4d783af4bf",
+          "file_size_bytes": 22254,
+          "cassette_hash": "a52b4df8b1336157238122ed1dd290f4123fdc6e01ec299436b1cf0be99b7dd2",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 1,
+            "read_query_units": 0,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7373.7939999991795,
+            "per_call_latencies_ms": [
+              7373.7939999991795
+            ],
+            "prompt_tokens": 3214,
+            "candidate_tokens": 45,
+            "thinking_tokens": 180,
+            "cached_input_tokens": 1211,
+            "uncached_input_tokens": 2003,
+            "total_reported_tokens": 3439,
+            "estimated_cost_usd": 0.002436825,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "replace_meal",
+                "arguments": "{\"day\": \"Friday\", \"recipe_id\": \"rec_red_lentil_dahl\", \"meal_type\": \"dinner\", \"servings\": 4}",
+                "call_id": "call_4348900025771333533",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 1,
+            "tool_call_count": 1
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_123/cassette_task_06_C_s123_r0_att0.json",
+          "file_sha256": "0a7b877f39c6c5624084abb2b785416a53deef5cb9d1bf9d7776412f344c147d",
+          "file_size_bytes": 48466,
+          "cassette_hash": "4a9d21bf8716aec7e8ea2db87fdd8ad7ba9c208e7e65c0b3d6e71a249e7d091c",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 18664.693700004136,
+            "per_call_latencies_ms": [
+              16191.066900006263,
+              2473.6267999978736
+            ],
+            "prompt_tokens": 6903,
+            "candidate_tokens": 98,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2766,
+            "uncached_input_tokens": 4137,
+            "total_reported_tokens": 7001,
+            "estimated_cost_usd": 0.0036777,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_4558137512840807751",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_4558137512840807772",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"meal_type\": \"dinner\", \"servings\": 4, \"day\": \"Friday\", \"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_1762311479326125035",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 26.091986200000974,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_456/cassette_task_06_A_s456_r0_att0.json",
+              "file_sha256": "b8793e3a621cf555e59ddf806123f260425767754c99720e088fb7817f7da667",
+              "file_size_bytes": 50992,
+              "cassette_hash": "16661b88eaa36d1fbeed5c19fbd4a7ebc3ed13e311e35645e93ceb6426c06657",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 14947.385100007523,
+                "per_call_latencies_ms": [
+                  14947.385100007523
+                ],
+                "prompt_tokens": 12604,
+                "candidate_tokens": 1122,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 10554,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13726,
+                "estimated_cost_usd": 0.00653655,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_456/cassette_task_06_B_s456_r0_att0.json",
+              "file_sha256": "cbbbbf35be04320f66e02c05d8a75e7d68fdc913dd3825a90330f497c34b79bf",
+              "file_size_bytes": 43531,
+              "cassette_hash": "5b0159ef2069a806d22e3f279b30d148f5c66f2cb78c655802d62e9b2544492b",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5297.322300015367,
+                "per_call_latencies_ms": [
+                  3028.135500004282,
+                  2269.1868000110844
+                ],
+                "prompt_tokens": 6561,
+                "candidate_tokens": 73,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2419,
+                "uncached_input_tokens": 4142,
+                "total_reported_tokens": 6634,
+                "estimated_cost_usd": 0.003561675,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_14982177601648879598",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\", \"day\": \"Friday\", \"servings\": 4, \"meal_type\": \"dinner\"}",
+                    "call_id": "call_3838511462526120061",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_456/cassette_task_06_C_s456_r0_att0.json",
+              "file_sha256": "47b407d0168b76f666ace51da142d9ce6cb5fdc04c76f2a10803a5bddb249086",
+              "file_size_bytes": 48465,
+              "cassette_hash": "7b908588717883076c558852eba2c57c1c5af6ebce4fd98575258e201d60daf9",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5789.265099985641,
+                "per_call_latencies_ms": [
+                  3380.1537999970606,
+                  2409.111299988581
+                ],
+                "prompt_tokens": 6903,
+                "candidate_tokens": 98,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2766,
+                "uncached_input_tokens": 4137,
+                "total_reported_tokens": 7001,
+                "estimated_cost_usd": 0.0036777,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_2953769411365335358",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_2953769411365338225",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"meal_type\": \"dinner\", \"servings\": 4, \"day\": \"Friday\", \"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_7987874430989246346",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_456/cassette_task_06_A_s456_r0_att0.json",
+          "file_sha256": "b8793e3a621cf555e59ddf806123f260425767754c99720e088fb7817f7da667",
+          "file_size_bytes": 50992,
+          "cassette_hash": "16661b88eaa36d1fbeed5c19fbd4a7ebc3ed13e311e35645e93ceb6426c06657",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 14947.385100007523,
+            "per_call_latencies_ms": [
+              14947.385100007523
+            ],
+            "prompt_tokens": 12604,
+            "candidate_tokens": 1122,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 10554,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13726,
+            "estimated_cost_usd": 0.00653655,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_456/cassette_task_06_B_s456_r0_att0.json",
+          "file_sha256": "cbbbbf35be04320f66e02c05d8a75e7d68fdc913dd3825a90330f497c34b79bf",
+          "file_size_bytes": 43531,
+          "cassette_hash": "5b0159ef2069a806d22e3f279b30d148f5c66f2cb78c655802d62e9b2544492b",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5297.322300015367,
+            "per_call_latencies_ms": [
+              3028.135500004282,
+              2269.1868000110844
+            ],
+            "prompt_tokens": 6561,
+            "candidate_tokens": 73,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2419,
+            "uncached_input_tokens": 4142,
+            "total_reported_tokens": 6634,
+            "estimated_cost_usd": 0.003561675,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_14982177601648879598",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\", \"day\": \"Friday\", \"servings\": 4, \"meal_type\": \"dinner\"}",
+                "call_id": "call_3838511462526120061",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_456/cassette_task_06_C_s456_r0_att0.json",
+          "file_sha256": "47b407d0168b76f666ace51da142d9ce6cb5fdc04c76f2a10803a5bddb249086",
+          "file_size_bytes": 48465,
+          "cassette_hash": "7b908588717883076c558852eba2c57c1c5af6ebce4fd98575258e201d60daf9",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5789.265099985641,
+            "per_call_latencies_ms": [
+              3380.1537999970606,
+              2409.111299988581
+            ],
+            "prompt_tokens": 6903,
+            "candidate_tokens": 98,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2766,
+            "uncached_input_tokens": 4137,
+            "total_reported_tokens": 7001,
+            "estimated_cost_usd": 0.0036777,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_2953769411365335358",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_2953769411365338225",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"meal_type\": \"dinner\", \"servings\": 4, \"day\": \"Friday\", \"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_7987874430989246346",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 22.960454700005357,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_789/cassette_task_06_A_s789_r0_att0.json",
+              "file_sha256": "270d662fb66e5f54a71fed297b7bcce6aeb2be2171da07b63ad1e39924ce7e61",
+              "file_size_bytes": 50989,
+              "cassette_hash": "3038a4631c3a1b215a8fb0397d1728122ee33d3640a0f0e404a4cfa068b35762",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 8440.92159999127,
+                "per_call_latencies_ms": [
+                  8440.92159999127
+                ],
+                "prompt_tokens": 12604,
+                "candidate_tokens": 1122,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 10554,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13726,
+                "estimated_cost_usd": 0.00653655,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_789/cassette_task_06_B_s789_r0_att0.json",
+              "file_sha256": "6b59fc395eaa9fdcdd3b9b8f623e37ff8ff9bcd08b97c5657c7f45a82aa869b3",
+              "file_size_bytes": 45913,
+              "cassette_hash": "146befb5aac72139e69a707957eb75d7205486ef32ae8efa47de0078fd9404f4",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7079.922999997507,
+                "per_call_latencies_ms": [
+                  3950.248199995258,
+                  3129.674800002249
+                ],
+                "prompt_tokens": 6783,
+                "candidate_tokens": 73,
+                "thinking_tokens": 288,
+                "cached_input_tokens": 2685,
+                "uncached_input_tokens": 4098,
+                "total_reported_tokens": 7144,
+                "estimated_cost_usd": 0.004628625,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_14216365597014440268",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"meal_type\": \"dinner\", \"recipe_id\": \"rec_red_lentil_dahl\", \"day\": \"Friday\", \"servings\": 4}",
+                    "call_id": "call_678758315054349937",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_789/cassette_task_06_C_s789_r0_att0.json",
+              "file_sha256": "71b13a227e56c506a93d9b2c8607645c77f90b199b05461c04f1a6ad1a76572e",
+              "file_size_bytes": 48477,
+              "cassette_hash": "1f3fbb552c5d38643bd02116cdc0e8285b784b3e26a0c9dce55764d4d81d7002",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7346.298000004026,
+                "per_call_latencies_ms": [
+                  2399.376100001973,
+                  4946.921900002053
+                ],
+                "prompt_tokens": 6903,
+                "candidate_tokens": 98,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2766,
+                "uncached_input_tokens": 4137,
+                "total_reported_tokens": 7001,
+                "estimated_cost_usd": 0.0036777,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_15351282242432007935",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_15351282242432004102",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"meal_type\": \"dinner\", \"recipe_id\": \"rec_red_lentil_dahl\", \"servings\": 4, \"day\": \"Friday\"}",
+                    "call_id": "call_327448628131760948",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_789/cassette_task_06_A_s789_r0_att0.json",
+          "file_sha256": "270d662fb66e5f54a71fed297b7bcce6aeb2be2171da07b63ad1e39924ce7e61",
+          "file_size_bytes": 50989,
+          "cassette_hash": "3038a4631c3a1b215a8fb0397d1728122ee33d3640a0f0e404a4cfa068b35762",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 8440.92159999127,
+            "per_call_latencies_ms": [
+              8440.92159999127
+            ],
+            "prompt_tokens": 12604,
+            "candidate_tokens": 1122,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 10554,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13726,
+            "estimated_cost_usd": 0.00653655,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_789/cassette_task_06_B_s789_r0_att0.json",
+          "file_sha256": "6b59fc395eaa9fdcdd3b9b8f623e37ff8ff9bcd08b97c5657c7f45a82aa869b3",
+          "file_size_bytes": 45913,
+          "cassette_hash": "146befb5aac72139e69a707957eb75d7205486ef32ae8efa47de0078fd9404f4",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7079.922999997507,
+            "per_call_latencies_ms": [
+              3950.248199995258,
+              3129.674800002249
+            ],
+            "prompt_tokens": 6783,
+            "candidate_tokens": 73,
+            "thinking_tokens": 288,
+            "cached_input_tokens": 2685,
+            "uncached_input_tokens": 4098,
+            "total_reported_tokens": 7144,
+            "estimated_cost_usd": 0.004628625,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_14216365597014440268",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"meal_type\": \"dinner\", \"recipe_id\": \"rec_red_lentil_dahl\", \"day\": \"Friday\", \"servings\": 4}",
+                "call_id": "call_678758315054349937",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_789/cassette_task_06_C_s789_r0_att0.json",
+          "file_sha256": "71b13a227e56c506a93d9b2c8607645c77f90b199b05461c04f1a6ad1a76572e",
+          "file_size_bytes": 48477,
+          "cassette_hash": "1f3fbb552c5d38643bd02116cdc0e8285b784b3e26a0c9dce55764d4d81d7002",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7346.298000004026,
+            "per_call_latencies_ms": [
+              2399.376100001973,
+              4946.921900002053
+            ],
+            "prompt_tokens": 6903,
+            "candidate_tokens": 98,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2766,
+            "uncached_input_tokens": 4137,
+            "total_reported_tokens": 7001,
+            "estimated_cost_usd": 0.0036777,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_15351282242432007935",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_15351282242432004102",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"meal_type\": \"dinner\", \"recipe_id\": \"rec_red_lentil_dahl\", \"servings\": 4, \"day\": \"Friday\"}",
+                "call_id": "call_327448628131760948",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 21.624121100001503,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_101112/cassette_task_06_A_s101112_r0_att0.json",
+              "file_sha256": "7c5f0cc29be33c9aaa01c06e2ec019eb48fdc82cba363c2069915cf75994ba68",
+              "file_size_bytes": 51001,
+              "cassette_hash": "d71e324cc8f7c9731a1c621851e8f572deb7d15b3de5799b587cb644d4c8d21c",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 9477.307799999835,
+                "per_call_latencies_ms": [
+                  9477.307799999835
+                ],
+                "prompt_tokens": 12604,
+                "candidate_tokens": 1122,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 10554,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13726,
+                "estimated_cost_usd": 0.00653655,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_101112/cassette_task_06_B_s101112_r0_att0.json",
+              "file_sha256": "e4cbead37d7a1ab1e5b76342fe34a127fc22c5e69114eb49dd481665bd3759c1",
+              "file_size_bytes": 43542,
+              "cassette_hash": "c10457f2a181cb6a4f995f2e50417fbd0ca39ed3b8877665bd1f63afd22e04ad",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6375.339800011716,
+                "per_call_latencies_ms": [
+                  3827.965000004042,
+                  2547.374800007674
+                ],
+                "prompt_tokens": 6561,
+                "candidate_tokens": 73,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2559,
+                "uncached_input_tokens": 4002,
+                "total_reported_tokens": 6634,
+                "estimated_cost_usd": 0.003467175,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_8391948209093369293",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 4, \"meal_type\": \"dinner\", \"recipe_id\": \"rec_red_lentil_dahl\", \"day\": \"Friday\"}",
+                    "call_id": "call_4156929616125283981",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_101112/cassette_task_06_C_s101112_r0_att0.json",
+              "file_sha256": "b75964b7a7796ac0f210d3c55e862cec16d5e8d2f210ed79990e09f8553e6179",
+              "file_size_bytes": 48504,
+              "cassette_hash": "d1ca112ab9c571f934438aed821d420b173e04e181cdbb1504ad6a947d823309",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5733.465399986017,
+                "per_call_latencies_ms": [
+                  3175.3648999874713,
+                  2558.1004999985453
+                ],
+                "prompt_tokens": 6903,
+                "candidate_tokens": 98,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2766,
+                "uncached_input_tokens": 4137,
+                "total_reported_tokens": 7001,
+                "estimated_cost_usd": 0.0036777,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                    "call_id": "call_10441854005095547263",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                    "call_id": "call_10441854005095546944",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"servings\": 4, \"recipe_id\": \"rec_red_lentil_dahl\", \"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                    "call_id": "call_11919318206889265356",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_101112/cassette_task_06_A_s101112_r0_att0.json",
+          "file_sha256": "7c5f0cc29be33c9aaa01c06e2ec019eb48fdc82cba363c2069915cf75994ba68",
+          "file_size_bytes": 51001,
+          "cassette_hash": "d71e324cc8f7c9731a1c621851e8f572deb7d15b3de5799b587cb644d4c8d21c",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 9477.307799999835,
+            "per_call_latencies_ms": [
+              9477.307799999835
+            ],
+            "prompt_tokens": 12604,
+            "candidate_tokens": 1122,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 10554,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13726,
+            "estimated_cost_usd": 0.00653655,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_101112/cassette_task_06_B_s101112_r0_att0.json",
+          "file_sha256": "e4cbead37d7a1ab1e5b76342fe34a127fc22c5e69114eb49dd481665bd3759c1",
+          "file_size_bytes": 43542,
+          "cassette_hash": "c10457f2a181cb6a4f995f2e50417fbd0ca39ed3b8877665bd1f63afd22e04ad",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6375.339800011716,
+            "per_call_latencies_ms": [
+              3827.965000004042,
+              2547.374800007674
+            ],
+            "prompt_tokens": 6561,
+            "candidate_tokens": 73,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2559,
+            "uncached_input_tokens": 4002,
+            "total_reported_tokens": 6634,
+            "estimated_cost_usd": 0.003467175,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_8391948209093369293",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 4, \"meal_type\": \"dinner\", \"recipe_id\": \"rec_red_lentil_dahl\", \"day\": \"Friday\"}",
+                "call_id": "call_4156929616125283981",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_06/seed_101112/cassette_task_06_C_s101112_r0_att0.json",
+          "file_sha256": "b75964b7a7796ac0f210d3c55e862cec16d5e8d2f210ed79990e09f8553e6179",
+          "file_size_bytes": 48504,
+          "cassette_hash": "d1ca112ab9c571f934438aed821d420b173e04e181cdbb1504ad6a947d823309",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5733.465399986017,
+            "per_call_latencies_ms": [
+              3175.3648999874713,
+              2558.1004999985453
+            ],
+            "prompt_tokens": 6903,
+            "candidate_tokens": 98,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2766,
+            "uncached_input_tokens": 4137,
+            "total_reported_tokens": 7001,
+            "estimated_cost_usd": 0.0036777,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_red_lentil_dahl\"}",
+                "call_id": "call_10441854005095547263",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Friday\", \"meal_type\": \"dinner\"}",
+                "call_id": "call_10441854005095546944",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"servings\": 4, \"recipe_id\": \"rec_red_lentil_dahl\", \"meal_type\": \"dinner\", \"day\": \"Friday\"}",
+                "call_id": "call_11919318206889265356",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "7a32d35e7ed81ac84712c46d3b6aab1339f8a436e916bcd9ff2687f3eee3078c",
+          "final_basket_hash": "938511264305d624f809fee25cd8576d2b8115abe6045bc016e296bbd344bb64",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "condition_failures": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  }
+}

@@ -1,0 +1,2534 @@
+{
+  "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+  "short_task_id": "task_09",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 23.56944749999093,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_42/cassette_task_09_A_s42_r0_att0.json",
+              "file_sha256": "910f8c48f9d18b013faab3a9d38d4968ecd7dcb510c740ceaf03bc5193534d1b",
+              "file_size_bytes": 51018,
+              "cassette_hash": "1c4f432a87b96b3ef482512752a7900bd3c2d53898f86c20bb2b45fe83c16630",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 13513.24920001207,
+                "per_call_latencies_ms": [
+                  13513.24920001207
+                ],
+                "prompt_tokens": 12596,
+                "candidate_tokens": 1127,
+                "thinking_tokens": 223,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 12596,
+                "total_reported_tokens": 13946,
+                "estimated_cost_usd": 0.0145095,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_42/cassette_task_09_B_s42_r0_att0.json",
+              "file_sha256": "94d70a3615026e9dfcf18998fb06f12321a71d3cb6f97528aa52590be9454706",
+              "file_size_bytes": 21516,
+              "cassette_hash": "f14332f6afed033aef36bbbe7c9936de266f671e5dae66f374d4910d3cb96058",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 1,
+                "read_query_units": 0,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 2516.865900004632,
+                "per_call_latencies_ms": [
+                  2516.865900004632
+                ],
+                "prompt_tokens": 3206,
+                "candidate_tokens": 42,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 3206,
+                "total_reported_tokens": 3248,
+                "estimated_cost_usd": 0.002562,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2, \"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_9457192768230564945",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 1,
+                "tool_call_count": 1
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_42/cassette_task_09_C_s42_r0_att0.json",
+              "file_sha256": "fa6a94ded954099ebb8e108055a346c079e1d0d7251365e7ded3883c7229976a",
+              "file_size_bytes": 48465,
+              "cassette_hash": "8f5b77d11216418e9330f609306f527f7aa8f5555e3e85bb978f926e23e204a4",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7475.490800003172,
+                "per_call_latencies_ms": [
+                  2532.575499993982,
+                  4942.91530000919
+                ],
+                "prompt_tokens": 6866,
+                "candidate_tokens": 92,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1436,
+                "uncached_input_tokens": 5430,
+                "total_reported_tokens": 6958,
+                "estimated_cost_usd": 0.0045252,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_3811084727726461015",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_3811084727726462972",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"servings\": 2, \"recipe_id\": \"rec_avocado_toast\", \"meal_type\": \"breakfast\"}",
+                    "call_id": "call_5339261703871955931",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_42/cassette_task_09_A_s42_r0_att0.json",
+          "file_sha256": "910f8c48f9d18b013faab3a9d38d4968ecd7dcb510c740ceaf03bc5193534d1b",
+          "file_size_bytes": 51018,
+          "cassette_hash": "1c4f432a87b96b3ef482512752a7900bd3c2d53898f86c20bb2b45fe83c16630",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att0",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 13513.24920001207,
+            "per_call_latencies_ms": [
+              13513.24920001207
+            ],
+            "prompt_tokens": 12596,
+            "candidate_tokens": 1127,
+            "thinking_tokens": 223,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 12596,
+            "total_reported_tokens": 13946,
+            "estimated_cost_usd": 0.0145095,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_42/cassette_task_09_B_s42_r0_att0.json",
+          "file_sha256": "94d70a3615026e9dfcf18998fb06f12321a71d3cb6f97528aa52590be9454706",
+          "file_size_bytes": 21516,
+          "cassette_hash": "f14332f6afed033aef36bbbe7c9936de266f671e5dae66f374d4910d3cb96058",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att0",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 1,
+            "read_query_units": 0,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 2516.865900004632,
+            "per_call_latencies_ms": [
+              2516.865900004632
+            ],
+            "prompt_tokens": 3206,
+            "candidate_tokens": 42,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 3206,
+            "total_reported_tokens": 3248,
+            "estimated_cost_usd": 0.002562,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2, \"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_9457192768230564945",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 1,
+            "tool_call_count": 1
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_42/cassette_task_09_C_s42_r0_att0.json",
+          "file_sha256": "fa6a94ded954099ebb8e108055a346c079e1d0d7251365e7ded3883c7229976a",
+          "file_size_bytes": 48465,
+          "cassette_hash": "8f5b77d11216418e9330f609306f527f7aa8f5555e3e85bb978f926e23e204a4",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att0",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7475.490800003172,
+            "per_call_latencies_ms": [
+              2532.575499993982,
+              4942.91530000919
+            ],
+            "prompt_tokens": 6866,
+            "candidate_tokens": 92,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 1436,
+            "uncached_input_tokens": 5430,
+            "total_reported_tokens": 6958,
+            "estimated_cost_usd": 0.0045252,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_3811084727726461015",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_3811084727726462972",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"servings\": 2, \"recipe_id\": \"rec_avocado_toast\", \"meal_type\": \"breakfast\"}",
+                "call_id": "call_5339261703871955931",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 21.099649199997657,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_123/cassette_task_09_A_s123_r0_att0.json",
+              "file_sha256": "ef04403b3f97ab3a590eb06ba9623141603f57310ea23733a633ccb7a7b72b35",
+              "file_size_bytes": 51009,
+              "cassette_hash": "adff9e3902dc6361ee246ced00dc92d2a047402f896456a9456a03412e740c7f",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10037.70670000813,
+                "per_call_latencies_ms": [
+                  10037.70670000813
+                ],
+                "prompt_tokens": 12596,
+                "candidate_tokens": 1122,
+                "thinking_tokens": 161,
+                "cached_input_tokens": 10546,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13879,
+                "estimated_cost_usd": 0.0071397,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_123/cassette_task_09_B_s123_r0_att0.json",
+              "file_sha256": "161e03978c51100e812a062a9b37ffcae11a2cb03eedb53fb0b0ba254a9241d7",
+              "file_size_bytes": 43530,
+              "cassette_hash": "9f87f4843d60823a74d34b339f45e2ba64700996f266197fdf5fb95f4692573b",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6045.723900009762,
+                "per_call_latencies_ms": [
+                  3146.99050001218,
+                  2898.7333999975817
+                ],
+                "prompt_tokens": 6529,
+                "candidate_tokens": 67,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2403,
+                "uncached_input_tokens": 4126,
+                "total_reported_tokens": 6596,
+                "estimated_cost_usd": 0.003525975,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_10058009943756463936",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 2, \"day\": \"Monday\", \"meal_type\": \"breakfast\", \"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_8805886754271594147",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_123/cassette_task_09_C_s123_r0_att0.json",
+              "file_sha256": "1f61e686a75c2cbbc331b8b119ea64e2533062d8ab43fdbaec5707d4c15589a3",
+              "file_size_bytes": 44408,
+              "cassette_hash": "2eca74ff7fe0238ce97a787ca453a55c4ef4accac00d77f806075dc781001eed",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4973.000599988154,
+                "per_call_latencies_ms": [
+                  2517.4755999905756,
+                  2455.5249999975786
+                ],
+                "prompt_tokens": 6765,
+                "candidate_tokens": 68,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2760,
+                "uncached_input_tokens": 4005,
+                "total_reported_tokens": 6833,
+                "estimated_cost_usd": 0.00346575,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_13541853747986163138",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_avocado_toast\", \"meal_type\": \"breakfast\", \"servings\": 2}",
+                    "call_id": "call_12750943280713807212",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_123/cassette_task_09_A_s123_r0_att0.json",
+          "file_sha256": "ef04403b3f97ab3a590eb06ba9623141603f57310ea23733a633ccb7a7b72b35",
+          "file_size_bytes": 51009,
+          "cassette_hash": "adff9e3902dc6361ee246ced00dc92d2a047402f896456a9456a03412e740c7f",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10037.70670000813,
+            "per_call_latencies_ms": [
+              10037.70670000813
+            ],
+            "prompt_tokens": 12596,
+            "candidate_tokens": 1122,
+            "thinking_tokens": 161,
+            "cached_input_tokens": 10546,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13879,
+            "estimated_cost_usd": 0.0071397,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_123/cassette_task_09_B_s123_r0_att0.json",
+          "file_sha256": "161e03978c51100e812a062a9b37ffcae11a2cb03eedb53fb0b0ba254a9241d7",
+          "file_size_bytes": 43530,
+          "cassette_hash": "9f87f4843d60823a74d34b339f45e2ba64700996f266197fdf5fb95f4692573b",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6045.723900009762,
+            "per_call_latencies_ms": [
+              3146.99050001218,
+              2898.7333999975817
+            ],
+            "prompt_tokens": 6529,
+            "candidate_tokens": 67,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2403,
+            "uncached_input_tokens": 4126,
+            "total_reported_tokens": 6596,
+            "estimated_cost_usd": 0.003525975,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_10058009943756463936",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 2, \"day\": \"Monday\", \"meal_type\": \"breakfast\", \"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_8805886754271594147",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_123/cassette_task_09_C_s123_r0_att0.json",
+          "file_sha256": "1f61e686a75c2cbbc331b8b119ea64e2533062d8ab43fdbaec5707d4c15589a3",
+          "file_size_bytes": 44408,
+          "cassette_hash": "2eca74ff7fe0238ce97a787ca453a55c4ef4accac00d77f806075dc781001eed",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4973.000599988154,
+            "per_call_latencies_ms": [
+              2517.4755999905756,
+              2455.5249999975786
+            ],
+            "prompt_tokens": 6765,
+            "candidate_tokens": 68,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2760,
+            "uncached_input_tokens": 4005,
+            "total_reported_tokens": 6833,
+            "estimated_cost_usd": 0.00346575,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_13541853747986163138",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_avocado_toast\", \"meal_type\": \"breakfast\", \"servings\": 2}",
+                "call_id": "call_12750943280713807212",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 21.531617800006643,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_456/cassette_task_09_A_s456_r0_att0.json",
+              "file_sha256": "d6e546eb262e70ddf57e44a029584cee70731b1c0f10b62f9f11e123902f523d",
+              "file_size_bytes": 51024,
+              "cassette_hash": "8f16eac56a2de8ebe71ee0f155171d4e29d8cca225ae1efbb2b3d1506bac3b3d",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10103.674899990438,
+                "per_call_latencies_ms": [
+                  10103.674899990438
+                ],
+                "prompt_tokens": 12596,
+                "candidate_tokens": 1127,
+                "thinking_tokens": 200,
+                "cached_input_tokens": 10546,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13923,
+                "estimated_cost_usd": 0.0073047,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_456/cassette_task_09_B_s456_r0_att0.json",
+              "file_sha256": "84ca16d473deb17f86e2002e629bca9b70b52861165d124cb3605a302b8eb6e8",
+              "file_size_bytes": 43532,
+              "cassette_hash": "67a2c32fa12fbe6765277b79776cfb3af692dd6ba82f5a87f5cb2ca7df1c7d8d",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6333.249499992235,
+                "per_call_latencies_ms": [
+                  2860.797100001946,
+                  3472.4523999902885
+                ],
+                "prompt_tokens": 6529,
+                "candidate_tokens": 67,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2527,
+                "uncached_input_tokens": 4002,
+                "total_reported_tokens": 6596,
+                "estimated_cost_usd": 0.003442275,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_13962639057552803480",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 2, \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_6122959485029384623",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_456/cassette_task_09_C_s456_r0_att0.json",
+              "file_sha256": "e14769bc23261c0b21b26f435867c47bf0a3119ddf2fdee25c652b5ada1c55ef",
+              "file_size_bytes": 44397,
+              "cassette_hash": "c51ace4499f117d5c6665459c4fa271b941acaf700a4164707c57d4617fb7e28",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5039.465499998187,
+                "per_call_latencies_ms": [
+                  3005.242700004601,
+                  2034.2227999935858
+                ],
+                "prompt_tokens": 6765,
+                "candidate_tokens": 68,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2760,
+                "uncached_input_tokens": 4005,
+                "total_reported_tokens": 6833,
+                "estimated_cost_usd": 0.00346575,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_401753306069786495",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2, \"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_12194660637744062764",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_456/cassette_task_09_A_s456_r0_att0.json",
+          "file_sha256": "d6e546eb262e70ddf57e44a029584cee70731b1c0f10b62f9f11e123902f523d",
+          "file_size_bytes": 51024,
+          "cassette_hash": "8f16eac56a2de8ebe71ee0f155171d4e29d8cca225ae1efbb2b3d1506bac3b3d",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10103.674899990438,
+            "per_call_latencies_ms": [
+              10103.674899990438
+            ],
+            "prompt_tokens": 12596,
+            "candidate_tokens": 1127,
+            "thinking_tokens": 200,
+            "cached_input_tokens": 10546,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13923,
+            "estimated_cost_usd": 0.0073047,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_456/cassette_task_09_B_s456_r0_att0.json",
+          "file_sha256": "84ca16d473deb17f86e2002e629bca9b70b52861165d124cb3605a302b8eb6e8",
+          "file_size_bytes": 43532,
+          "cassette_hash": "67a2c32fa12fbe6765277b79776cfb3af692dd6ba82f5a87f5cb2ca7df1c7d8d",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6333.249499992235,
+            "per_call_latencies_ms": [
+              2860.797100001946,
+              3472.4523999902885
+            ],
+            "prompt_tokens": 6529,
+            "candidate_tokens": 67,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2527,
+            "uncached_input_tokens": 4002,
+            "total_reported_tokens": 6596,
+            "estimated_cost_usd": 0.003442275,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_13962639057552803480",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 2, \"meal_type\": \"breakfast\", \"day\": \"Monday\", \"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_6122959485029384623",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_456/cassette_task_09_C_s456_r0_att0.json",
+          "file_sha256": "e14769bc23261c0b21b26f435867c47bf0a3119ddf2fdee25c652b5ada1c55ef",
+          "file_size_bytes": 44397,
+          "cassette_hash": "c51ace4499f117d5c6665459c4fa271b941acaf700a4164707c57d4617fb7e28",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5039.465499998187,
+            "per_call_latencies_ms": [
+              3005.242700004601,
+              2034.2227999935858
+            ],
+            "prompt_tokens": 6765,
+            "candidate_tokens": 68,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2760,
+            "uncached_input_tokens": 4005,
+            "total_reported_tokens": 6833,
+            "estimated_cost_usd": 0.00346575,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_401753306069786495",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2, \"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_12194660637744062764",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 22.5847761999903,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_789/cassette_task_09_A_s789_r0_att0.json",
+              "file_sha256": "682e213e1b4048b725a6b3790e4fc8d88af4ca0d48086a6fa49acba6ea4aa318",
+              "file_size_bytes": 51024,
+              "cassette_hash": "81db9bec72ad13d2c84b8dd9f08db6c58faacb7739f4c0e5bccdb613cc9b0814",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10358.172100008233,
+                "per_call_latencies_ms": [
+                  10358.172100008233
+                ],
+                "prompt_tokens": 12596,
+                "candidate_tokens": 1127,
+                "thinking_tokens": 223,
+                "cached_input_tokens": 10546,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13946,
+                "estimated_cost_usd": 0.00739095,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_789/cassette_task_09_B_s789_r0_att0.json",
+              "file_sha256": "a83341a61600190c3e687f49fa9a499f42b2a627e7a7b634217abc634a7f5350",
+              "file_size_bytes": 43533,
+              "cassette_hash": "b79e4c51928ed9a821ae8ce5062ad0bfb968a1903ab25c2ff3593580aa53fa30",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4700.603699995554,
+                "per_call_latencies_ms": [
+                  2635.0379999930738,
+                  2065.5657000024803
+                ],
+                "prompt_tokens": 6529,
+                "candidate_tokens": 67,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2527,
+                "uncached_input_tokens": 4002,
+                "total_reported_tokens": 6596,
+                "estimated_cost_usd": 0.003442275,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_16275302992645260994",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"recipe_id\": \"rec_avocado_toast\", \"day\": \"Monday\", \"servings\": 2}",
+                    "call_id": "call_3063388477905390179",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_789/cassette_task_09_C_s789_r0_att0.json",
+              "file_sha256": "949c1600d9d50ea028d95e716ef081ec69d0878877f67d5354ad4993e96c627a",
+              "file_size_bytes": 51928,
+              "cassette_hash": "8a24ef3bf7cdacb17806bc43df6197c26dadec5531c843623a11ee6de947f67b",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7484.173900011228,
+                "per_call_latencies_ms": [
+                  3620.3718000033405,
+                  3863.802100007888
+                ],
+                "prompt_tokens": 6996,
+                "candidate_tokens": 92,
+                "thinking_tokens": 325,
+                "cached_input_tokens": 2759,
+                "uncached_input_tokens": 4237,
+                "total_reported_tokens": 7413,
+                "estimated_cost_usd": 0.004948425,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_9865978023851102831",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                    "call_id": "call_9865978023851103220",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2, \"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_11033173157140938160",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_789/cassette_task_09_A_s789_r0_att0.json",
+          "file_sha256": "682e213e1b4048b725a6b3790e4fc8d88af4ca0d48086a6fa49acba6ea4aa318",
+          "file_size_bytes": 51024,
+          "cassette_hash": "81db9bec72ad13d2c84b8dd9f08db6c58faacb7739f4c0e5bccdb613cc9b0814",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10358.172100008233,
+            "per_call_latencies_ms": [
+              10358.172100008233
+            ],
+            "prompt_tokens": 12596,
+            "candidate_tokens": 1127,
+            "thinking_tokens": 223,
+            "cached_input_tokens": 10546,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13946,
+            "estimated_cost_usd": 0.00739095,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_789/cassette_task_09_B_s789_r0_att0.json",
+          "file_sha256": "a83341a61600190c3e687f49fa9a499f42b2a627e7a7b634217abc634a7f5350",
+          "file_size_bytes": 43533,
+          "cassette_hash": "b79e4c51928ed9a821ae8ce5062ad0bfb968a1903ab25c2ff3593580aa53fa30",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4700.603699995554,
+            "per_call_latencies_ms": [
+              2635.0379999930738,
+              2065.5657000024803
+            ],
+            "prompt_tokens": 6529,
+            "candidate_tokens": 67,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2527,
+            "uncached_input_tokens": 4002,
+            "total_reported_tokens": 6596,
+            "estimated_cost_usd": 0.003442275,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_16275302992645260994",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"meal_type\": \"breakfast\", \"recipe_id\": \"rec_avocado_toast\", \"day\": \"Monday\", \"servings\": 2}",
+                "call_id": "call_3063388477905390179",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_789/cassette_task_09_C_s789_r0_att0.json",
+          "file_sha256": "949c1600d9d50ea028d95e716ef081ec69d0878877f67d5354ad4993e96c627a",
+          "file_size_bytes": 51928,
+          "cassette_hash": "8a24ef3bf7cdacb17806bc43df6197c26dadec5531c843623a11ee6de947f67b",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7484.173900011228,
+            "per_call_latencies_ms": [
+              3620.3718000033405,
+              3863.802100007888
+            ],
+            "prompt_tokens": 6996,
+            "candidate_tokens": 92,
+            "thinking_tokens": 325,
+            "cached_input_tokens": 2759,
+            "uncached_input_tokens": 4237,
+            "total_reported_tokens": 7413,
+            "estimated_cost_usd": 0.004948425,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_9865978023851102831",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                "call_id": "call_9865978023851103220",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"servings\": 2, \"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_11033173157140938160",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 23.26714460000221,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_101112/cassette_task_09_A_s101112_r0_att0.json",
+              "file_sha256": "08d6eacd91edd25258998120e610b1050e6c0f152bf4a8c8135943f4e5a94904",
+              "file_size_bytes": 51036,
+              "cassette_hash": "7ad7c010ca8554305fd04ae7b0d01bc68533a6e0a3f3c7cf44f4e5efab11f1a0",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 12420.344199999818,
+                "per_call_latencies_ms": [
+                  12420.344199999818
+                ],
+                "prompt_tokens": 12596,
+                "candidate_tokens": 1127,
+                "thinking_tokens": 297,
+                "cached_input_tokens": 10546,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 14020,
+                "estimated_cost_usd": 0.00766845,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_101112/cassette_task_09_B_s101112_r0_att0.json",
+              "file_sha256": "b0f3ad6ea192c526615a046a4d24b9815c872334d8282919e51357c4f1ce3b69",
+              "file_size_bytes": 47668,
+              "cassette_hash": "4fc5b77bb4aa4818f09cb80d81f10041e6c78bff5ff685abe4e0d52bbb60f1d1",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5537.001200005761,
+                "per_call_latencies_ms": [
+                  2262.935499995365,
+                  3274.0657000103965
+                ],
+                "prompt_tokens": 6634,
+                "candidate_tokens": 93,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2525,
+                "uncached_input_tokens": 4109,
+                "total_reported_tokens": 6727,
+                "estimated_cost_usd": 0.003619875,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_1520966110925086594",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_schedule_slot",
+                    "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                    "call_id": "call_1520966110925086091",
+                    "classification": {
+                      "tool_name": "get_schedule_slot",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"recipe_id\": \"rec_avocado_toast\", \"servings\": 2}",
+                    "call_id": "call_16884556444559916885",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_101112/cassette_task_09_C_s101112_r0_att0.json",
+              "file_sha256": "477ec9e04d069e69eafd7aa014c8cbb62437ac20bc30e2acaff40205670e5886",
+              "file_size_bytes": 44424,
+              "cassette_hash": "d2d9df30957fe4719277d8e8d2b8e2e2e17c99abbc9aa329d295eb11bce44cae",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5257.010200002696,
+                "per_call_latencies_ms": [
+                  2618.030700003146,
+                  2638.97949999955
+                ],
+                "prompt_tokens": 6765,
+                "candidate_tokens": 68,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2760,
+                "uncached_input_tokens": 4005,
+                "total_reported_tokens": 6833,
+                "estimated_cost_usd": 0.00346575,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+                "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+                "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+                "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                    "call_id": "call_12576537911122071816",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_avocado_toast\", \"meal_type\": \"breakfast\", \"servings\": 2}",
+                    "call_id": "call_11148513549106424185",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_101112/cassette_task_09_A_s101112_r0_att0.json",
+          "file_sha256": "08d6eacd91edd25258998120e610b1050e6c0f152bf4a8c8135943f4e5a94904",
+          "file_size_bytes": 51036,
+          "cassette_hash": "7ad7c010ca8554305fd04ae7b0d01bc68533a6e0a3f3c7cf44f4e5efab11f1a0",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 12420.344199999818,
+            "per_call_latencies_ms": [
+              12420.344199999818
+            ],
+            "prompt_tokens": 12596,
+            "candidate_tokens": 1127,
+            "thinking_tokens": 297,
+            "cached_input_tokens": 10546,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 14020,
+            "estimated_cost_usd": 0.00766845,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_101112/cassette_task_09_B_s101112_r0_att0.json",
+          "file_sha256": "b0f3ad6ea192c526615a046a4d24b9815c872334d8282919e51357c4f1ce3b69",
+          "file_size_bytes": 47668,
+          "cassette_hash": "4fc5b77bb4aa4818f09cb80d81f10041e6c78bff5ff685abe4e0d52bbb60f1d1",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5537.001200005761,
+            "per_call_latencies_ms": [
+              2262.935499995365,
+              3274.0657000103965
+            ],
+            "prompt_tokens": 6634,
+            "candidate_tokens": 93,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2525,
+            "uncached_input_tokens": 4109,
+            "total_reported_tokens": 6727,
+            "estimated_cost_usd": 0.003619875,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_1520966110925086594",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_schedule_slot",
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Monday\"}",
+                "call_id": "call_1520966110925086091",
+                "classification": {
+                  "tool_name": "get_schedule_slot",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"breakfast\", \"recipe_id\": \"rec_avocado_toast\", \"servings\": 2}",
+                "call_id": "call_16884556444559916885",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_09/seed_101112/cassette_task_09_C_s101112_r0_att0.json",
+          "file_sha256": "477ec9e04d069e69eafd7aa014c8cbb62437ac20bc30e2acaff40205670e5886",
+          "file_size_bytes": 44424,
+          "cassette_hash": "d2d9df30957fe4719277d8e8d2b8e2e2e17c99abbc9aa329d295eb11bce44cae",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5257.010200002696,
+            "per_call_latencies_ms": [
+              2618.030700003146,
+              2638.97949999955
+            ],
+            "prompt_tokens": 6765,
+            "candidate_tokens": 68,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2760,
+            "uncached_input_tokens": 4005,
+            "total_reported_tokens": 6833,
+            "estimated_cost_usd": 0.00346575,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9e2b0b7f12272c3c9b0cf47fa606dcdac7380e90d2a70f5a83e3654c6229a905",
+            "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+            "initial_basket_hash": "e145bc0ffecc7dab7215966da8b3baa4e7e5837ebb2ab4ab53c0cfd4d7f4ae90",
+            "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_avocado_toast\"}",
+                "call_id": "call_12576537911122071816",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_avocado_toast\", \"meal_type\": \"breakfast\", \"servings\": 2}",
+                "call_id": "call_11148513549106424185",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "66b17aacc0a6ddb79f70cfd163422560309e4a9ed607e9e1f8d99b899b8195a6",
+          "final_basket_hash": "b6f27d0650a7751f161dca311ffe3d30b2e8aebeb1c9858634beb45b453c25e6",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "condition_failures": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  }
+}

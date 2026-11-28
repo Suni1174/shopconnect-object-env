@@ -1,0 +1,110 @@
+{
+  "registry_version": "1.0",
+  "milestone": "G4.6",
+  "created_at_utc": "2026-11-25T05:59:09Z",
+  "experiment_identity": {
+    "task": "task_02_commit_scale_fri_dinner_servings",
+    "canonical_seed": 101112,
+    "repetition": 0,
+    "fixture_id": "fixture_standard",
+    "conditions": [
+      "A",
+      "B",
+      "C"
+    ],
+    "attempt_index": 0,
+    "status": "SUCCESS_COMMIT_PARITY"
+  },
+  "runtime_configuration": {
+    "model": "gemini-3.8-flash",
+    "thinking_level": "medium",
+    "max_output_tokens": 2048,
+    "temperature": null,
+    "temperature_status": "omitted_per_provider_specification",
+    "git_head": "f4c30e2f9ca95e032f0e9ebbd38b90ff1c60e59e",
+    "git_branch": "main",
+    "protocol_version": "V3"
+  },
+  "cassettes": {
+    "A": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_A_s101112_r0_att0.json",
+      "file_sha256": "c262b269f384f51f897a31fd26836d67360fab303549c332545842cd3ad34c93",
+      "size_bytes": 51037,
+      "cassette_hash": "34e19033b4317a2646ebddd7717ddf1ccac6d6e38c618dfbc788c8010b275e14",
+      "integrity_verified": true,
+      "turns": 1,
+      "prompt_tokens": 12376,
+      "completion_tokens": 1123,
+      "thinking_tokens": 261,
+      "visible_tokens": 862,
+      "duration_ms": 11696.981199999755,
+      "task_success": true,
+      "actual_outcome": "COMMIT",
+      "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_plan_hash": "1d38b85489245f3e50e6b943bd877bdb5bc46d1f500b885882690b80de661239",
+      "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "final_basket_hash": "cf9950f9dd6301c06edb2927c19001f455a2056368f17465a6134b3bbfb19981"
+    },
+    "B": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_B_s101112_r0_att0.json",
+      "file_sha256": "baf1203f575932c7e531888a5daff898f3339704a652620ebbfaefa6f8d45b0b",
+      "size_bytes": 72110,
+      "cassette_hash": "3f180de36215978f28abe9bce9d580503bc28efe04798da8e5e8f07faa87eafe",
+      "integrity_verified": true,
+      "turns": 3,
+      "prompt_tokens": 10370,
+      "completion_tokens": 68,
+      "thinking_tokens": 442,
+      "visible_tokens": 68,
+      "duration_ms": 8548.934800000097,
+      "task_success": true,
+      "actual_outcome": "COMMIT",
+      "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_plan_hash": "1d38b85489245f3e50e6b943bd877bdb5bc46d1f500b885882690b80de661239",
+      "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "final_basket_hash": "cf9950f9dd6301c06edb2927c19001f455a2056368f17465a6134b3bbfb19981"
+    },
+    "C": {
+      "relative_path": "artifacts/cassettes/gemini_3.8_flash/cassette_task_02_commit_scale_fri_dinner_servings_C_s101112_r0_att0.json",
+      "file_sha256": "ae1af57c44ab75d4327231709c530876b0a2c08d41b3fc767abe29d7de26fdbe",
+      "size_bytes": 123595,
+      "cassette_hash": "7411c0f565e588728f886dc35f3cb04bd716987559af7104e772fb9ab57303a7",
+      "integrity_verified": true,
+      "turns": 5,
+      "prompt_tokens": 17466,
+      "completion_tokens": 101,
+      "thinking_tokens": 297,
+      "visible_tokens": 91,
+      "duration_ms": 13275.24890000086,
+      "task_success": true,
+      "actual_outcome": "COMMIT",
+      "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+      "final_plan_hash": "1d38b85489245f3e50e6b943bd877bdb5bc46d1f500b885882690b80de661239",
+      "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+      "final_basket_hash": "cf9950f9dd6301c06edb2927c19001f455a2056368f17465a6134b3bbfb19981"
+    }
+  },
+  "replay_verification": {
+    "A": {
+      "task_success": true,
+      "actual_outcome": "COMMIT",
+      "final_plan_hash": "1d38b85489245f3e50e6b943bd877bdb5bc46d1f500b885882690b80de661239",
+      "final_basket_hash": "cf9950f9dd6301c06edb2927c19001f455a2056368f17465a6134b3bbfb19981",
+      "replay_parity_confirmed": true
+    },
+    "B": {
+      "task_success": true,
+      "actual_outcome": "COMMIT",
+      "final_plan_hash": "1d38b85489245f3e50e6b943bd877bdb5bc46d1f500b885882690b80de661239",
+      "final_basket_hash": "cf9950f9dd6301c06edb2927c19001f455a2056368f17465a6134b3bbfb19981",
+      "replay_parity_confirmed": true
+    },
+    "C": {
+      "task_success": true,
+      "actual_outcome": "COMMIT",
+      "final_plan_hash": "1d38b85489245f3e50e6b943bd877bdb5bc46d1f500b885882690b80de661239",
+      "final_basket_hash": "cf9950f9dd6301c06edb2927c19001f455a2056368f17465a6134b3bbfb19981",
+      "replay_parity_confirmed": true
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "success": true,
+  "test_name": "tool_calling_smoke_test",
+  "model_requested": "qwen/qwen3.8-27b",
+  "actual_model_identifier": "qwen/qwen3.8-27b",
+  "provider_request_id": "chatcmpl-c3423d45-cf90-4223-8e46-bbb1342cb1f4",
+  "system_fingerprint": "fp_c17bd6bdd1",
+  "latency_ms": 2306.48,
+  "timestamp_utc": "2026-11-16T08:50:03.469809+00:00",
+  "prompt_sent": "Inspect the current active meal plan metadata and plan version.",
+  "tool_definitions_sent": [
+    {
+      "type": "function",
+      "function": {
+        "name": "inspect_plan",
+        "description": "Inspect active plan metadata, plan_version, and total assigned meals.",
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    }
+  ],
+  "tool_choice_sent": {
+    "type": "function",
+    "function": {
+      "name": "inspect_plan"
+    }
+  },
+  "tool_calls_received": [
+    {
+      "id": "0djwtmzvc",
+      "call_id": "0djwtmzvc",
+      "type": "function",
+      "name": "inspect_plan",
+      "arguments": "{}",
+      "function": {
+        "name": "inspect_plan",
+        "arguments": "{}"
+      }
+    }
+  ],
+  "tool_calls_count": 1,
+  "tool_call_name_matches": true,
+  "tool_call_arguments_valid_json": true,
+  "tool_call_arguments_parsed": {},
+  "function_executed": false,
+  "state_mutated": false,
+  "token_usage": {
+    "input_tokens": 272,
+    "output_tokens": 15,
+    "total_tokens": 287,
+    "cached_input_tokens": null,
+    "reasoning_tokens": null,
+    "is_provider_reported": true
+  },
+  "usage_provenance": "provider_reported",
+  "billing_tier": "free",
+  "artifact_file": "artifacts\\protocol_v2_pilot\\groq_smoke_tool_call_20261116_085003\\tool_calling_smoke_test_result.json",
+  "requests_made": 1,
+  "max_requests_allowed": 1,
+  "error": null,
+  "error_type": null
+}

@@ -1,0 +1,2797 @@
+{
+  "schema_version": "v1",
+  "audit_timestamp_utc": "2026-11-20T21:10:00Z",
+  "benchmark_specification": {
+    "tasks_count": 25,
+    "tasks": [
+      "task_01_commit_replace_wed_dinner",
+      "task_02_commit_scale_fri_dinner_servings",
+      "task_03_commit_replace_mon_breakfast_omelet",
+      "task_04_commit_replace_mon_lunch_salad",
+      "task_05_commit_assign_tue_lunch_tofu",
+      "task_06_commit_veg_replace_fri_dinner_dahl",
+      "task_07_commit_veg_scale_mon_lunch_servings",
+      "task_08_commit_veg_assign_thu_dinner_pasta",
+      "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "task_10_commit_pesc_scale_salmon_servings",
+      "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "task_12_commit_budget_scale_down_salmon",
+      "task_13_commit_budget_assign_cheap_breakfast",
+      "task_14_reject_allergen_peanut_toast",
+      "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "task_17_reject_budget_overflow_tight_budget",
+      "task_18_reject_budget_overflow_salmon_servings",
+      "task_19_reject_invalid_recipe_id",
+      "task_20_reject_no_op_identical_replacement",
+      "task_21_reject_no_op_identical_servings",
+      "task_22_clarify_missing_meal_slot",
+      "task_23_clarify_missing_day_of_week",
+      "task_24_clarify_ambiguous_recipe_name",
+      "task_25_clarify_underspecified_meal_change"
+    ],
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      101112
+    ],
+    "conditions": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_total_trials": 375
+  },
+  "inventory_summary": {
+    "total_valid_cassettes": 9,
+    "covered_initial_trials": 3,
+    "missing_initial_trials": 372,
+    "initial_coverage_percentage": 0.8,
+    "corrupted_or_incomplete_cassettes": 0,
+    "schema_versions_found": [
+      "v3"
+    ]
+  },
+  "cassettes": [
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0,
+      "cassette_id": "cassette_pilot_qwen",
+      "cassette_hash": "c873717929df19a1c2cb9c88ef8151afac39e7f5f25316fc40db9730fe6fe432",
+      "cassette_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att0.json",
+      "interactions_count": 1,
+      "status": "valid"
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0,
+      "cassette_id": "cassette_pilot_qwen_B_attempt_0",
+      "cassette_hash": "9da743d825c45d5d3da31ee5393e0c50eb24f9fd673d75bf4c108286a7cb50f4",
+      "cassette_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att0.json",
+      "interactions_count": 1,
+      "status": "valid"
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0,
+      "cassette_id": "cassette_pilot_qwen_C_attempt_0",
+      "cassette_hash": "876af1e3f8e7dba2616caa92c5717cd23576a8a5f860ef03a7e656ed79280e5b",
+      "cassette_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att0.json",
+      "interactions_count": 2,
+      "status": "valid"
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 1,
+      "cassette_id": "cassette_pilot_qwen_A_attempt_1",
+      "cassette_hash": "8e8111aae0ae7e317745006db98c0eb35947d6430edceac06d00ba9d726b9245",
+      "cassette_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att1.json",
+      "interactions_count": 1,
+      "status": "valid"
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 1,
+      "cassette_id": "cassette_pilot_qwen_B_attempt_1",
+      "cassette_hash": "0ccefda0476417adaef4e312c807335f5020a9df624e5628c8eecb3df1c81c97",
+      "cassette_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att1.json",
+      "interactions_count": 1,
+      "status": "valid"
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 1,
+      "cassette_id": "cassette_pilot_qwen_C_attempt_1",
+      "cassette_hash": "e5e2e5fb2f3ca89426866e6fb6e568fabf375d59677bb549bbe8bf215d310c40",
+      "cassette_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att1.json",
+      "interactions_count": 1,
+      "status": "valid"
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 2,
+      "cassette_id": "cassette_pilot_qwen_A_attempt_2",
+      "cassette_hash": "e8ee90461c7007ab25f9ff463290a99f21eddc69c99c09e8f349419ef073d3b4",
+      "cassette_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_A_s42_r0_att2.json",
+      "interactions_count": 1,
+      "status": "valid"
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 2,
+      "cassette_id": "cassette_pilot_qwen_B_attempt_2",
+      "cassette_hash": "db467914e78adabc0aa2c41083362c447a86ef24a34c32202b0e72bb3b221516",
+      "cassette_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_B_s42_r0_att2.json",
+      "interactions_count": 1,
+      "status": "valid"
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 2,
+      "cassette_id": "cassette_pilot_qwen_C_attempt_2",
+      "cassette_hash": "1cf495adc896df2a189c8914681fe1b704e41e12daf5a47bc4c0377645db7585",
+      "cassette_path": "artifacts/cassettes/pilot/cassette_task_02_commit_scale_fri_dinner_servings_C_s42_r0_att2.json",
+      "interactions_count": 1,
+      "status": "valid"
+    }
+  ],
+  "missing_trial_identities": [
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_01_commit_replace_wed_dinner",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_02_commit_scale_fri_dinner_servings",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "A",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "B",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "C",
+      "seed": 42,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "A",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "B",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "C",
+      "seed": 123,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "A",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "B",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "C",
+      "seed": 456,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "A",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "B",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "C",
+      "seed": 789,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "A",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "B",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    },
+    {
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "condition_id": "C",
+      "seed": 101112,
+      "repetition_index": 0,
+      "attempt_index": 0
+    }
+  ],
+  "last_updated_utc": "2026-11-20T22:30:00Z",
+  "covered_initial_trials": 3,
+  "coverage_percentage": 0.8
+}

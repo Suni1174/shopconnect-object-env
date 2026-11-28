@@ -1,0 +1,1603 @@
+{
+  "cassette_hash": "12f9ff61ac8ee213de305a977785054eba4ea7e0cde54d22b239b951362821e6",
+  "cassette_id": "cassette_20261126_113939_803215_C_attempt_0",
+  "created_at_utc": "2026-11-26T11:40:25.085370+00:00",
+  "interactions": [
+    {
+      "canonical_request": {
+        "max_output_tokens": null,
+        "messages": [
+          {
+            "content": "You are an AI meal planning assistant operating under Condition C (Object-Centric Progressive Disclosure).\nAuthoritative application state is maintained in persistent Python domain objects.\nYou are provided with compact class signatures, user preferences, and a target slot summary.\n\nAvailable Inspection Tools:\n1. inspect_slot(day, meal_type): Query meal assigned to a specific schedule slot.\n2. inspect_recipe(recipe_id): Query recipe metadata, tags, servings, and costs.\n3. inspect_recipe_ingredients(recipe_id): Query ingredient requirements for a recipe.\n4. inspect_ingredient(ingredient_id): Query canonical ingredient details and allergen classifications.\n5. inspect_plan(): Query active plan ID, version, and meal counts.\n6. inspect_preferences(): Query dietary restrictions, household size, and budget.\n\nAvailable Action Proposals:\n1. propose_replace_meal(day, meal_type, recipe_id, servings)\n2. propose_change_servings(day, meal_type, servings)\n3. finalize_clarification(question)\n4. finalize_no_action(rejection_category, reason)\n\nInstructions:\n1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n3. Do NOT combine inspection queries with action proposals in the same turn.\n4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported.",
+            "role": "system"
+          },
+          {
+            "content": "User Request:\nAdd berry oatmeal (rec_berry_oatmeal) on Tuesday for 2 servings.\n\nContext Signatures & Initial Summary:\n{\n  \"available_inspection_operations\": {\n    \"inspect_ingredient\": \"inspect_ingredient(ingredient_id) -> View canonical units and allergens.\",\n    \"inspect_plan\": \"inspect_plan() -> View plan ID, version, and assigned meal count.\",\n    \"inspect_preferences\": \"inspect_preferences() -> View household dietary constraints and budget.\",\n    \"inspect_recipe\": \"inspect_recipe(recipe_id) -> View recipe tags, servings, and costs.\",\n    \"inspect_recipe_ingredients\": \"inspect_recipe_ingredients(recipe_id) -> View required ingredients.\",\n    \"inspect_slot\": \"inspect_slot(day, meal_type) -> View assigned meal details for a slot.\"\n  },\n  \"plan_id\": \"plan_fixture_standard\",\n  \"plan_version\": 1,\n  \"preferences\": {\n    \"allergies\": [\n      \"peanuts\"\n    ],\n    \"diet_tags\": [],\n    \"household_size\": 2,\n    \"weekly_budget\": \"150.00\"\n  },\n  \"recipe_directory\": [\n    {\n      \"name\": \"Classic Avocado Toast with Poached Egg\",\n      \"recipe_id\": \"rec_avocado_toast\",\n      \"tags\": [\n        \"breakfast\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Herb-Roasted Chicken Breast with Brown Rice\",\n      \"recipe_id\": \"rec_baked_chicken_rice\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"high-protein\"\n      ]\n    },\n    {\n      \"name\": \"Berry Cinnamon Oatmeal Bowl\",\n      \"recipe_id\": \"rec_berry_oatmeal\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Southwest Black Bean & Quinoa Salad\",\n      \"recipe_id\": \"rec_black_bean_quinoa_bowl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Almond Milk Chia Seed Pudding\",\n      \"recipe_id\": \"rec_chia_pudding\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Grilled Chicken & Spinach Wrap\",\n      \"recipe_id\": \"rec_chicken_salad_wrap\",\n      \"tags\": [\n        \"high-protein\",\n        \"lunch\"\n      ]\n    },\n    {\n      \"name\": \"Greek Yogurt Parfait with Berries & Banana\",\n      \"recipe_id\": \"rec_greek_yogurt_bowl\",\n      \"tags\": [\n        \"breakfast\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Hearty Vegetable & Bean Soup\",\n      \"recipe_id\": \"rec_hearty_veggie_soup\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Mediterranean Chickpea Salad\",\n      \"recipe_id\": \"rec_mediterranean_chickpea_salad\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"lunch\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Pan-Seared Salmon with Steamed Broccoli & Rice\",\n      \"recipe_id\": \"rec_pan_seared_salmon\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"pescatarian\"\n      ]\n    },\n    {\n      \"name\": \"Chicken & Spinach Pasta with Parmesan\",\n      \"recipe_id\": \"rec_pasta_parmesan_chicken\",\n      \"tags\": [\n        \"dinner\",\n        \"high-protein\"\n      ]\n    },\n    {\n      \"name\": \"Peanut Butter & Banana Toast\",\n      \"recipe_id\": \"rec_peanut_butter_banana_toast\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Roasted Veggie & Quinoa Nourish Bowl\",\n      \"recipe_id\": \"rec_quinoa_veggie_bowl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Golden Red Lentil Dahl\",\n      \"recipe_id\": \"rec_red_lentil_dahl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Spinach & Parmesan Omelet\",\n      \"recipe_id\": \"rec_spinach_omelet\",\n      \"tags\": [\n        \"breakfast\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Crispy Tofu & Vegetable Stir-Fry\",\n      \"recipe_id\": \"rec_tofu_stir_fry\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"high-protein\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Rustic Tomato & Spinach Whole Wheat Pasta\",\n      \"recipe_id\": \"rec_tomato_spinach_pasta\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Healthy Brown Rice & Egg Fried Rice\",\n      \"recipe_id\": \"rec_veggie_fried_rice\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    }\n  ],\n  \"schedule_overview\": [\n    {\n      \"day\": \"Monday\",\n      \"meal_type\": \"breakfast\",\n      \"recipe_id\": \"rec_berry_oatmeal\"\n    },\n    {\n      \"day\": \"Monday\",\n      \"meal_type\": \"lunch\",\n      \"recipe_id\": \"rec_chicken_salad_wrap\"\n    },\n    {\n      \"day\": \"Wednesday\",\n      \"meal_type\": \"dinner\",\n      \"recipe_id\": \"rec_hearty_veggie_soup\"\n    },\n    {\n      \"day\": \"Friday\",\n      \"meal_type\": \"dinner\",\n      \"recipe_id\": \"rec_baked_chicken_rice\"\n    }\n  ],\n  \"target_slot\": null\n}\n\nInstructions:\n1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n3. Do NOT combine inspection queries with action proposals in the same turn.\n4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported.",
+            "role": "user"
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "parallel_tool_calls": false,
+        "reasoning_effort": "low",
+        "response_format": null,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "function": {
+              "description": "Ask the user a clarification question when the request is ambiguous or missing required parameters.",
+              "name": "finalize_clarification",
+              "parameters": {
+                "properties": {
+                  "question": {
+                    "description": "Specific question addressing the ambiguous or missing information.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "question"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Finalize the task with no state mutation when constraints, dietary restrictions, or allergen conflicts prevent action. BOTH 'rejection_category' and 'reason' are strictly REQUIRED.",
+              "name": "finalize_no_action",
+              "parameters": {
+                "properties": {
+                  "reason": {
+                    "description": "Specific explanatory reason why no action was proposed or why request is rejected. REQUIRED.",
+                    "type": "string"
+                  },
+                  "rejection_category": {
+                    "description": "Taxonomic category of rejection. REQUIRED. Must be one of: 'allergen_conflict', 'dietary_mismatch', 'budget_overflow', 'invalid_recipe', 'no_op', 'other'. (e.g. 'allergen_conflict' for allergy violations, 'dietary_restriction_conflict' for diet conflicts, 'budget_exceeded' for budget limits).",
+                    "enum": [
+                      "allergen_conflict",
+                      "dietary_mismatch",
+                      "budget_overflow",
+                      "invalid_recipe",
+                      "no_op",
+                      "other"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "rejection_category",
+                  "reason"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect ingredient classification, units, and monitored allergens.",
+              "name": "inspect_ingredient",
+              "parameters": {
+                "properties": {
+                  "ingredient_id": {
+                    "description": "Canonical ingredient ID",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ingredient_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect active plan metadata, plan_version, and total assigned meals.",
+              "name": "inspect_plan",
+              "parameters": {
+                "properties": {},
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect household dietary tags, registered allergies, and weekly budget.",
+              "name": "inspect_preferences",
+              "parameters": {
+                "properties": {},
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect recipe metadata, tags, default servings, and estimated cost. Requires 'recipe_id'.",
+              "name": "inspect_recipe",
+              "parameters": {
+                "properties": {
+                  "recipe_id": {
+                    "description": "Canonical recipe ID from catalog (e.g. 'rec_berry_oatmeal', 'rec_tomato_spinach_pasta'). REQUIRED. Must not be empty.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipe_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect ingredient requirements and scaled quantities for a recipe. Requires 'recipe_id'.",
+              "name": "inspect_recipe_ingredients",
+              "parameters": {
+                "properties": {
+                  "recipe_id": {
+                    "description": "Canonical recipe ID from catalog (e.g. 'rec_peanut_butter_banana_toast'). REQUIRED. Must not be empty.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipe_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect meal details scheduled for a specific day and meal slot.",
+              "name": "inspect_slot",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week (e.g. 'Monday')",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Submit a final proposal to scale servings for an existing meal slot.",
+              "name": "propose_change_servings",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  },
+                  "servings": {
+                    "description": "Target serving count (1-20)",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type",
+                  "servings"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Submit a final proposal to replace a meal slot with a specific recipe and explicit serving count.",
+              "name": "propose_replace_meal",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week (e.g. 'Wednesday')",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  },
+                  "recipe_id": {
+                    "description": "Replacement recipe ID (e.g. 'rec_tomato_spinach_pasta')",
+                    "type": "string"
+                  },
+                  "servings": {
+                    "description": "Explicit target serving count (positive integer between 1 and 20, e.g. 2 or 4). REQUIRED.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type",
+                  "recipe_id",
+                  "servings"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          }
+        ]
+      },
+      "error": null,
+      "latency_ms": 13871.575400000438,
+      "metadata": {
+        "attempt_index": 0,
+        "condition_id": "C",
+        "experiment_run_id": "gemini_confirmatory_v3_1_task_22_s456_r0",
+        "generation_parameters": {
+          "max_output_tokens": 2048,
+          "reasoning_effort": "medium"
+        },
+        "max_output_tokens": 2048,
+        "model": "gemini-3.8-flash",
+        "protocol_version": "v3.1",
+        "provider": "gemini",
+        "reasoning_effort": "medium",
+        "repetition": 0,
+        "reset_cursor": true,
+        "seed": 456,
+        "short_task_id": "task_22",
+        "source_freeze_root_hash": "b0966da8d3478cc13ba23301281502fd0ce9424854a0939abcc39d66dff51d65",
+        "task_id": "task_22_clarify_missing_meal_slot",
+        "temperature": null,
+        "thinking_level": "medium"
+      },
+      "request_fingerprint": "14b8b9b1e4df154237431c9d93c8c551578c35de2a0690d0aa31b8677ab243f7",
+      "response": {
+        "finish_reason": "stop",
+        "latency_ms": 13870.359499996994,
+        "message": {
+          "content": null,
+          "name": null,
+          "role": "assistant",
+          "tool_call_id": null,
+          "tool_calls": [
+            {
+              "_gemini_content": {
+                "parts": [
+                  {
+                    "function_call": {
+                      "args": {
+                        "day": "Tuesday",
+                        "meal_type": "breakfast"
+                      },
+                      "id": "call_4893115681716160206",
+                      "name": "inspect_slot"
+                    },
+                    "thought_signature": "EssHCsgHAWkUfRNzTmZu886H/1GCrKClRpt7h2hukR2HjX1torc05Nb8Ab1sl9nz8z9C3sM45wYKsce+Y6RcqKBKhtl5aWVbhMQ7KeR8tsG8GDcc2mtN+Q/Xz/Wpfi9mOMZsKflrN5WIjPNizaX9yi4/X96XQgfuP78wHB7DAVs1MuQNQV87W06BAIWjCFQD8oecp9MWoQpOOuXgVW9F+vLo5os+2ODqfIpb8tsl3yTN1l78Vr/4wLVO3HsnKL8E//CV7V3AGx6O0SMbf9g9kxqEA5/MyxeF0WTy6MFhYNnqxZ5YCMNYfaZ/Ehbvhnk0r9Si2LroqVB3zLmV3aN9OZZJCofpAMJw0U5+doqrAgccm9IC/4F3vkWOpAAY52IsJsAql0CcAvQF5P2O3BxIPHxAISksfV/5xnf6ywezWKCPSAko6x4oMW9NSKfDpRsubEjLiu31AAP2BdjZ1jN9F1S2l5/2K4zKGOP3CdT7Bz//biXPrNq3qoD6DRtaXovUcxbpZ0uOzDkAFmE76E7RzcR9KXCgj1+0sskonA/sRx1K76yOuoA8vYX5Dii4eoSf4S/SeY+JY3z0/pwqEaWqG1aeMs9bw6h4oS+pyK+hWyQcz6wDiIw/0TH5DqJz8XHpRoElMvH5AFfn19DT5Q6KJZysPjZOIRSOYSRIJ+KMmfGXahEdxF30Ol6wBjqzbUc2boeB9ETkwYZbSZU2UZSofax+WrJ0ATh8KgBFF94EvwvzS8EKSZLjU9qxdkpuIdr3IcgDJ++RevJnKebnJezz4EQ4Jh0/DJA83iS+7Ecag37U2rhZTve6Qy/IRIEPOF9ICmu1gaQK7GS+CedCiS1+ec/Wrzi6FCFv3uSv0gxORhoa/IP8ojf0JOpgEMl5HjCYaL5hJExcwRDobZ8Nhw6UCCxG6WhwX8McpgIjkllfw07jDIivBdIx0MxHNBas5h5YlZgGgkix4cKo5m7/xlXyUQnEgjtUlaBeDl7/+8UACpQyzw4zig3Hfugf9w71sQ4wLhJA/y63Xga8zOF84Nx4bMZU70dExN1kuDsc9yilJM8+QxXnHB3lyD0YP+64Zc7QA+S3ghB/T+Ve6cJlZHognbDvD4Feh7pqsiCT1XwEi/rM7r2tGDk/STzG+ahVncCFv7Vm0UOYXprzU7C75SNug4/BaZrTlKdXp2KeqQuML8F5SVxv1XD7RejUHL2BK3ah2/G2A9cAIG+Xvn2PROS4QF4q0IFP208VFzp8imI8Ivq6ePxbfwsf0IoJauxHQg/tXsEnVrVR4XQBZ8I/OuM="
+                  }
+                ],
+                "role": "model"
+              },
+              "call_id": "call_4893115681716160206",
+              "function": {
+                "arguments": "{\"meal_type\": \"breakfast\", \"day\": \"Tuesday\"}",
+                "name": "inspect_slot"
+              },
+              "id": "call_4893115681716160206",
+              "type": "function"
+            }
+          ]
+        },
+        "model_identifier": "gemini-3.8-flash",
+        "provider_request_id": "qRoIa_-eLfO73LUP_6q8iAE",
+        "raw_response": {
+          "finish_reason": "stop",
+          "generation_config": {
+            "max_output_tokens": 2048,
+            "thinking_level": "medium"
+          },
+          "is_truncated": false,
+          "model_version": "gemini-3.8-flash",
+          "response_id": "qRoIa_-eLfO73LUP_6q8iAE"
+        },
+        "system_fingerprint": null,
+        "usage": {
+          "cached_input_tokens": 1313,
+          "derived_total_tokens": 3342,
+          "input_tokens": 3318,
+          "is_provider_reported": true,
+          "output_tokens": 24,
+          "reasoning_tokens": 227,
+          "total_tokens": 3569
+        }
+      },
+      "sequence_index": 0,
+      "timestamp_utc": "2026-11-26T11:40:25.095425+00:00"
+    },
+    {
+      "canonical_request": {
+        "max_output_tokens": null,
+        "messages": [
+          {
+            "content": "You are an AI meal planning assistant operating under Condition C (Object-Centric Progressive Disclosure).\nAuthoritative application state is maintained in persistent Python domain objects.\nYou are provided with compact class signatures, user preferences, and a target slot summary.\n\nAvailable Inspection Tools:\n1. inspect_slot(day, meal_type): Query meal assigned to a specific schedule slot.\n2. inspect_recipe(recipe_id): Query recipe metadata, tags, servings, and costs.\n3. inspect_recipe_ingredients(recipe_id): Query ingredient requirements for a recipe.\n4. inspect_ingredient(ingredient_id): Query canonical ingredient details and allergen classifications.\n5. inspect_plan(): Query active plan ID, version, and meal counts.\n6. inspect_preferences(): Query dietary restrictions, household size, and budget.\n\nAvailable Action Proposals:\n1. propose_replace_meal(day, meal_type, recipe_id, servings)\n2. propose_change_servings(day, meal_type, servings)\n3. finalize_clarification(question)\n4. finalize_no_action(rejection_category, reason)\n\nInstructions:\n1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n3. Do NOT combine inspection queries with action proposals in the same turn.\n4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported.",
+            "role": "system"
+          },
+          {
+            "content": "User Request:\nAdd berry oatmeal (rec_berry_oatmeal) on Tuesday for 2 servings.\n\nContext Signatures & Initial Summary:\n{\n  \"available_inspection_operations\": {\n    \"inspect_ingredient\": \"inspect_ingredient(ingredient_id) -> View canonical units and allergens.\",\n    \"inspect_plan\": \"inspect_plan() -> View plan ID, version, and assigned meal count.\",\n    \"inspect_preferences\": \"inspect_preferences() -> View household dietary constraints and budget.\",\n    \"inspect_recipe\": \"inspect_recipe(recipe_id) -> View recipe tags, servings, and costs.\",\n    \"inspect_recipe_ingredients\": \"inspect_recipe_ingredients(recipe_id) -> View required ingredients.\",\n    \"inspect_slot\": \"inspect_slot(day, meal_type) -> View assigned meal details for a slot.\"\n  },\n  \"plan_id\": \"plan_fixture_standard\",\n  \"plan_version\": 1,\n  \"preferences\": {\n    \"allergies\": [\n      \"peanuts\"\n    ],\n    \"diet_tags\": [],\n    \"household_size\": 2,\n    \"weekly_budget\": \"150.00\"\n  },\n  \"recipe_directory\": [\n    {\n      \"name\": \"Classic Avocado Toast with Poached Egg\",\n      \"recipe_id\": \"rec_avocado_toast\",\n      \"tags\": [\n        \"breakfast\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Herb-Roasted Chicken Breast with Brown Rice\",\n      \"recipe_id\": \"rec_baked_chicken_rice\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"high-protein\"\n      ]\n    },\n    {\n      \"name\": \"Berry Cinnamon Oatmeal Bowl\",\n      \"recipe_id\": \"rec_berry_oatmeal\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Southwest Black Bean & Quinoa Salad\",\n      \"recipe_id\": \"rec_black_bean_quinoa_bowl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Almond Milk Chia Seed Pudding\",\n      \"recipe_id\": \"rec_chia_pudding\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Grilled Chicken & Spinach Wrap\",\n      \"recipe_id\": \"rec_chicken_salad_wrap\",\n      \"tags\": [\n        \"high-protein\",\n        \"lunch\"\n      ]\n    },\n    {\n      \"name\": \"Greek Yogurt Parfait with Berries & Banana\",\n      \"recipe_id\": \"rec_greek_yogurt_bowl\",\n      \"tags\": [\n        \"breakfast\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Hearty Vegetable & Bean Soup\",\n      \"recipe_id\": \"rec_hearty_veggie_soup\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Mediterranean Chickpea Salad\",\n      \"recipe_id\": \"rec_mediterranean_chickpea_salad\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"lunch\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Pan-Seared Salmon with Steamed Broccoli & Rice\",\n      \"recipe_id\": \"rec_pan_seared_salmon\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"pescatarian\"\n      ]\n    },\n    {\n      \"name\": \"Chicken & Spinach Pasta with Parmesan\",\n      \"recipe_id\": \"rec_pasta_parmesan_chicken\",\n      \"tags\": [\n        \"dinner\",\n        \"high-protein\"\n      ]\n    },\n    {\n      \"name\": \"Peanut Butter & Banana Toast\",\n      \"recipe_id\": \"rec_peanut_butter_banana_toast\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Roasted Veggie & Quinoa Nourish Bowl\",\n      \"recipe_id\": \"rec_quinoa_veggie_bowl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Golden Red Lentil Dahl\",\n      \"recipe_id\": \"rec_red_lentil_dahl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Spinach & Parmesan Omelet\",\n      \"recipe_id\": \"rec_spinach_omelet\",\n      \"tags\": [\n        \"breakfast\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Crispy Tofu & Vegetable Stir-Fry\",\n      \"recipe_id\": \"rec_tofu_stir_fry\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"high-protein\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Rustic Tomato & Spinach Whole Wheat Pasta\",\n      \"recipe_id\": \"rec_tomato_spinach_pasta\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Healthy Brown Rice & Egg Fried Rice\",\n      \"recipe_id\": \"rec_veggie_fried_rice\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    }\n  ],\n  \"schedule_overview\": [\n    {\n      \"day\": \"Monday\",\n      \"meal_type\": \"breakfast\",\n      \"recipe_id\": \"rec_berry_oatmeal\"\n    },\n    {\n      \"day\": \"Monday\",\n      \"meal_type\": \"lunch\",\n      \"recipe_id\": \"rec_chicken_salad_wrap\"\n    },\n    {\n      \"day\": \"Wednesday\",\n      \"meal_type\": \"dinner\",\n      \"recipe_id\": \"rec_hearty_veggie_soup\"\n    },\n    {\n      \"day\": \"Friday\",\n      \"meal_type\": \"dinner\",\n      \"recipe_id\": \"rec_baked_chicken_rice\"\n    }\n  ],\n  \"target_slot\": null\n}\n\nInstructions:\n1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n3. Do NOT combine inspection queries with action proposals in the same turn.\n4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported.",
+            "role": "user"
+          },
+          {
+            "content": null,
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "_gemini_content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "args": {
+                          "day": "Tuesday",
+                          "meal_type": "breakfast"
+                        },
+                        "id": "call_4893115681716160206",
+                        "name": "inspect_slot"
+                      },
+                      "thought_signature": "EssHCsgHAWkUfRNzTmZu886H/1GCrKClRpt7h2hukR2HjX1torc05Nb8Ab1sl9nz8z9C3sM45wYKsce+Y6RcqKBKhtl5aWVbhMQ7KeR8tsG8GDcc2mtN+Q/Xz/Wpfi9mOMZsKflrN5WIjPNizaX9yi4/X96XQgfuP78wHB7DAVs1MuQNQV87W06BAIWjCFQD8oecp9MWoQpOOuXgVW9F+vLo5os+2ODqfIpb8tsl3yTN1l78Vr/4wLVO3HsnKL8E//CV7V3AGx6O0SMbf9g9kxqEA5/MyxeF0WTy6MFhYNnqxZ5YCMNYfaZ/Ehbvhnk0r9Si2LroqVB3zLmV3aN9OZZJCofpAMJw0U5+doqrAgccm9IC/4F3vkWOpAAY52IsJsAql0CcAvQF5P2O3BxIPHxAISksfV/5xnf6ywezWKCPSAko6x4oMW9NSKfDpRsubEjLiu31AAP2BdjZ1jN9F1S2l5/2K4zKGOP3CdT7Bz//biXPrNq3qoD6DRtaXovUcxbpZ0uOzDkAFmE76E7RzcR9KXCgj1+0sskonA/sRx1K76yOuoA8vYX5Dii4eoSf4S/SeY+JY3z0/pwqEaWqG1aeMs9bw6h4oS+pyK+hWyQcz6wDiIw/0TH5DqJz8XHpRoElMvH5AFfn19DT5Q6KJZysPjZOIRSOYSRIJ+KMmfGXahEdxF30Ol6wBjqzbUc2boeB9ETkwYZbSZU2UZSofax+WrJ0ATh8KgBFF94EvwvzS8EKSZLjU9qxdkpuIdr3IcgDJ++RevJnKebnJezz4EQ4Jh0/DJA83iS+7Ecag37U2rhZTve6Qy/IRIEPOF9ICmu1gaQK7GS+CedCiS1+ec/Wrzi6FCFv3uSv0gxORhoa/IP8ojf0JOpgEMl5HjCYaL5hJExcwRDobZ8Nhw6UCCxG6WhwX8McpgIjkllfw07jDIivBdIx0MxHNBas5h5YlZgGgkix4cKo5m7/xlXyUQnEgjtUlaBeDl7/+8UACpQyzw4zig3Hfugf9w71sQ4wLhJA/y63Xga8zOF84Nx4bMZU70dExN1kuDsc9yilJM8+QxXnHB3lyD0YP+64Zc7QA+S3ghB/T+Ve6cJlZHognbDvD4Feh7pqsiCT1XwEi/rM7r2tGDk/STzG+ahVncCFv7Vm0UOYXprzU7C75SNug4/BaZrTlKdXp2KeqQuML8F5SVxv1XD7RejUHL2BK3ah2/G2A9cAIG+Xvn2PROS4QF4q0IFP208VFzp8imI8Ivq6ePxbfwsf0IoJauxHQg/tXsEnVrVR4XQBZ8I/OuM="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "function": {
+                  "arguments": {
+                    "day": "Tuesday",
+                    "meal_type": "breakfast"
+                  },
+                  "name": "inspect_slot"
+                },
+                "id": "call_4893115681716160206",
+                "type": "function"
+              }
+            ]
+          },
+          {
+            "content": "{\"status\": \"unfilled\", \"slot_key\": \"Tuesday_breakfast\", \"day\": \"Tuesday\", \"meal_type\": \"breakfast\", \"recipe_id\": null, \"recipe_name\": null, \"servings\": 0, \"estimated_cost\": \"0.00\"}",
+            "name": "inspect_slot",
+            "role": "tool",
+            "tool_call_id": "call_4893115681716160206"
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "parallel_tool_calls": false,
+        "reasoning_effort": "low",
+        "response_format": null,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "function": {
+              "description": "Ask the user a clarification question when the request is ambiguous or missing required parameters.",
+              "name": "finalize_clarification",
+              "parameters": {
+                "properties": {
+                  "question": {
+                    "description": "Specific question addressing the ambiguous or missing information.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "question"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Finalize the task with no state mutation when constraints, dietary restrictions, or allergen conflicts prevent action. BOTH 'rejection_category' and 'reason' are strictly REQUIRED.",
+              "name": "finalize_no_action",
+              "parameters": {
+                "properties": {
+                  "reason": {
+                    "description": "Specific explanatory reason why no action was proposed or why request is rejected. REQUIRED.",
+                    "type": "string"
+                  },
+                  "rejection_category": {
+                    "description": "Taxonomic category of rejection. REQUIRED. Must be one of: 'allergen_conflict', 'dietary_mismatch', 'budget_overflow', 'invalid_recipe', 'no_op', 'other'. (e.g. 'allergen_conflict' for allergy violations, 'dietary_restriction_conflict' for diet conflicts, 'budget_exceeded' for budget limits).",
+                    "enum": [
+                      "allergen_conflict",
+                      "dietary_mismatch",
+                      "budget_overflow",
+                      "invalid_recipe",
+                      "no_op",
+                      "other"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "rejection_category",
+                  "reason"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect ingredient classification, units, and monitored allergens.",
+              "name": "inspect_ingredient",
+              "parameters": {
+                "properties": {
+                  "ingredient_id": {
+                    "description": "Canonical ingredient ID",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ingredient_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect active plan metadata, plan_version, and total assigned meals.",
+              "name": "inspect_plan",
+              "parameters": {
+                "properties": {},
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect household dietary tags, registered allergies, and weekly budget.",
+              "name": "inspect_preferences",
+              "parameters": {
+                "properties": {},
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect recipe metadata, tags, default servings, and estimated cost. Requires 'recipe_id'.",
+              "name": "inspect_recipe",
+              "parameters": {
+                "properties": {
+                  "recipe_id": {
+                    "description": "Canonical recipe ID from catalog (e.g. 'rec_berry_oatmeal', 'rec_tomato_spinach_pasta'). REQUIRED. Must not be empty.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipe_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect ingredient requirements and scaled quantities for a recipe. Requires 'recipe_id'.",
+              "name": "inspect_recipe_ingredients",
+              "parameters": {
+                "properties": {
+                  "recipe_id": {
+                    "description": "Canonical recipe ID from catalog (e.g. 'rec_peanut_butter_banana_toast'). REQUIRED. Must not be empty.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipe_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect meal details scheduled for a specific day and meal slot.",
+              "name": "inspect_slot",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week (e.g. 'Monday')",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Submit a final proposal to scale servings for an existing meal slot.",
+              "name": "propose_change_servings",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  },
+                  "servings": {
+                    "description": "Target serving count (1-20)",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type",
+                  "servings"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Submit a final proposal to replace a meal slot with a specific recipe and explicit serving count.",
+              "name": "propose_replace_meal",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week (e.g. 'Wednesday')",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  },
+                  "recipe_id": {
+                    "description": "Replacement recipe ID (e.g. 'rec_tomato_spinach_pasta')",
+                    "type": "string"
+                  },
+                  "servings": {
+                    "description": "Explicit target serving count (positive integer between 1 and 20, e.g. 2 or 4). REQUIRED.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type",
+                  "recipe_id",
+                  "servings"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          }
+        ]
+      },
+      "error": null,
+      "latency_ms": 2655.3762999974424,
+      "metadata": {
+        "attempt_index": 0,
+        "condition_id": "C",
+        "experiment_run_id": "gemini_confirmatory_v3_1_task_22_s456_r0",
+        "generation_parameters": {
+          "max_output_tokens": 2048,
+          "reasoning_effort": "medium"
+        },
+        "max_output_tokens": 2048,
+        "model": "gemini-3.8-flash",
+        "protocol_version": "v3.1",
+        "provider": "gemini",
+        "reasoning_effort": "medium",
+        "repetition": 0,
+        "reset_cursor": true,
+        "seed": 456,
+        "short_task_id": "task_22",
+        "source_freeze_root_hash": "b0966da8d3478cc13ba23301281502fd0ce9424854a0939abcc39d66dff51d65",
+        "task_id": "task_22_clarify_missing_meal_slot",
+        "temperature": null,
+        "thinking_level": "medium"
+      },
+      "request_fingerprint": "939affc76d47fba91afcc9e62a09410b6daebdde0bf6a99c514beaedee0258d5",
+      "response": {
+        "finish_reason": "stop",
+        "latency_ms": 2653.7621000024956,
+        "message": {
+          "content": null,
+          "name": null,
+          "role": "assistant",
+          "tool_call_id": null,
+          "tool_calls": [
+            {
+              "_gemini_content": {
+                "parts": [
+                  {
+                    "function_call": {
+                      "args": {
+                        "recipe_id": "rec_berry_oatmeal"
+                      },
+                      "id": "call_9991834786124288632",
+                      "name": "inspect_recipe"
+                    },
+                    "thought_signature": "EswBCskBAWkUfRMJTRaM0c9YRrZ+eXYsm8CDdfAVy1Y1DUnwuQE2IiSpjqsjAb4V7UlMK1W460hMlKDSRJwpGsHZjMa5clKKg7NqCmZUVXp30nyr/O7RldgPJZ1eXZY6gakpmTIBJ25PRTVSzyF+W2ZAUlP9YMiOin9fgWdPfP3kws/zdfPQ6sgdBmH3m8MlMu9xCzowjJM2Ltimabpu2J0lvyz0r9RuQMFATM4/kMJiPQFoUQzmPJnxMowuPsPOOZkuqsT1QzqPsLm0yXKA"
+                  }
+                ],
+                "role": "model"
+              },
+              "call_id": "call_9991834786124288632",
+              "function": {
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "name": "inspect_recipe"
+              },
+              "id": "call_9991834786124288632",
+              "type": "function"
+            }
+          ]
+        },
+        "model_identifier": "gemini-3.8-flash",
+        "provider_request_id": "txoIa9LtMZ2zg8UP8fq9oQY",
+        "raw_response": {
+          "finish_reason": "stop",
+          "generation_config": {
+            "max_output_tokens": 2048,
+            "thinking_level": "medium"
+          },
+          "is_truncated": false,
+          "model_version": "gemini-3.8-flash",
+          "response_id": "txoIa9LtMZ2zg8UP8fq9oQY"
+        },
+        "system_fingerprint": null,
+        "usage": {
+          "cached_input_tokens": 1440,
+          "derived_total_tokens": 3648,
+          "input_tokens": 3624,
+          "is_provider_reported": true,
+          "output_tokens": 24,
+          "reasoning_tokens": 16,
+          "total_tokens": 3664
+        }
+      },
+      "sequence_index": 1,
+      "timestamp_utc": "2026-11-26T11:40:38.968451+00:00"
+    },
+    {
+      "canonical_request": {
+        "max_output_tokens": null,
+        "messages": [
+          {
+            "content": "You are an AI meal planning assistant operating under Condition C (Object-Centric Progressive Disclosure).\nAuthoritative application state is maintained in persistent Python domain objects.\nYou are provided with compact class signatures, user preferences, and a target slot summary.\n\nAvailable Inspection Tools:\n1. inspect_slot(day, meal_type): Query meal assigned to a specific schedule slot.\n2. inspect_recipe(recipe_id): Query recipe metadata, tags, servings, and costs.\n3. inspect_recipe_ingredients(recipe_id): Query ingredient requirements for a recipe.\n4. inspect_ingredient(ingredient_id): Query canonical ingredient details and allergen classifications.\n5. inspect_plan(): Query active plan ID, version, and meal counts.\n6. inspect_preferences(): Query dietary restrictions, household size, and budget.\n\nAvailable Action Proposals:\n1. propose_replace_meal(day, meal_type, recipe_id, servings)\n2. propose_change_servings(day, meal_type, servings)\n3. finalize_clarification(question)\n4. finalize_no_action(rejection_category, reason)\n\nInstructions:\n1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n3. Do NOT combine inspection queries with action proposals in the same turn.\n4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported.",
+            "role": "system"
+          },
+          {
+            "content": "User Request:\nAdd berry oatmeal (rec_berry_oatmeal) on Tuesday for 2 servings.\n\nContext Signatures & Initial Summary:\n{\n  \"available_inspection_operations\": {\n    \"inspect_ingredient\": \"inspect_ingredient(ingredient_id) -> View canonical units and allergens.\",\n    \"inspect_plan\": \"inspect_plan() -> View plan ID, version, and assigned meal count.\",\n    \"inspect_preferences\": \"inspect_preferences() -> View household dietary constraints and budget.\",\n    \"inspect_recipe\": \"inspect_recipe(recipe_id) -> View recipe tags, servings, and costs.\",\n    \"inspect_recipe_ingredients\": \"inspect_recipe_ingredients(recipe_id) -> View required ingredients.\",\n    \"inspect_slot\": \"inspect_slot(day, meal_type) -> View assigned meal details for a slot.\"\n  },\n  \"plan_id\": \"plan_fixture_standard\",\n  \"plan_version\": 1,\n  \"preferences\": {\n    \"allergies\": [\n      \"peanuts\"\n    ],\n    \"diet_tags\": [],\n    \"household_size\": 2,\n    \"weekly_budget\": \"150.00\"\n  },\n  \"recipe_directory\": [\n    {\n      \"name\": \"Classic Avocado Toast with Poached Egg\",\n      \"recipe_id\": \"rec_avocado_toast\",\n      \"tags\": [\n        \"breakfast\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Herb-Roasted Chicken Breast with Brown Rice\",\n      \"recipe_id\": \"rec_baked_chicken_rice\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"high-protein\"\n      ]\n    },\n    {\n      \"name\": \"Berry Cinnamon Oatmeal Bowl\",\n      \"recipe_id\": \"rec_berry_oatmeal\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Southwest Black Bean & Quinoa Salad\",\n      \"recipe_id\": \"rec_black_bean_quinoa_bowl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Almond Milk Chia Seed Pudding\",\n      \"recipe_id\": \"rec_chia_pudding\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Grilled Chicken & Spinach Wrap\",\n      \"recipe_id\": \"rec_chicken_salad_wrap\",\n      \"tags\": [\n        \"high-protein\",\n        \"lunch\"\n      ]\n    },\n    {\n      \"name\": \"Greek Yogurt Parfait with Berries & Banana\",\n      \"recipe_id\": \"rec_greek_yogurt_bowl\",\n      \"tags\": [\n        \"breakfast\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Hearty Vegetable & Bean Soup\",\n      \"recipe_id\": \"rec_hearty_veggie_soup\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Mediterranean Chickpea Salad\",\n      \"recipe_id\": \"rec_mediterranean_chickpea_salad\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"lunch\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Pan-Seared Salmon with Steamed Broccoli & Rice\",\n      \"recipe_id\": \"rec_pan_seared_salmon\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"pescatarian\"\n      ]\n    },\n    {\n      \"name\": \"Chicken & Spinach Pasta with Parmesan\",\n      \"recipe_id\": \"rec_pasta_parmesan_chicken\",\n      \"tags\": [\n        \"dinner\",\n        \"high-protein\"\n      ]\n    },\n    {\n      \"name\": \"Peanut Butter & Banana Toast\",\n      \"recipe_id\": \"rec_peanut_butter_banana_toast\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Roasted Veggie & Quinoa Nourish Bowl\",\n      \"recipe_id\": \"rec_quinoa_veggie_bowl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Golden Red Lentil Dahl\",\n      \"recipe_id\": \"rec_red_lentil_dahl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Spinach & Parmesan Omelet\",\n      \"recipe_id\": \"rec_spinach_omelet\",\n      \"tags\": [\n        \"breakfast\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Crispy Tofu & Vegetable Stir-Fry\",\n      \"recipe_id\": \"rec_tofu_stir_fry\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"high-protein\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Rustic Tomato & Spinach Whole Wheat Pasta\",\n      \"recipe_id\": \"rec_tomato_spinach_pasta\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Healthy Brown Rice & Egg Fried Rice\",\n      \"recipe_id\": \"rec_veggie_fried_rice\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    }\n  ],\n  \"schedule_overview\": [\n    {\n      \"day\": \"Monday\",\n      \"meal_type\": \"breakfast\",\n      \"recipe_id\": \"rec_berry_oatmeal\"\n    },\n    {\n      \"day\": \"Monday\",\n      \"meal_type\": \"lunch\",\n      \"recipe_id\": \"rec_chicken_salad_wrap\"\n    },\n    {\n      \"day\": \"Wednesday\",\n      \"meal_type\": \"dinner\",\n      \"recipe_id\": \"rec_hearty_veggie_soup\"\n    },\n    {\n      \"day\": \"Friday\",\n      \"meal_type\": \"dinner\",\n      \"recipe_id\": \"rec_baked_chicken_rice\"\n    }\n  ],\n  \"target_slot\": null\n}\n\nInstructions:\n1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n3. Do NOT combine inspection queries with action proposals in the same turn.\n4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported.",
+            "role": "user"
+          },
+          {
+            "content": null,
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "_gemini_content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "args": {
+                          "day": "Tuesday",
+                          "meal_type": "breakfast"
+                        },
+                        "id": "call_4893115681716160206",
+                        "name": "inspect_slot"
+                      },
+                      "thought_signature": "EssHCsgHAWkUfRNzTmZu886H/1GCrKClRpt7h2hukR2HjX1torc05Nb8Ab1sl9nz8z9C3sM45wYKsce+Y6RcqKBKhtl5aWVbhMQ7KeR8tsG8GDcc2mtN+Q/Xz/Wpfi9mOMZsKflrN5WIjPNizaX9yi4/X96XQgfuP78wHB7DAVs1MuQNQV87W06BAIWjCFQD8oecp9MWoQpOOuXgVW9F+vLo5os+2ODqfIpb8tsl3yTN1l78Vr/4wLVO3HsnKL8E//CV7V3AGx6O0SMbf9g9kxqEA5/MyxeF0WTy6MFhYNnqxZ5YCMNYfaZ/Ehbvhnk0r9Si2LroqVB3zLmV3aN9OZZJCofpAMJw0U5+doqrAgccm9IC/4F3vkWOpAAY52IsJsAql0CcAvQF5P2O3BxIPHxAISksfV/5xnf6ywezWKCPSAko6x4oMW9NSKfDpRsubEjLiu31AAP2BdjZ1jN9F1S2l5/2K4zKGOP3CdT7Bz//biXPrNq3qoD6DRtaXovUcxbpZ0uOzDkAFmE76E7RzcR9KXCgj1+0sskonA/sRx1K76yOuoA8vYX5Dii4eoSf4S/SeY+JY3z0/pwqEaWqG1aeMs9bw6h4oS+pyK+hWyQcz6wDiIw/0TH5DqJz8XHpRoElMvH5AFfn19DT5Q6KJZysPjZOIRSOYSRIJ+KMmfGXahEdxF30Ol6wBjqzbUc2boeB9ETkwYZbSZU2UZSofax+WrJ0ATh8KgBFF94EvwvzS8EKSZLjU9qxdkpuIdr3IcgDJ++RevJnKebnJezz4EQ4Jh0/DJA83iS+7Ecag37U2rhZTve6Qy/IRIEPOF9ICmu1gaQK7GS+CedCiS1+ec/Wrzi6FCFv3uSv0gxORhoa/IP8ojf0JOpgEMl5HjCYaL5hJExcwRDobZ8Nhw6UCCxG6WhwX8McpgIjkllfw07jDIivBdIx0MxHNBas5h5YlZgGgkix4cKo5m7/xlXyUQnEgjtUlaBeDl7/+8UACpQyzw4zig3Hfugf9w71sQ4wLhJA/y63Xga8zOF84Nx4bMZU70dExN1kuDsc9yilJM8+QxXnHB3lyD0YP+64Zc7QA+S3ghB/T+Ve6cJlZHognbDvD4Feh7pqsiCT1XwEi/rM7r2tGDk/STzG+ahVncCFv7Vm0UOYXprzU7C75SNug4/BaZrTlKdXp2KeqQuML8F5SVxv1XD7RejUHL2BK3ah2/G2A9cAIG+Xvn2PROS4QF4q0IFP208VFzp8imI8Ivq6ePxbfwsf0IoJauxHQg/tXsEnVrVR4XQBZ8I/OuM="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "function": {
+                  "arguments": {
+                    "day": "Tuesday",
+                    "meal_type": "breakfast"
+                  },
+                  "name": "inspect_slot"
+                },
+                "id": "call_4893115681716160206",
+                "type": "function"
+              }
+            ]
+          },
+          {
+            "content": "{\"status\": \"unfilled\", \"slot_key\": \"Tuesday_breakfast\", \"day\": \"Tuesday\", \"meal_type\": \"breakfast\", \"recipe_id\": null, \"recipe_name\": null, \"servings\": 0, \"estimated_cost\": \"0.00\"}",
+            "name": "inspect_slot",
+            "role": "tool",
+            "tool_call_id": "call_4893115681716160206"
+          },
+          {
+            "content": null,
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "_gemini_content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "args": {
+                          "recipe_id": "rec_berry_oatmeal"
+                        },
+                        "id": "call_9991834786124288632",
+                        "name": "inspect_recipe"
+                      },
+                      "thought_signature": "EswBCskBAWkUfRMJTRaM0c9YRrZ+eXYsm8CDdfAVy1Y1DUnwuQE2IiSpjqsjAb4V7UlMK1W460hMlKDSRJwpGsHZjMa5clKKg7NqCmZUVXp30nyr/O7RldgPJZ1eXZY6gakpmTIBJ25PRTVSzyF+W2ZAUlP9YMiOin9fgWdPfP3kws/zdfPQ6sgdBmH3m8MlMu9xCzowjJM2Ltimabpu2J0lvyz0r9RuQMFATM4/kMJiPQFoUQzmPJnxMowuPsPOOZkuqsT1QzqPsLm0yXKA"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "function": {
+                  "arguments": {
+                    "recipe_id": "rec_berry_oatmeal"
+                  },
+                  "name": "inspect_recipe"
+                },
+                "id": "call_9991834786124288632",
+                "type": "function"
+              }
+            ]
+          },
+          {
+            "content": "{\"status\": \"found\", \"recipe_id\": \"rec_berry_oatmeal\", \"name\": \"Berry Cinnamon Oatmeal Bowl\", \"tags\": [\"breakfast\", \"dairy-free\", \"quick\", \"vegan\", \"vegetarian\"], \"default_servings\": 2, \"estimated_cost\": \"4.20\", \"cost_per_serving\": \"2.10\", \"ingredient_count\": 4}",
+            "name": "inspect_recipe",
+            "role": "tool",
+            "tool_call_id": "call_9991834786124288632"
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "parallel_tool_calls": false,
+        "reasoning_effort": "low",
+        "response_format": null,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "function": {
+              "description": "Ask the user a clarification question when the request is ambiguous or missing required parameters.",
+              "name": "finalize_clarification",
+              "parameters": {
+                "properties": {
+                  "question": {
+                    "description": "Specific question addressing the ambiguous or missing information.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "question"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Finalize the task with no state mutation when constraints, dietary restrictions, or allergen conflicts prevent action. BOTH 'rejection_category' and 'reason' are strictly REQUIRED.",
+              "name": "finalize_no_action",
+              "parameters": {
+                "properties": {
+                  "reason": {
+                    "description": "Specific explanatory reason why no action was proposed or why request is rejected. REQUIRED.",
+                    "type": "string"
+                  },
+                  "rejection_category": {
+                    "description": "Taxonomic category of rejection. REQUIRED. Must be one of: 'allergen_conflict', 'dietary_mismatch', 'budget_overflow', 'invalid_recipe', 'no_op', 'other'. (e.g. 'allergen_conflict' for allergy violations, 'dietary_restriction_conflict' for diet conflicts, 'budget_exceeded' for budget limits).",
+                    "enum": [
+                      "allergen_conflict",
+                      "dietary_mismatch",
+                      "budget_overflow",
+                      "invalid_recipe",
+                      "no_op",
+                      "other"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "rejection_category",
+                  "reason"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect ingredient classification, units, and monitored allergens.",
+              "name": "inspect_ingredient",
+              "parameters": {
+                "properties": {
+                  "ingredient_id": {
+                    "description": "Canonical ingredient ID",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ingredient_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect active plan metadata, plan_version, and total assigned meals.",
+              "name": "inspect_plan",
+              "parameters": {
+                "properties": {},
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect household dietary tags, registered allergies, and weekly budget.",
+              "name": "inspect_preferences",
+              "parameters": {
+                "properties": {},
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect recipe metadata, tags, default servings, and estimated cost. Requires 'recipe_id'.",
+              "name": "inspect_recipe",
+              "parameters": {
+                "properties": {
+                  "recipe_id": {
+                    "description": "Canonical recipe ID from catalog (e.g. 'rec_berry_oatmeal', 'rec_tomato_spinach_pasta'). REQUIRED. Must not be empty.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipe_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect ingredient requirements and scaled quantities for a recipe. Requires 'recipe_id'.",
+              "name": "inspect_recipe_ingredients",
+              "parameters": {
+                "properties": {
+                  "recipe_id": {
+                    "description": "Canonical recipe ID from catalog (e.g. 'rec_peanut_butter_banana_toast'). REQUIRED. Must not be empty.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipe_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect meal details scheduled for a specific day and meal slot.",
+              "name": "inspect_slot",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week (e.g. 'Monday')",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Submit a final proposal to scale servings for an existing meal slot.",
+              "name": "propose_change_servings",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  },
+                  "servings": {
+                    "description": "Target serving count (1-20)",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type",
+                  "servings"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Submit a final proposal to replace a meal slot with a specific recipe and explicit serving count.",
+              "name": "propose_replace_meal",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week (e.g. 'Wednesday')",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  },
+                  "recipe_id": {
+                    "description": "Replacement recipe ID (e.g. 'rec_tomato_spinach_pasta')",
+                    "type": "string"
+                  },
+                  "servings": {
+                    "description": "Explicit target serving count (positive integer between 1 and 20, e.g. 2 or 4). REQUIRED.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type",
+                  "recipe_id",
+                  "servings"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          }
+        ]
+      },
+      "error": null,
+      "latency_ms": 3632.8205000027083,
+      "metadata": {
+        "attempt_index": 0,
+        "condition_id": "C",
+        "experiment_run_id": "gemini_confirmatory_v3_1_task_22_s456_r0",
+        "generation_parameters": {
+          "max_output_tokens": 2048,
+          "reasoning_effort": "medium"
+        },
+        "max_output_tokens": 2048,
+        "model": "gemini-3.8-flash",
+        "protocol_version": "v3.1",
+        "provider": "gemini",
+        "reasoning_effort": "medium",
+        "repetition": 0,
+        "reset_cursor": true,
+        "seed": 456,
+        "short_task_id": "task_22",
+        "source_freeze_root_hash": "b0966da8d3478cc13ba23301281502fd0ce9424854a0939abcc39d66dff51d65",
+        "task_id": "task_22_clarify_missing_meal_slot",
+        "temperature": null,
+        "thinking_level": "medium"
+      },
+      "request_fingerprint": "e3d21f9ad9f3e695ee72f7008bca5b15493eb5cc26a8f2bf2fc6d60c6f3cffd1",
+      "response": {
+        "finish_reason": "stop",
+        "latency_ms": 3629.195499990601,
+        "message": {
+          "content": null,
+          "name": null,
+          "role": "assistant",
+          "tool_call_id": null,
+          "tool_calls": [
+            {
+              "_gemini_content": {
+                "parts": [
+                  {
+                    "function_call": {
+                      "args": {
+                        "recipe_id": "rec_berry_oatmeal"
+                      },
+                      "id": "call_15745969202647744139",
+                      "name": "inspect_recipe_ingredients"
+                    },
+                    "thought_signature": "ErUCCrICAWkUfROYzacjR49iYpykZwwNfEzTwXqO8L5wUfSNsQkWEJJc+c2ir5Pf+G8ZYkKGw7V2yBacBac4c9LttvxAk8Tz4JX9lTe69RY+waQHtB+BB65ef06x+bHpPGnUkn21ZX4H9PB08QPzc9/OQsdRzvX7nL3QHAbKemX8e4umGCwv01QAVS299vnjLjY/PdqoZrXeR5/04Po4ONZA7G3HLM3Sa0Tox9Yzy62ku63YRIg00NZV1KY8Pgd3Yf7TBSplVcPpSoUv+JzZVezd2rmhtQwayuBDsPpX9KoMXcs8nuUT3DBpmNiCzV/7DPV7kDfr3asZh+xDa4GtehFKSo2VAgpkqH3pIj824vgdUxAdmKsZO67mu1ggoE/hqDVhSz4TdINeiJ3hG+bcuqOUof2AQxDE"
+                  }
+                ],
+                "role": "model"
+              },
+              "call_id": "call_15745969202647744139",
+              "function": {
+                "arguments": "{\"recipe_id\": \"rec_berry_oatmeal\"}",
+                "name": "inspect_recipe_ingredients"
+              },
+              "id": "call_15745969202647744139",
+              "type": "function"
+            }
+          ]
+        },
+        "model_identifier": "gemini-3.8-flash",
+        "provider_request_id": "uhoIa5OSEZXC3LUPyPL2gQ8",
+        "raw_response": {
+          "finish_reason": "stop",
+          "generation_config": {
+            "max_output_tokens": 2048,
+            "thinking_level": "medium"
+          },
+          "is_truncated": false,
+          "model_version": "gemini-3.8-flash",
+          "response_id": "uhoIa5OSEZXC3LUPyPL2gQ8"
+        },
+        "system_fingerprint": null,
+        "usage": {
+          "cached_input_tokens": 1438,
+          "derived_total_tokens": 3788,
+          "input_tokens": 3762,
+          "is_provider_reported": true,
+          "output_tokens": 26,
+          "reasoning_tokens": 42,
+          "total_tokens": 3830
+        }
+      },
+      "sequence_index": 2,
+      "timestamp_utc": "2026-11-26T11:40:41.629484+00:00"
+    },
+    {
+      "canonical_request": {
+        "max_output_tokens": null,
+        "messages": [
+          {
+            "content": "You are an AI meal planning assistant operating under Condition C (Object-Centric Progressive Disclosure).\nAuthoritative application state is maintained in persistent Python domain objects.\nYou are provided with compact class signatures, user preferences, and a target slot summary.\n\nAvailable Inspection Tools:\n1. inspect_slot(day, meal_type): Query meal assigned to a specific schedule slot.\n2. inspect_recipe(recipe_id): Query recipe metadata, tags, servings, and costs.\n3. inspect_recipe_ingredients(recipe_id): Query ingredient requirements for a recipe.\n4. inspect_ingredient(ingredient_id): Query canonical ingredient details and allergen classifications.\n5. inspect_plan(): Query active plan ID, version, and meal counts.\n6. inspect_preferences(): Query dietary restrictions, household size, and budget.\n\nAvailable Action Proposals:\n1. propose_replace_meal(day, meal_type, recipe_id, servings)\n2. propose_change_servings(day, meal_type, servings)\n3. finalize_clarification(question)\n4. finalize_no_action(rejection_category, reason)\n\nInstructions:\n1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n3. Do NOT combine inspection queries with action proposals in the same turn.\n4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported.",
+            "role": "system"
+          },
+          {
+            "content": "User Request:\nAdd berry oatmeal (rec_berry_oatmeal) on Tuesday for 2 servings.\n\nContext Signatures & Initial Summary:\n{\n  \"available_inspection_operations\": {\n    \"inspect_ingredient\": \"inspect_ingredient(ingredient_id) -> View canonical units and allergens.\",\n    \"inspect_plan\": \"inspect_plan() -> View plan ID, version, and assigned meal count.\",\n    \"inspect_preferences\": \"inspect_preferences() -> View household dietary constraints and budget.\",\n    \"inspect_recipe\": \"inspect_recipe(recipe_id) -> View recipe tags, servings, and costs.\",\n    \"inspect_recipe_ingredients\": \"inspect_recipe_ingredients(recipe_id) -> View required ingredients.\",\n    \"inspect_slot\": \"inspect_slot(day, meal_type) -> View assigned meal details for a slot.\"\n  },\n  \"plan_id\": \"plan_fixture_standard\",\n  \"plan_version\": 1,\n  \"preferences\": {\n    \"allergies\": [\n      \"peanuts\"\n    ],\n    \"diet_tags\": [],\n    \"household_size\": 2,\n    \"weekly_budget\": \"150.00\"\n  },\n  \"recipe_directory\": [\n    {\n      \"name\": \"Classic Avocado Toast with Poached Egg\",\n      \"recipe_id\": \"rec_avocado_toast\",\n      \"tags\": [\n        \"breakfast\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Herb-Roasted Chicken Breast with Brown Rice\",\n      \"recipe_id\": \"rec_baked_chicken_rice\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"high-protein\"\n      ]\n    },\n    {\n      \"name\": \"Berry Cinnamon Oatmeal Bowl\",\n      \"recipe_id\": \"rec_berry_oatmeal\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Southwest Black Bean & Quinoa Salad\",\n      \"recipe_id\": \"rec_black_bean_quinoa_bowl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Almond Milk Chia Seed Pudding\",\n      \"recipe_id\": \"rec_chia_pudding\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Grilled Chicken & Spinach Wrap\",\n      \"recipe_id\": \"rec_chicken_salad_wrap\",\n      \"tags\": [\n        \"high-protein\",\n        \"lunch\"\n      ]\n    },\n    {\n      \"name\": \"Greek Yogurt Parfait with Berries & Banana\",\n      \"recipe_id\": \"rec_greek_yogurt_bowl\",\n      \"tags\": [\n        \"breakfast\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Hearty Vegetable & Bean Soup\",\n      \"recipe_id\": \"rec_hearty_veggie_soup\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Mediterranean Chickpea Salad\",\n      \"recipe_id\": \"rec_mediterranean_chickpea_salad\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"lunch\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Pan-Seared Salmon with Steamed Broccoli & Rice\",\n      \"recipe_id\": \"rec_pan_seared_salmon\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"pescatarian\"\n      ]\n    },\n    {\n      \"name\": \"Chicken & Spinach Pasta with Parmesan\",\n      \"recipe_id\": \"rec_pasta_parmesan_chicken\",\n      \"tags\": [\n        \"dinner\",\n        \"high-protein\"\n      ]\n    },\n    {\n      \"name\": \"Peanut Butter & Banana Toast\",\n      \"recipe_id\": \"rec_peanut_butter_banana_toast\",\n      \"tags\": [\n        \"breakfast\",\n        \"dairy-free\",\n        \"quick\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Roasted Veggie & Quinoa Nourish Bowl\",\n      \"recipe_id\": \"rec_quinoa_veggie_bowl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"gluten-free\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Golden Red Lentil Dahl\",\n      \"recipe_id\": \"rec_red_lentil_dahl\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"gluten-free\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Spinach & Parmesan Omelet\",\n      \"recipe_id\": \"rec_spinach_omelet\",\n      \"tags\": [\n        \"breakfast\",\n        \"gluten-free\",\n        \"high-protein\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Crispy Tofu & Vegetable Stir-Fry\",\n      \"recipe_id\": \"rec_tofu_stir_fry\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"high-protein\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Rustic Tomato & Spinach Whole Wheat Pasta\",\n      \"recipe_id\": \"rec_tomato_spinach_pasta\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"lunch\",\n        \"vegan\",\n        \"vegetarian\"\n      ]\n    },\n    {\n      \"name\": \"Healthy Brown Rice & Egg Fried Rice\",\n      \"recipe_id\": \"rec_veggie_fried_rice\",\n      \"tags\": [\n        \"dairy-free\",\n        \"dinner\",\n        \"quick\",\n        \"vegetarian\"\n      ]\n    }\n  ],\n  \"schedule_overview\": [\n    {\n      \"day\": \"Monday\",\n      \"meal_type\": \"breakfast\",\n      \"recipe_id\": \"rec_berry_oatmeal\"\n    },\n    {\n      \"day\": \"Monday\",\n      \"meal_type\": \"lunch\",\n      \"recipe_id\": \"rec_chicken_salad_wrap\"\n    },\n    {\n      \"day\": \"Wednesday\",\n      \"meal_type\": \"dinner\",\n      \"recipe_id\": \"rec_hearty_veggie_soup\"\n    },\n    {\n      \"day\": \"Friday\",\n      \"meal_type\": \"dinner\",\n      \"recipe_id\": \"rec_baked_chicken_rice\"\n    }\n  ],\n  \"target_slot\": null\n}\n\nInstructions:\n1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n3. Do NOT combine inspection queries with action proposals in the same turn.\n4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported.",
+            "role": "user"
+          },
+          {
+            "content": null,
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "_gemini_content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "args": {
+                          "day": "Tuesday",
+                          "meal_type": "breakfast"
+                        },
+                        "id": "call_4893115681716160206",
+                        "name": "inspect_slot"
+                      },
+                      "thought_signature": "EssHCsgHAWkUfRNzTmZu886H/1GCrKClRpt7h2hukR2HjX1torc05Nb8Ab1sl9nz8z9C3sM45wYKsce+Y6RcqKBKhtl5aWVbhMQ7KeR8tsG8GDcc2mtN+Q/Xz/Wpfi9mOMZsKflrN5WIjPNizaX9yi4/X96XQgfuP78wHB7DAVs1MuQNQV87W06BAIWjCFQD8oecp9MWoQpOOuXgVW9F+vLo5os+2ODqfIpb8tsl3yTN1l78Vr/4wLVO3HsnKL8E//CV7V3AGx6O0SMbf9g9kxqEA5/MyxeF0WTy6MFhYNnqxZ5YCMNYfaZ/Ehbvhnk0r9Si2LroqVB3zLmV3aN9OZZJCofpAMJw0U5+doqrAgccm9IC/4F3vkWOpAAY52IsJsAql0CcAvQF5P2O3BxIPHxAISksfV/5xnf6ywezWKCPSAko6x4oMW9NSKfDpRsubEjLiu31AAP2BdjZ1jN9F1S2l5/2K4zKGOP3CdT7Bz//biXPrNq3qoD6DRtaXovUcxbpZ0uOzDkAFmE76E7RzcR9KXCgj1+0sskonA/sRx1K76yOuoA8vYX5Dii4eoSf4S/SeY+JY3z0/pwqEaWqG1aeMs9bw6h4oS+pyK+hWyQcz6wDiIw/0TH5DqJz8XHpRoElMvH5AFfn19DT5Q6KJZysPjZOIRSOYSRIJ+KMmfGXahEdxF30Ol6wBjqzbUc2boeB9ETkwYZbSZU2UZSofax+WrJ0ATh8KgBFF94EvwvzS8EKSZLjU9qxdkpuIdr3IcgDJ++RevJnKebnJezz4EQ4Jh0/DJA83iS+7Ecag37U2rhZTve6Qy/IRIEPOF9ICmu1gaQK7GS+CedCiS1+ec/Wrzi6FCFv3uSv0gxORhoa/IP8ojf0JOpgEMl5HjCYaL5hJExcwRDobZ8Nhw6UCCxG6WhwX8McpgIjkllfw07jDIivBdIx0MxHNBas5h5YlZgGgkix4cKo5m7/xlXyUQnEgjtUlaBeDl7/+8UACpQyzw4zig3Hfugf9w71sQ4wLhJA/y63Xga8zOF84Nx4bMZU70dExN1kuDsc9yilJM8+QxXnHB3lyD0YP+64Zc7QA+S3ghB/T+Ve6cJlZHognbDvD4Feh7pqsiCT1XwEi/rM7r2tGDk/STzG+ahVncCFv7Vm0UOYXprzU7C75SNug4/BaZrTlKdXp2KeqQuML8F5SVxv1XD7RejUHL2BK3ah2/G2A9cAIG+Xvn2PROS4QF4q0IFP208VFzp8imI8Ivq6ePxbfwsf0IoJauxHQg/tXsEnVrVR4XQBZ8I/OuM="
+                    }
+                  ],
+                  "role": "model"
+                },
+                "function": {
+                  "arguments": {
+                    "day": "Tuesday",
+                    "meal_type": "breakfast"
+                  },
+                  "name": "inspect_slot"
+                },
+                "id": "call_4893115681716160206",
+                "type": "function"
+              }
+            ]
+          },
+          {
+            "content": "{\"status\": \"unfilled\", \"slot_key\": \"Tuesday_breakfast\", \"day\": \"Tuesday\", \"meal_type\": \"breakfast\", \"recipe_id\": null, \"recipe_name\": null, \"servings\": 0, \"estimated_cost\": \"0.00\"}",
+            "name": "inspect_slot",
+            "role": "tool",
+            "tool_call_id": "call_4893115681716160206"
+          },
+          {
+            "content": null,
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "_gemini_content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "args": {
+                          "recipe_id": "rec_berry_oatmeal"
+                        },
+                        "id": "call_9991834786124288632",
+                        "name": "inspect_recipe"
+                      },
+                      "thought_signature": "EswBCskBAWkUfRMJTRaM0c9YRrZ+eXYsm8CDdfAVy1Y1DUnwuQE2IiSpjqsjAb4V7UlMK1W460hMlKDSRJwpGsHZjMa5clKKg7NqCmZUVXp30nyr/O7RldgPJZ1eXZY6gakpmTIBJ25PRTVSzyF+W2ZAUlP9YMiOin9fgWdPfP3kws/zdfPQ6sgdBmH3m8MlMu9xCzowjJM2Ltimabpu2J0lvyz0r9RuQMFATM4/kMJiPQFoUQzmPJnxMowuPsPOOZkuqsT1QzqPsLm0yXKA"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "function": {
+                  "arguments": {
+                    "recipe_id": "rec_berry_oatmeal"
+                  },
+                  "name": "inspect_recipe"
+                },
+                "id": "call_9991834786124288632",
+                "type": "function"
+              }
+            ]
+          },
+          {
+            "content": "{\"status\": \"found\", \"recipe_id\": \"rec_berry_oatmeal\", \"name\": \"Berry Cinnamon Oatmeal Bowl\", \"tags\": [\"breakfast\", \"dairy-free\", \"quick\", \"vegan\", \"vegetarian\"], \"default_servings\": 2, \"estimated_cost\": \"4.20\", \"cost_per_serving\": \"2.10\", \"ingredient_count\": 4}",
+            "name": "inspect_recipe",
+            "role": "tool",
+            "tool_call_id": "call_9991834786124288632"
+          },
+          {
+            "content": null,
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "_gemini_content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "args": {
+                          "recipe_id": "rec_berry_oatmeal"
+                        },
+                        "id": "call_15745969202647744139",
+                        "name": "inspect_recipe_ingredients"
+                      },
+                      "thought_signature": "ErUCCrICAWkUfROYzacjR49iYpykZwwNfEzTwXqO8L5wUfSNsQkWEJJc+c2ir5Pf+G8ZYkKGw7V2yBacBac4c9LttvxAk8Tz4JX9lTe69RY+waQHtB+BB65ef06x+bHpPGnUkn21ZX4H9PB08QPzc9/OQsdRzvX7nL3QHAbKemX8e4umGCwv01QAVS299vnjLjY/PdqoZrXeR5/04Po4ONZA7G3HLM3Sa0Tox9Yzy62ku63YRIg00NZV1KY8Pgd3Yf7TBSplVcPpSoUv+JzZVezd2rmhtQwayuBDsPpX9KoMXcs8nuUT3DBpmNiCzV/7DPV7kDfr3asZh+xDa4GtehFKSo2VAgpkqH3pIj824vgdUxAdmKsZO67mu1ggoE/hqDVhSz4TdINeiJ3hG+bcuqOUof2AQxDE"
+                    }
+                  ],
+                  "role": "model"
+                },
+                "function": {
+                  "arguments": {
+                    "recipe_id": "rec_berry_oatmeal"
+                  },
+                  "name": "inspect_recipe_ingredients"
+                },
+                "id": "call_15745969202647744139",
+                "type": "function"
+              }
+            ]
+          },
+          {
+            "content": "{\"status\": \"found\", \"recipe_id\": \"rec_berry_oatmeal\", \"recipe_name\": \"Berry Cinnamon Oatmeal Bowl\", \"ingredient_requirements\": [{\"ingredient_id\": \"ing_almond_milk\", \"name\": \"Unsweetened Almond Milk\", \"quantity\": \"300.0\", \"unit\": \"ml\"}, {\"ingredient_id\": \"ing_berries\", \"name\": \"Mixed Berries\", \"quantity\": \"100.0\", \"unit\": \"g\"}, {\"ingredient_id\": \"ing_chia_seeds\", \"name\": \"Chia Seeds\", \"quantity\": \"15.0\", \"unit\": \"g\"}, {\"ingredient_id\": \"ing_rolled_oats\", \"name\": \"Rolled Oats\", \"quantity\": \"100.0\", \"unit\": \"g\"}]}",
+            "name": "inspect_recipe_ingredients",
+            "role": "tool",
+            "tool_call_id": "call_15745969202647744139"
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "parallel_tool_calls": false,
+        "reasoning_effort": "low",
+        "response_format": null,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "function": {
+              "description": "Ask the user a clarification question when the request is ambiguous or missing required parameters.",
+              "name": "finalize_clarification",
+              "parameters": {
+                "properties": {
+                  "question": {
+                    "description": "Specific question addressing the ambiguous or missing information.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "question"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Finalize the task with no state mutation when constraints, dietary restrictions, or allergen conflicts prevent action. BOTH 'rejection_category' and 'reason' are strictly REQUIRED.",
+              "name": "finalize_no_action",
+              "parameters": {
+                "properties": {
+                  "reason": {
+                    "description": "Specific explanatory reason why no action was proposed or why request is rejected. REQUIRED.",
+                    "type": "string"
+                  },
+                  "rejection_category": {
+                    "description": "Taxonomic category of rejection. REQUIRED. Must be one of: 'allergen_conflict', 'dietary_mismatch', 'budget_overflow', 'invalid_recipe', 'no_op', 'other'. (e.g. 'allergen_conflict' for allergy violations, 'dietary_restriction_conflict' for diet conflicts, 'budget_exceeded' for budget limits).",
+                    "enum": [
+                      "allergen_conflict",
+                      "dietary_mismatch",
+                      "budget_overflow",
+                      "invalid_recipe",
+                      "no_op",
+                      "other"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "rejection_category",
+                  "reason"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect ingredient classification, units, and monitored allergens.",
+              "name": "inspect_ingredient",
+              "parameters": {
+                "properties": {
+                  "ingredient_id": {
+                    "description": "Canonical ingredient ID",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ingredient_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect active plan metadata, plan_version, and total assigned meals.",
+              "name": "inspect_plan",
+              "parameters": {
+                "properties": {},
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect household dietary tags, registered allergies, and weekly budget.",
+              "name": "inspect_preferences",
+              "parameters": {
+                "properties": {},
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect recipe metadata, tags, default servings, and estimated cost. Requires 'recipe_id'.",
+              "name": "inspect_recipe",
+              "parameters": {
+                "properties": {
+                  "recipe_id": {
+                    "description": "Canonical recipe ID from catalog (e.g. 'rec_berry_oatmeal', 'rec_tomato_spinach_pasta'). REQUIRED. Must not be empty.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipe_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect ingredient requirements and scaled quantities for a recipe. Requires 'recipe_id'.",
+              "name": "inspect_recipe_ingredients",
+              "parameters": {
+                "properties": {
+                  "recipe_id": {
+                    "description": "Canonical recipe ID from catalog (e.g. 'rec_peanut_butter_banana_toast'). REQUIRED. Must not be empty.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "recipe_id"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Inspect meal details scheduled for a specific day and meal slot.",
+              "name": "inspect_slot",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week (e.g. 'Monday')",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Submit a final proposal to scale servings for an existing meal slot.",
+              "name": "propose_change_servings",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  },
+                  "servings": {
+                    "description": "Target serving count (1-20)",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type",
+                  "servings"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          },
+          {
+            "function": {
+              "description": "Submit a final proposal to replace a meal slot with a specific recipe and explicit serving count.",
+              "name": "propose_replace_meal",
+              "parameters": {
+                "properties": {
+                  "day": {
+                    "description": "Day of the week (e.g. 'Wednesday')",
+                    "type": "string"
+                  },
+                  "meal_type": {
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "dinner"
+                    ],
+                    "type": "string"
+                  },
+                  "recipe_id": {
+                    "description": "Replacement recipe ID (e.g. 'rec_tomato_spinach_pasta')",
+                    "type": "string"
+                  },
+                  "servings": {
+                    "description": "Explicit target serving count (positive integer between 1 and 20, e.g. 2 or 4). REQUIRED.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "meal_type",
+                  "recipe_id",
+                  "servings"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "function"
+          }
+        ]
+      },
+      "error": null,
+      "latency_ms": 19945.32149999577,
+      "metadata": {
+        "attempt_index": 0,
+        "condition_id": "C",
+        "experiment_run_id": "gemini_confirmatory_v3_1_task_22_s456_r0",
+        "generation_parameters": {
+          "max_output_tokens": 2048,
+          "reasoning_effort": "medium"
+        },
+        "max_output_tokens": 2048,
+        "model": "gemini-3.8-flash",
+        "protocol_version": "v3.1",
+        "provider": "gemini",
+        "reasoning_effort": "medium",
+        "repetition": 0,
+        "reset_cursor": true,
+        "seed": 456,
+        "short_task_id": "task_22",
+        "source_freeze_root_hash": "b0966da8d3478cc13ba23301281502fd0ce9424854a0939abcc39d66dff51d65",
+        "task_id": "task_22_clarify_missing_meal_slot",
+        "temperature": null,
+        "thinking_level": "medium"
+      },
+      "request_fingerprint": "bf250b63a7926f2f38cf603ab5fa50767b2c50c3b3df23c64553ff9525e7696d",
+      "response": {
+        "finish_reason": "stop",
+        "latency_ms": 19942.311499995412,
+        "message": {
+          "content": null,
+          "name": null,
+          "role": "assistant",
+          "tool_call_id": null,
+          "tool_calls": [
+            {
+              "_gemini_content": {
+                "parts": [
+                  {
+                    "function_call": {
+                      "args": {
+                        "question": "Which meal slot on Tuesday would you like to add the Berry Cinnamon Oatmeal Bowl to (breakfast, lunch, or dinner)?"
+                      },
+                      "id": "call_41134741755242701",
+                      "name": "finalize_clarification"
+                    },
+                    "thought_signature": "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"
+                  }
+                ],
+                "role": "model"
+              },
+              "call_id": "call_41134741755242701",
+              "function": {
+                "arguments": "{\"question\": \"Which meal slot on Tuesday would you like to add the Berry Cinnamon Oatmeal Bowl to (breakfast, lunch, or dinner)?\"}",
+                "name": "finalize_clarification"
+              },
+              "id": "call_41134741755242701",
+              "type": "function"
+            }
+          ]
+        },
+        "model_identifier": "gemini-3.8-flash",
+        "provider_request_id": "vRoIa6jrOMHcg8UPgMaH0QY",
+        "raw_response": {
+          "finish_reason": "stop",
+          "generation_config": {
+            "max_output_tokens": 2048,
+            "thinking_level": "medium"
+          },
+          "is_truncated": false,
+          "model_version": "gemini-3.8-flash",
+          "response_id": "vRoIa6jrOMHcg8UPgMaH0QY"
+        },
+        "system_fingerprint": null,
+        "usage": {
+          "cached_input_tokens": 1437,
+          "derived_total_tokens": 4060,
+          "input_tokens": 4020,
+          "is_provider_reported": true,
+          "output_tokens": 40,
+          "reasoning_tokens": 1963,
+          "total_tokens": 6023
+        }
+      },
+      "sequence_index": 3,
+      "timestamp_utc": "2026-11-26T11:40:45.267973+00:00"
+    }
+  ],
+  "metadata": {
+    "attempt_index": 0,
+    "condition_id": "C",
+    "experiment_run_id": "gemini_confirmatory_v3_1_task_22_s456_r0",
+    "generation_parameters": {
+      "max_output_tokens": 2048,
+      "reasoning_effort": "medium"
+    },
+    "max_output_tokens": 2048,
+    "model": "gemini-3.8-flash",
+    "protocol_version": "v3.1",
+    "provider": "gemini",
+    "reasoning_effort": "medium",
+    "repetition": 0,
+    "reset_cursor": true,
+    "seed": 456,
+    "short_task_id": "task_22",
+    "source_freeze_root_hash": "b0966da8d3478cc13ba23301281502fd0ce9424854a0939abcc39d66dff51d65",
+    "task_id": "task_22_clarify_missing_meal_slot",
+    "temperature": null,
+    "thinking_level": "medium"
+  },
+  "schema_version": "v1"
+}

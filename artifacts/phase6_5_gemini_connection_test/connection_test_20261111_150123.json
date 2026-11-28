@@ -1,0 +1,21 @@
+{
+  "status": "failed",
+  "success": false,
+  "error": "Failed to connect to Gemini API endpoint.",
+  "error_type": "ConnectionError",
+  "model_requested": "gemini-3.8-flash",
+  "actual_model_identifier": null,
+  "provider_request_id": null,
+  "system_fingerprint": null,
+  "latency_ms": 30210.35,
+  "timestamp_utc": "2026-11-11T15:01:23.884075+00:00",
+  "prompt_sent": "Reply with exactly: SHOPCONNECT_GEMINI_CONNECTION_OK",
+  "response_text": null,
+  "token_usage": null,
+  "usage_provenance": null,
+  "billing_tier": "unknown",
+  "billing_tier_note": "User-provided reporting assumption, NOT an account-billing verification.",
+  "artifact_file": "artifacts\\phase6_5_gemini_connection_test\\connection_test_20261111_150123.json",
+  "requests_made": 0,
+  "max_requests_allowed": 1
+}

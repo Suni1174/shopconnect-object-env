@@ -1,0 +1,25 @@
+{
+  "run_id": "groq_dry_run_20261117_135356",
+  "created_at_utc": "2026-11-17T13:53:56.825882+00:00",
+  "status": "completed",
+  "pilot_model": "mock-qwen-3.8-27b",
+  "conditions": [
+    "B",
+    "C"
+  ],
+  "task_ids": [
+    "task_01_commit_replace_wed_dinner",
+    "task_14_reject_allergen_peanut_toast",
+    "task_22_clarify_missing_meal_slot"
+  ],
+  "planned_runs": 6,
+  "completed_runs": 6,
+  "max_requests_ceiling": 28,
+  "global_request_ceiling": 28,
+  "protocol_version": "v2",
+  "incomplete_reason": null,
+  "telemetry_complete": true,
+  "telemetry_write_errors": 0,
+  "finished_at_utc": "2026-11-17T13:53:58.653057+00:00",
+  "total_provider_requests": 6
+}

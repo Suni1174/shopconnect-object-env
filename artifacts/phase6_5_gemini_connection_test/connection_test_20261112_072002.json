@@ -1,0 +1,21 @@
+{
+  "status": "failed",
+  "success": false,
+  "error": "Gemini API server error (HTTP 503): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "error_type": "ProviderError",
+  "model_requested": "gemini-3.8-flash",
+  "actual_model_identifier": null,
+  "provider_request_id": null,
+  "system_fingerprint": null,
+  "latency_ms": 28688.06,
+  "timestamp_utc": "2026-11-12T07:20:02.090682+00:00",
+  "prompt_sent": "Reply with exactly: SHOPCONNECT_GEMINI_CONNECTION_OK",
+  "response_text": null,
+  "token_usage": null,
+  "usage_provenance": null,
+  "billing_tier": "unknown",
+  "billing_tier_note": "User-provided reporting assumption, NOT an account-billing verification.",
+  "artifact_file": "artifacts\\phase6_5_gemini_connection_test\\connection_test_20261112_072002.json",
+  "requests_made": 0,
+  "max_requests_allowed": 1
+}

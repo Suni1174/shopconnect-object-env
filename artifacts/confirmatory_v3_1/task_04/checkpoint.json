@@ -1,0 +1,3089 @@
+{
+  "task_id": "task_04_commit_replace_mon_lunch_salad",
+  "short_task_id": "task_04",
+  "mode": "live",
+  "model": "gemini-3.8-flash",
+  "protocol_version": "v3.1",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    101112
+  ],
+  "blocks": {
+    "42": {
+      "seed": 42,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 2,
+      "wall_time_seconds": 40.61289669999678,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_42/cassette_task_04_A_s42_r0_att0.json",
+              "file_sha256": "8bde5b83614969746191dcfd8f6bfa2ae101d27194351691399eb3450a57b668",
+              "file_size_bytes": 45938,
+              "cassette_hash": "2a701151014959054cb63cab0e447b38a8d58d54d193d81926635a31f7291b1e",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att0",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": false,
+                "trial_wall_latency_ms": 8590.661900001578,
+                "per_call_latencies_ms": [
+                  8590.661900001578
+                ],
+                "prompt_tokens": null,
+                "candidate_tokens": null,
+                "thinking_tokens": null,
+                "cached_input_tokens": null,
+                "uncached_input_tokens": null,
+                "total_reported_tokens": null,
+                "estimated_cost_usd": null,
+                "task_success": false,
+                "actual_outcome": "ERROR",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_42/cassette_task_04_B_s42_r0_att0.json",
+              "file_sha256": "4ad747574b133ada585d2bce3185246111fa65120556b92dcd20c981fddc5ac4",
+              "file_size_bytes": 51044,
+              "cassette_hash": "97759c1dd7c3fca696d6a85ffe75d980f93c7028fc6f60eb1b29456c5ac35856",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att0",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6967.540600002394,
+                "per_call_latencies_ms": [
+                  3743.1432000012137,
+                  3224.3974000011804
+                ],
+                "prompt_tokens": 7083,
+                "candidate_tokens": 104,
+                "thinking_tokens": 172,
+                "cached_input_tokens": 1474,
+                "uncached_input_tokens": 5609,
+                "total_reported_tokens": 7359,
+                "estimated_cost_usd": 0.0053523,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_1059043601809193705",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_1059043601809192864",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"day\": \"Monday\", \"meal_type\": \"lunch\", \"servings\": 2}",
+                    "call_id": "call_7078734429681621896",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_42/cassette_task_04_C_s42_r0_att0.json",
+              "file_sha256": "b806218372b3c70d0e82c504243d241d444ca0924322855c26a553aa09ec9f06",
+              "file_size_bytes": 48943,
+              "cassette_hash": "f45027c61c44d118f4416f27e292a631843ba7db527e62cb0f84fbb99e421d98",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att0",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4675.177799988887,
+                "per_call_latencies_ms": [
+                  2264.230899992981,
+                  2410.9468999959063
+                ],
+                "prompt_tokens": 7003,
+                "candidate_tokens": 105,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 1438,
+                "uncached_input_tokens": 5565,
+                "total_reported_tokens": 7108,
+                "estimated_cost_usd": 0.00467535,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_6747954272601113128",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_6747954272601114323",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Monday\", \"servings\": 2, \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_10668786650624801935",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        },
+        {
+          "attempt_index": 1,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 1,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_42/cassette_task_04_A_s42_r0_att1.json",
+              "file_sha256": "778195199756c7a36443048da74112b37e824ef7b479ea89d986db1b8e045ccd",
+              "file_size_bytes": 50322,
+              "cassette_hash": "0922dacf28a6d39cccd720a348eab31a2ed62703eb46c5ac2ed1f16986bd3497",
+              "metrics": {
+                "trial_id": "task_01_A_s42_att1",
+                "condition_id": "A",
+                "seed": 42,
+                "attempt_index": 1,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 9772.974699997576,
+                "per_call_latencies_ms": [
+                  9772.974699997576
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1126,
+                "thinking_tokens": 182,
+                "cached_input_tokens": 0,
+                "uncached_input_tokens": 12388,
+                "total_reported_tokens": 13696,
+                "estimated_cost_usd": 0.014196,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 1,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_42/cassette_task_04_B_s42_r0_att1.json",
+              "file_sha256": "4960b089b5ae6faf797dde9a3a196d1f1d6fa586fa252eaee08e97a705046f3e",
+              "file_size_bytes": 48725,
+              "cassette_hash": "3c908ea52b8533e10838296b739044246dd6f8d61ffd722b5300d3a10dc7f110",
+              "metrics": {
+                "trial_id": "task_01_B_s42_att1",
+                "condition_id": "B",
+                "seed": 42,
+                "attempt_index": 1,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5161.147700011497,
+                "per_call_latencies_ms": [
+                  2864.1555000067456,
+                  2296.992200004752
+                ],
+                "prompt_tokens": 6983,
+                "candidate_tokens": 104,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2675,
+                "uncached_input_tokens": 4308,
+                "total_reported_tokens": 7087,
+                "estimated_cost_usd": 0.003821625,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_11719685160515665817",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_11719685160515661932",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"servings\": 2, \"day\": \"Monday\"}",
+                    "call_id": "call_1604094516638779693",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 1,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_42/cassette_task_04_C_s42_r0_att1.json",
+              "file_sha256": "62ef51656f4238d8f3ddd28931c93128d88a932aeffd47bb136fcfae2cf15473",
+              "file_size_bytes": 48959,
+              "cassette_hash": "0c68b5257489bb5ba4eff2182a82b59ab8744aaa03fdd462012844cf76cfa457",
+              "metrics": {
+                "trial_id": "task_01_C_s42_att1",
+                "condition_id": "C",
+                "seed": 42,
+                "attempt_index": 1,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5299.241600005189,
+                "per_call_latencies_ms": [
+                  3010.7362999988254,
+                  2288.5053000063635
+                ],
+                "prompt_tokens": 7003,
+                "candidate_tokens": 105,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2758,
+                "uncached_input_tokens": 4245,
+                "total_reported_tokens": 7108,
+                "estimated_cost_usd": 0.00378435,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_17391663334815071511",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_17391663334815068498",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"meal_type\": \"lunch\", \"servings\": 2, \"day\": \"Monday\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_6964340623739944486",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 1,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 1,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_42/cassette_task_04_A_s42_r0_att1.json",
+          "file_sha256": "778195199756c7a36443048da74112b37e824ef7b479ea89d986db1b8e045ccd",
+          "file_size_bytes": 50322,
+          "cassette_hash": "0922dacf28a6d39cccd720a348eab31a2ed62703eb46c5ac2ed1f16986bd3497",
+          "metrics": {
+            "trial_id": "task_01_A_s42_att1",
+            "condition_id": "A",
+            "seed": 42,
+            "attempt_index": 1,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 9772.974699997576,
+            "per_call_latencies_ms": [
+              9772.974699997576
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1126,
+            "thinking_tokens": 182,
+            "cached_input_tokens": 0,
+            "uncached_input_tokens": 12388,
+            "total_reported_tokens": 13696,
+            "estimated_cost_usd": 0.014196,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 1,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_42/cassette_task_04_B_s42_r0_att1.json",
+          "file_sha256": "4960b089b5ae6faf797dde9a3a196d1f1d6fa586fa252eaee08e97a705046f3e",
+          "file_size_bytes": 48725,
+          "cassette_hash": "3c908ea52b8533e10838296b739044246dd6f8d61ffd722b5300d3a10dc7f110",
+          "metrics": {
+            "trial_id": "task_01_B_s42_att1",
+            "condition_id": "B",
+            "seed": 42,
+            "attempt_index": 1,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5161.147700011497,
+            "per_call_latencies_ms": [
+              2864.1555000067456,
+              2296.992200004752
+            ],
+            "prompt_tokens": 6983,
+            "candidate_tokens": 104,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2675,
+            "uncached_input_tokens": 4308,
+            "total_reported_tokens": 7087,
+            "estimated_cost_usd": 0.003821625,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_11719685160515665817",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_11719685160515661932",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"servings\": 2, \"day\": \"Monday\"}",
+                "call_id": "call_1604094516638779693",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 1,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_42/cassette_task_04_C_s42_r0_att1.json",
+          "file_sha256": "62ef51656f4238d8f3ddd28931c93128d88a932aeffd47bb136fcfae2cf15473",
+          "file_size_bytes": 48959,
+          "cassette_hash": "0c68b5257489bb5ba4eff2182a82b59ab8744aaa03fdd462012844cf76cfa457",
+          "metrics": {
+            "trial_id": "task_01_C_s42_att1",
+            "condition_id": "C",
+            "seed": 42,
+            "attempt_index": 1,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5299.241600005189,
+            "per_call_latencies_ms": [
+              3010.7362999988254,
+              2288.5053000063635
+            ],
+            "prompt_tokens": 7003,
+            "candidate_tokens": 105,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2758,
+            "uncached_input_tokens": 4245,
+            "total_reported_tokens": 7108,
+            "estimated_cost_usd": 0.00378435,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_17391663334815071511",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_17391663334815068498",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"meal_type\": \"lunch\", \"servings\": 2, \"day\": \"Monday\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_6964340623739944486",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "123": {
+      "seed": 123,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 21.980864800003474,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_123/cassette_task_04_A_s123_r0_att0.json",
+              "file_sha256": "c4f2180b88a362050fbecfce31268736a1be5741eba23f2a1231bf432a6abd1e",
+              "file_size_bytes": 50317,
+              "cassette_hash": "046a873034d693fef93b469450f7fbda6e3f18d11374b19bceb9715a889155b9",
+              "metrics": {
+                "trial_id": "task_01_A_s123_att0",
+                "condition_id": "A",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10669.263199990382,
+                "per_call_latencies_ms": [
+                  10669.263199990382
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1126,
+                "thinking_tokens": 370,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13884,
+                "estimated_cost_usd": 0.00792285,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_123/cassette_task_04_B_s123_r0_att0.json",
+              "file_sha256": "1d95b74f029e7d811aacd46ca4e12e0c00865578aa84c9b4f981c0f98d565c18",
+              "file_size_bytes": 44576,
+              "cassette_hash": "bf16fe40112c438a824ce769319963a956c1abf660d2fe3e87608b8b4e7cf89c",
+              "metrics": {
+                "trial_id": "task_01_B_s123_att0",
+                "condition_id": "B",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5017.499099994893,
+                "per_call_latencies_ms": [
+                  2786.6117999947164,
+                  2230.8873000001768
+                ],
+                "prompt_tokens": 6847,
+                "candidate_tokens": 75,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2677,
+                "uncached_input_tokens": 4170,
+                "total_reported_tokens": 6922,
+                "estimated_cost_usd": 0.003609525,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_11211026640103152059",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 2, \"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"day\": \"Monday\"}",
+                    "call_id": "call_16451590054883903623",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_123/cassette_task_04_C_s123_r0_att0.json",
+              "file_sha256": "c16b27a6fc1a19c21314d40637bb764ed4577cdb721f6f5cfc2cb05ddd1d6630",
+              "file_size_bytes": 48967,
+              "cassette_hash": "7057b3194bea9a50424456805bfccc7284342c885e9303be99debd2a38826650",
+              "metrics": {
+                "trial_id": "task_01_C_s123_att0",
+                "condition_id": "C",
+                "seed": 123,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6224.045900002238,
+                "per_call_latencies_ms": [
+                  3263.6313999973936,
+                  2960.4145000048447
+                ],
+                "prompt_tokens": 7003,
+                "candidate_tokens": 105,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2758,
+                "uncached_input_tokens": 4245,
+                "total_reported_tokens": 7108,
+                "estimated_cost_usd": 0.00378435,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_18140688552279210477",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_18140688552279208540",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"servings\": 2, \"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_18423194010619688814",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_123/cassette_task_04_A_s123_r0_att0.json",
+          "file_sha256": "c4f2180b88a362050fbecfce31268736a1be5741eba23f2a1231bf432a6abd1e",
+          "file_size_bytes": 50317,
+          "cassette_hash": "046a873034d693fef93b469450f7fbda6e3f18d11374b19bceb9715a889155b9",
+          "metrics": {
+            "trial_id": "task_01_A_s123_att0",
+            "condition_id": "A",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10669.263199990382,
+            "per_call_latencies_ms": [
+              10669.263199990382
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1126,
+            "thinking_tokens": 370,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13884,
+            "estimated_cost_usd": 0.00792285,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_123/cassette_task_04_B_s123_r0_att0.json",
+          "file_sha256": "1d95b74f029e7d811aacd46ca4e12e0c00865578aa84c9b4f981c0f98d565c18",
+          "file_size_bytes": 44576,
+          "cassette_hash": "bf16fe40112c438a824ce769319963a956c1abf660d2fe3e87608b8b4e7cf89c",
+          "metrics": {
+            "trial_id": "task_01_B_s123_att0",
+            "condition_id": "B",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5017.499099994893,
+            "per_call_latencies_ms": [
+              2786.6117999947164,
+              2230.8873000001768
+            ],
+            "prompt_tokens": 6847,
+            "candidate_tokens": 75,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2677,
+            "uncached_input_tokens": 4170,
+            "total_reported_tokens": 6922,
+            "estimated_cost_usd": 0.003609525,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_11211026640103152059",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 2, \"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"day\": \"Monday\"}",
+                "call_id": "call_16451590054883903623",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_123/cassette_task_04_C_s123_r0_att0.json",
+          "file_sha256": "c16b27a6fc1a19c21314d40637bb764ed4577cdb721f6f5cfc2cb05ddd1d6630",
+          "file_size_bytes": 48967,
+          "cassette_hash": "7057b3194bea9a50424456805bfccc7284342c885e9303be99debd2a38826650",
+          "metrics": {
+            "trial_id": "task_01_C_s123_att0",
+            "condition_id": "C",
+            "seed": 123,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6224.045900002238,
+            "per_call_latencies_ms": [
+              3263.6313999973936,
+              2960.4145000048447
+            ],
+            "prompt_tokens": 7003,
+            "candidate_tokens": 105,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2758,
+            "uncached_input_tokens": 4245,
+            "total_reported_tokens": 7108,
+            "estimated_cost_usd": 0.00378435,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_18140688552279210477",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_18140688552279208540",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"servings\": 2, \"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_18423194010619688814",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "456": {
+      "seed": 456,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 20.42775800000527,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_456/cassette_task_04_A_s456_r0_att0.json",
+              "file_sha256": "837b379c633e540b1f427ea136c514a0ce193f727c2ced86534cabf03cd11f15",
+              "file_size_bytes": 50303,
+              "cassette_hash": "11e82b4e6e51ec7cb2594eb3aec7d489e6d61d07d083c21d9022107f04720e01",
+              "metrics": {
+                "trial_id": "task_01_A_s456_att0",
+                "condition_id": "A",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10284.709200001089,
+                "per_call_latencies_ms": [
+                  10284.709200001089
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1121,
+                "thinking_tokens": 287,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13796,
+                "estimated_cost_usd": 0.00759285,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_456/cassette_task_04_B_s456_r0_att0.json",
+              "file_sha256": "83b7f09e523b51a8d4ffd5d6b052b5ac1a314cdabec40c13b4917d23450c2188",
+              "file_size_bytes": 44565,
+              "cassette_hash": "9438fcf7759979f677ad835055e70a6b7b02e50b689db7254592d6a476316e1c",
+              "metrics": {
+                "trial_id": "task_01_B_s456_att0",
+                "condition_id": "B",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 5267.884700006107,
+                "per_call_latencies_ms": [
+                  2631.864399998449,
+                  2636.020300007658
+                ],
+                "prompt_tokens": 6847,
+                "candidate_tokens": 75,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2677,
+                "uncached_input_tokens": 4170,
+                "total_reported_tokens": 6922,
+                "estimated_cost_usd": 0.003609525,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_2894730761645817861",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Monday\", \"servings\": 2, \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_1640918657424676783",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_456/cassette_task_04_C_s456_r0_att0.json",
+              "file_sha256": "6b4ef535cb18fbd68d68f3e12788e7e93d7c7cbe1fbc9a9ba5f166c82b5b376d",
+              "file_size_bytes": 54486,
+              "cassette_hash": "9025800bdf9d52eb9ac8a5c80ffbf0b9c69d67306dfb35cc1360573982b43917",
+              "metrics": {
+                "trial_id": "task_01_C_s456_att0",
+                "condition_id": "C",
+                "seed": 456,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 4799.635599993053,
+                "per_call_latencies_ms": [
+                  2506.0774000012316,
+                  2293.5581999918213
+                ],
+                "prompt_tokens": 7105,
+                "candidate_tokens": 129,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2756,
+                "uncached_input_tokens": 4349,
+                "total_reported_tokens": 7234,
+                "estimated_cost_usd": 0.0039522,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_3327678629132450033",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_3327678629132451270",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Monday\"}",
+                    "call_id": "call_3327678629132448411",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"servings\": 2, \"meal_type\": \"lunch\", \"day\": \"Monday\"}",
+                    "call_id": "call_922371143001219898",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_456/cassette_task_04_A_s456_r0_att0.json",
+          "file_sha256": "837b379c633e540b1f427ea136c514a0ce193f727c2ced86534cabf03cd11f15",
+          "file_size_bytes": 50303,
+          "cassette_hash": "11e82b4e6e51ec7cb2594eb3aec7d489e6d61d07d083c21d9022107f04720e01",
+          "metrics": {
+            "trial_id": "task_01_A_s456_att0",
+            "condition_id": "A",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10284.709200001089,
+            "per_call_latencies_ms": [
+              10284.709200001089
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1121,
+            "thinking_tokens": 287,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13796,
+            "estimated_cost_usd": 0.00759285,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_456/cassette_task_04_B_s456_r0_att0.json",
+          "file_sha256": "83b7f09e523b51a8d4ffd5d6b052b5ac1a314cdabec40c13b4917d23450c2188",
+          "file_size_bytes": 44565,
+          "cassette_hash": "9438fcf7759979f677ad835055e70a6b7b02e50b689db7254592d6a476316e1c",
+          "metrics": {
+            "trial_id": "task_01_B_s456_att0",
+            "condition_id": "B",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 5267.884700006107,
+            "per_call_latencies_ms": [
+              2631.864399998449,
+              2636.020300007658
+            ],
+            "prompt_tokens": 6847,
+            "candidate_tokens": 75,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2677,
+            "uncached_input_tokens": 4170,
+            "total_reported_tokens": 6922,
+            "estimated_cost_usd": 0.003609525,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_2894730761645817861",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Monday\", \"servings\": 2, \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_1640918657424676783",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_456/cassette_task_04_C_s456_r0_att0.json",
+          "file_sha256": "6b4ef535cb18fbd68d68f3e12788e7e93d7c7cbe1fbc9a9ba5f166c82b5b376d",
+          "file_size_bytes": 54486,
+          "cassette_hash": "9025800bdf9d52eb9ac8a5c80ffbf0b9c69d67306dfb35cc1360573982b43917",
+          "metrics": {
+            "trial_id": "task_01_C_s456_att0",
+            "condition_id": "C",
+            "seed": 456,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 4799.635599993053,
+            "per_call_latencies_ms": [
+              2506.0774000012316,
+              2293.5581999918213
+            ],
+            "prompt_tokens": 7105,
+            "candidate_tokens": 129,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2756,
+            "uncached_input_tokens": 4349,
+            "total_reported_tokens": 7234,
+            "estimated_cost_usd": 0.0039522,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_3327678629132450033",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_3327678629132451270",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Monday\"}",
+                "call_id": "call_3327678629132448411",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"servings\": 2, \"meal_type\": \"lunch\", \"day\": \"Monday\"}",
+                "call_id": "call_922371143001219898",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "789": {
+      "seed": 789,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 25.226532300002873,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_789/cassette_task_04_A_s789_r0_att0.json",
+              "file_sha256": "2c03307c54682f26e3c89a575b44ca923bec85c66014f7c7fd9ec8cfe0991912",
+              "file_size_bytes": 50316,
+              "cassette_hash": "c20a6549eaaabe69a066076edc367e950885bbb7316685e8e803d5737b69e799",
+              "metrics": {
+                "trial_id": "task_01_A_s789_att0",
+                "condition_id": "A",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 11064.51549999474,
+                "per_call_latencies_ms": [
+                  11064.51549999474
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1126,
+                "thinking_tokens": 185,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13699,
+                "estimated_cost_usd": 0.0072291,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_789/cassette_task_04_B_s789_r0_att0.json",
+              "file_sha256": "42fbb2a6a9b4b52a5c1ae588ff61ba2aec1712863d2ce2325d2aeafc5ac8bc63",
+              "file_size_bytes": 44572,
+              "cassette_hash": "961a98df621b8bc75820b568ed694fb866ab33589e20a74cff002dd5ab029181",
+              "metrics": {
+                "trial_id": "task_01_B_s789_att0",
+                "condition_id": "B",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 2,
+                "read_query_units": 1,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6508.450000008452,
+                "per_call_latencies_ms": [
+                  4588.091800003895,
+                  1920.3582000045571
+                ],
+                "prompt_tokens": 6847,
+                "candidate_tokens": 75,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2677,
+                "uncached_input_tokens": 4170,
+                "total_reported_tokens": 6922,
+                "estimated_cost_usd": 0.003609525,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_10542416233856084056",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"servings\": 2, \"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_1177719320853537519",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 2
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_789/cassette_task_04_C_s789_r0_att0.json",
+              "file_sha256": "648503d89904d5a323582b266bd71d7bf984da3e32177c2c5b37e79d5c0a196e",
+              "file_size_bytes": 54522,
+              "cassette_hash": "c4a9b2a36ebbcd9e55764e7a95b95237e2340e88ed27721ccbc70e8e5951f401",
+              "metrics": {
+                "trial_id": "task_01_C_s789_att0",
+                "condition_id": "C",
+                "seed": 789,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 7610.068000009051,
+                "per_call_latencies_ms": [
+                  2779.026000003796,
+                  4831.0420000052545
+                ],
+                "prompt_tokens": 7105,
+                "candidate_tokens": 129,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2756,
+                "uncached_input_tokens": 4349,
+                "total_reported_tokens": 7234,
+                "estimated_cost_usd": 0.0039522,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_11687469013872138603",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_11687469013872137138",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"day\": \"Monday\", \"meal_type\": \"lunch\"}",
+                    "call_id": "call_11687469013872139769",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"meal_type\": \"lunch\", \"servings\": 2, \"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"day\": \"Monday\"}",
+                    "call_id": "call_15686654153433993391",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_789/cassette_task_04_A_s789_r0_att0.json",
+          "file_sha256": "2c03307c54682f26e3c89a575b44ca923bec85c66014f7c7fd9ec8cfe0991912",
+          "file_size_bytes": 50316,
+          "cassette_hash": "c20a6549eaaabe69a066076edc367e950885bbb7316685e8e803d5737b69e799",
+          "metrics": {
+            "trial_id": "task_01_A_s789_att0",
+            "condition_id": "A",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 11064.51549999474,
+            "per_call_latencies_ms": [
+              11064.51549999474
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1126,
+            "thinking_tokens": 185,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13699,
+            "estimated_cost_usd": 0.0072291,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_789/cassette_task_04_B_s789_r0_att0.json",
+          "file_sha256": "42fbb2a6a9b4b52a5c1ae588ff61ba2aec1712863d2ce2325d2aeafc5ac8bc63",
+          "file_size_bytes": 44572,
+          "cassette_hash": "961a98df621b8bc75820b568ed694fb866ab33589e20a74cff002dd5ab029181",
+          "metrics": {
+            "trial_id": "task_01_B_s789_att0",
+            "condition_id": "B",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 2,
+            "read_query_units": 1,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6508.450000008452,
+            "per_call_latencies_ms": [
+              4588.091800003895,
+              1920.3582000045571
+            ],
+            "prompt_tokens": 6847,
+            "candidate_tokens": 75,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2677,
+            "uncached_input_tokens": 4170,
+            "total_reported_tokens": 6922,
+            "estimated_cost_usd": 0.003609525,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_10542416233856084056",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"servings\": 2, \"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_1177719320853537519",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 2
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_789/cassette_task_04_C_s789_r0_att0.json",
+          "file_sha256": "648503d89904d5a323582b266bd71d7bf984da3e32177c2c5b37e79d5c0a196e",
+          "file_size_bytes": 54522,
+          "cassette_hash": "c4a9b2a36ebbcd9e55764e7a95b95237e2340e88ed27721ccbc70e8e5951f401",
+          "metrics": {
+            "trial_id": "task_01_C_s789_att0",
+            "condition_id": "C",
+            "seed": 789,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 7610.068000009051,
+            "per_call_latencies_ms": [
+              2779.026000003796,
+              4831.0420000052545
+            ],
+            "prompt_tokens": 7105,
+            "candidate_tokens": 129,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2756,
+            "uncached_input_tokens": 4349,
+            "total_reported_tokens": 7234,
+            "estimated_cost_usd": 0.0039522,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_11687469013872138603",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_11687469013872137138",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"day\": \"Monday\", \"meal_type\": \"lunch\"}",
+                "call_id": "call_11687469013872139769",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"meal_type\": \"lunch\", \"servings\": 2, \"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"day\": \"Monday\"}",
+                "call_id": "call_15686654153433993391",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        }
+      }
+    },
+    "101112": {
+      "seed": 101112,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "wall_time_seconds": 23.011706400007824,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "conditions": {
+            "A": {
+              "condition": "A",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_101112/cassette_task_04_A_s101112_r0_att0.json",
+              "file_sha256": "61618b7837b05d3a2d0b4862df6503fa398408332018a3475d968db0bc44329f",
+              "file_size_bytes": 50315,
+              "cassette_hash": "4145ee1a1634ff46a6256129a36e26c6be920ae1e6cc5062dac5992fd1a42320",
+              "metrics": {
+                "trial_id": "task_01_A_s101112_att0",
+                "condition_id": "A",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 1,
+                "total_tool_calls": 0,
+                "read_query_units": 0,
+                "terminal_actions": 0,
+                "mutation_actions": 0,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 0,
+                "grouped_read_call_count": 0,
+                "batch_sizes": [],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 10531.905200012261,
+                "per_call_latencies_ms": [
+                  10531.905200012261
+                ],
+                "prompt_tokens": 12388,
+                "candidate_tokens": 1121,
+                "thinking_tokens": 209,
+                "cached_input_tokens": 10338,
+                "uncached_input_tokens": 2050,
+                "total_reported_tokens": 13718,
+                "estimated_cost_usd": 0.00730035,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [],
+                "turn_count": 1,
+                "tool_call_count": 0
+              }
+            },
+            "B": {
+              "condition": "B",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_101112/cassette_task_04_B_s101112_r0_att0.json",
+              "file_sha256": "ea918da673c529e57bc1526723802ecb36cdcb7487b4bd6713d037d4d57e90fe",
+              "file_size_bytes": 48750,
+              "cassette_hash": "082be7bf8667699c8747eb8a3d3588d876aa416ff9b06ee9098b27970d25aa43",
+              "metrics": {
+                "trial_id": "task_01_B_s101112_att0",
+                "condition_id": "B",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 3,
+                "read_query_units": 2,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 2,
+                "batch_sizes": [
+                  2
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6403.149300007499,
+                "per_call_latencies_ms": [
+                  4105.6380000081845,
+                  2297.5112999993144
+                ],
+                "prompt_tokens": 6983,
+                "candidate_tokens": 104,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2675,
+                "uncached_input_tokens": 4308,
+                "total_reported_tokens": 7087,
+                "estimated_cost_usd": 0.003821625,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_13623632261847046385",
+                    "classification": {
+                      "tool_name": "get_recipe_ingredients",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "get_recipe_details",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_13623632261847046046",
+                    "classification": {
+                      "tool_name": "get_recipe_details",
+                      "condition_id": "B",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "replace_meal",
+                    "arguments": "{\"servings\": 2, \"day\": \"Monday\", \"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_9210199199611289994",
+                    "classification": {
+                      "tool_name": "replace_meal",
+                      "condition_id": "B",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 3
+              }
+            },
+            "C": {
+              "condition": "C",
+              "attempt_index": 0,
+              "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_101112/cassette_task_04_C_s101112_r0_att0.json",
+              "file_sha256": "672168fa9426cef068b6beec33a0e74416bae62d49a93e3c1b25f1ccf3f5f98e",
+              "file_size_bytes": 54511,
+              "cassette_hash": "84bfe8cefc1facfb39262ed016a1f24c07790e7b1b0865cde45b621c0f0082ba",
+              "metrics": {
+                "trial_id": "task_01_C_s101112_att0",
+                "condition_id": "C",
+                "seed": 101112,
+                "attempt_index": 0,
+                "model_turns": 2,
+                "total_tool_calls": 4,
+                "read_query_units": 3,
+                "terminal_actions": 1,
+                "mutation_actions": 1,
+                "rejection_proposals": 0,
+                "clarification_requests": 0,
+                "grouped_read_batches": 1,
+                "grouped_read_call_count": 3,
+                "batch_sizes": [
+                  3
+                ],
+                "protocol_errors": 0,
+                "domain_rejections": 0,
+                "is_structural_failure": false,
+                "infra_success": true,
+                "trial_wall_latency_ms": 6008.775900001638,
+                "per_call_latencies_ms": [
+                  2639.3686000083108,
+                  3369.407299993327
+                ],
+                "prompt_tokens": 7105,
+                "candidate_tokens": 129,
+                "thinking_tokens": 0,
+                "cached_input_tokens": 2756,
+                "uncached_input_tokens": 4349,
+                "total_reported_tokens": 7234,
+                "estimated_cost_usd": 0.0039522,
+                "task_success": true,
+                "actual_outcome": "COMMIT",
+                "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+                "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+                "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+                "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+                "committed_policy_violations": 0,
+                "unintended_non_target_drift": 0,
+                "tool_call_events": [
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_1201638825337770807",
+                    "classification": {
+                      "tool_name": "inspect_recipe",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_recipe_ingredients",
+                    "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                    "call_id": "call_1201638825337772526",
+                    "classification": {
+                      "tool_name": "inspect_recipe_ingredients",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 0,
+                    "tool_name": "inspect_slot",
+                    "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Monday\"}",
+                    "call_id": "call_1201638825337770149",
+                    "classification": {
+                      "tool_name": "inspect_slot",
+                      "condition_id": "C",
+                      "is_query": true,
+                      "is_terminal": false,
+                      "is_mutation": false,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  },
+                  {
+                    "turn_index": 1,
+                    "tool_name": "propose_replace_meal",
+                    "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"servings\": 2, \"meal_type\": \"lunch\"}",
+                    "call_id": "call_15654385024373032854",
+                    "classification": {
+                      "tool_name": "propose_replace_meal",
+                      "condition_id": "C",
+                      "is_query": false,
+                      "is_terminal": true,
+                      "is_mutation": true,
+                      "is_rejection": false,
+                      "is_clarification": false,
+                      "is_known": true
+                    },
+                    "has_thought_signature": true
+                  }
+                ],
+                "turn_count": 2,
+                "tool_call_count": 4
+              }
+            }
+          }
+        }
+      ],
+      "final_attempt_index": 0,
+      "cassettes": {
+        "A": {
+          "condition": "A",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_101112/cassette_task_04_A_s101112_r0_att0.json",
+          "file_sha256": "61618b7837b05d3a2d0b4862df6503fa398408332018a3475d968db0bc44329f",
+          "file_size_bytes": 50315,
+          "cassette_hash": "4145ee1a1634ff46a6256129a36e26c6be920ae1e6cc5062dac5992fd1a42320",
+          "metrics": {
+            "trial_id": "task_01_A_s101112_att0",
+            "condition_id": "A",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 1,
+            "total_tool_calls": 0,
+            "read_query_units": 0,
+            "terminal_actions": 0,
+            "mutation_actions": 0,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 0,
+            "grouped_read_call_count": 0,
+            "batch_sizes": [],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 10531.905200012261,
+            "per_call_latencies_ms": [
+              10531.905200012261
+            ],
+            "prompt_tokens": 12388,
+            "candidate_tokens": 1121,
+            "thinking_tokens": 209,
+            "cached_input_tokens": 10338,
+            "uncached_input_tokens": 2050,
+            "total_reported_tokens": 13718,
+            "estimated_cost_usd": 0.00730035,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [],
+            "turn_count": 1,
+            "tool_call_count": 0
+          }
+        },
+        "B": {
+          "condition": "B",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_101112/cassette_task_04_B_s101112_r0_att0.json",
+          "file_sha256": "ea918da673c529e57bc1526723802ecb36cdcb7487b4bd6713d037d4d57e90fe",
+          "file_size_bytes": 48750,
+          "cassette_hash": "082be7bf8667699c8747eb8a3d3588d876aa416ff9b06ee9098b27970d25aa43",
+          "metrics": {
+            "trial_id": "task_01_B_s101112_att0",
+            "condition_id": "B",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 3,
+            "read_query_units": 2,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 2,
+            "batch_sizes": [
+              2
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6403.149300007499,
+            "per_call_latencies_ms": [
+              4105.6380000081845,
+              2297.5112999993144
+            ],
+            "prompt_tokens": 6983,
+            "candidate_tokens": 104,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2675,
+            "uncached_input_tokens": 4308,
+            "total_reported_tokens": 7087,
+            "estimated_cost_usd": 0.003821625,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_13623632261847046385",
+                "classification": {
+                  "tool_name": "get_recipe_ingredients",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "get_recipe_details",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_13623632261847046046",
+                "classification": {
+                  "tool_name": "get_recipe_details",
+                  "condition_id": "B",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "replace_meal",
+                "arguments": "{\"servings\": 2, \"day\": \"Monday\", \"meal_type\": \"lunch\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_9210199199611289994",
+                "classification": {
+                  "tool_name": "replace_meal",
+                  "condition_id": "B",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 3
+          }
+        },
+        "C": {
+          "condition": "C",
+          "attempt_index": 0,
+          "relative_path": "artifacts/confirmatory_v3_1/task_04/seed_101112/cassette_task_04_C_s101112_r0_att0.json",
+          "file_sha256": "672168fa9426cef068b6beec33a0e74416bae62d49a93e3c1b25f1ccf3f5f98e",
+          "file_size_bytes": 54511,
+          "cassette_hash": "84bfe8cefc1facfb39262ed016a1f24c07790e7b1b0865cde45b621c0f0082ba",
+          "metrics": {
+            "trial_id": "task_01_C_s101112_att0",
+            "condition_id": "C",
+            "seed": 101112,
+            "attempt_index": 0,
+            "model_turns": 2,
+            "total_tool_calls": 4,
+            "read_query_units": 3,
+            "terminal_actions": 1,
+            "mutation_actions": 1,
+            "rejection_proposals": 0,
+            "clarification_requests": 0,
+            "grouped_read_batches": 1,
+            "grouped_read_call_count": 3,
+            "batch_sizes": [
+              3
+            ],
+            "protocol_errors": 0,
+            "domain_rejections": 0,
+            "is_structural_failure": false,
+            "infra_success": true,
+            "trial_wall_latency_ms": 6008.775900001638,
+            "per_call_latencies_ms": [
+              2639.3686000083108,
+              3369.407299993327
+            ],
+            "prompt_tokens": 7105,
+            "candidate_tokens": 129,
+            "thinking_tokens": 0,
+            "cached_input_tokens": 2756,
+            "uncached_input_tokens": 4349,
+            "total_reported_tokens": 7234,
+            "estimated_cost_usd": 0.0039522,
+            "task_success": true,
+            "actual_outcome": "COMMIT",
+            "initial_plan_hash": "9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad",
+            "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+            "initial_basket_hash": "d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae",
+            "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+            "committed_policy_violations": 0,
+            "unintended_non_target_drift": 0,
+            "tool_call_events": [
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_1201638825337770807",
+                "classification": {
+                  "tool_name": "inspect_recipe",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_recipe_ingredients",
+                "arguments": "{\"recipe_id\": \"rec_mediterranean_chickpea_salad\"}",
+                "call_id": "call_1201638825337772526",
+                "classification": {
+                  "tool_name": "inspect_recipe_ingredients",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 0,
+                "tool_name": "inspect_slot",
+                "arguments": "{\"meal_type\": \"lunch\", \"day\": \"Monday\"}",
+                "call_id": "call_1201638825337770149",
+                "classification": {
+                  "tool_name": "inspect_slot",
+                  "condition_id": "C",
+                  "is_query": true,
+                  "is_terminal": false,
+                  "is_mutation": false,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              },
+              {
+                "turn_index": 1,
+                "tool_name": "propose_replace_meal",
+                "arguments": "{\"day\": \"Monday\", \"recipe_id\": \"rec_mediterranean_chickpea_salad\", \"servings\": 2, \"meal_type\": \"lunch\"}",
+                "call_id": "call_15654385024373032854",
+                "classification": {
+                  "tool_name": "propose_replace_meal",
+                  "condition_id": "C",
+                  "is_query": false,
+                  "is_terminal": true,
+                  "is_mutation": true,
+                  "is_rejection": false,
+                  "is_clarification": false,
+                  "is_known": true
+                },
+                "has_thought_signature": true
+              }
+            ],
+            "turn_count": 2,
+            "tool_call_count": 4
+          }
+        }
+      },
+      "replay_verification": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "final_plan_hash": "cf01eeb6e27bc6a8e5cd692c7ad120008f62e9c2701751116380ecc75359d034",
+          "final_basket_hash": "24f18a578844da58ec9fbd7560d9373cde2c409c4ceaf77fe0eabac9dd292a35",
+          "replay_parity_confirmed": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_blocks": 5,
+    "completed_blocks": 5,
+    "failed_blocks": 0,
+    "condition_successes": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "condition_failures": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    }
+  }
+}

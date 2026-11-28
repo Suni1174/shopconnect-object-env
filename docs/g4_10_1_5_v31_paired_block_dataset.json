@@ -1,0 +1,4955 @@
+{
+  "dataset_version": "1.0.0",
+  "milestone": "G4.10.1.5",
+  "created_at_utc": "2026-11-26T12:00:51.339036+00:00",
+  "protocol_version": "v3.1",
+  "model": "gemini-3.8-flash",
+  "block_count": 115,
+  "paired_blocks": [
+    {
+      "block_id": "task_03_s42_r0",
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "short_task_id": "task_03",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 14422.620099998312,
+          "tokens": 13748,
+          "cost_usd": 0.014397,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3775.3324000077555,
+          "tokens": 7046,
+          "cost_usd": 0.004575225,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3982.977600011509,
+          "tokens": 7078,
+          "cost_usd": 0.00462585,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_03_s123_r0",
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "short_task_id": "task_03",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10088.606499994057,
+          "tokens": 13714,
+          "cost_usd": 0.0072927,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6509.076100002858,
+          "tokens": 7309,
+          "cost_usd": 0.0044268,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4192.2905999963405,
+          "tokens": 7203,
+          "cost_usd": 0.0039033,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_03_s456_r0",
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "short_task_id": "task_03",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 12240.043400001014,
+          "tokens": 14062,
+          "cost_usd": 0.0085977,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6202.773400014848,
+          "tokens": 7146,
+          "cost_usd": 0.004270875,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4208.02880001429,
+          "tokens": 7078,
+          "cost_usd": 0.0037362,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_03_s789_r0",
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "short_task_id": "task_03",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11118.78400000569,
+          "tokens": 13768,
+          "cost_usd": 0.0074952,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5420.616000003065,
+          "tokens": 7345,
+          "cost_usd": 0.004601475,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4428.466400015168,
+          "tokens": 7078,
+          "cost_usd": 0.0037362,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_03_s101112_r0",
+      "task_id": "task_03_commit_replace_mon_breakfast_omelet",
+      "short_task_id": "task_03",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11667.051600001287,
+          "tokens": 13798,
+          "cost_usd": 0.0076077,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6001.119099979405,
+          "tokens": 7330,
+          "cost_usd": 0.004533225,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6113.595100003295,
+          "tokens": 7078,
+          "cost_usd": 0.0037362,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_04_s42_r0",
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "short_task_id": "task_04",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 2,
+      "final_attempt_index": 1,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 9772.974699997576,
+          "tokens": 13696,
+          "cost_usd": 0.014196,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5161.147700011497,
+          "tokens": 7087,
+          "cost_usd": 0.003821625,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5299.241600005189,
+          "tokens": 7108,
+          "cost_usd": 0.00378435,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_04_s123_r0",
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "short_task_id": "task_04",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10669.263199990382,
+          "tokens": 13884,
+          "cost_usd": 0.00792285,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5017.499099994893,
+          "tokens": 6922,
+          "cost_usd": 0.003609525,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6224.045900002238,
+          "tokens": 7108,
+          "cost_usd": 0.00378435,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_04_s456_r0",
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "short_task_id": "task_04",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10284.709200001089,
+          "tokens": 13796,
+          "cost_usd": 0.00759285,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5267.884700006107,
+          "tokens": 6922,
+          "cost_usd": 0.003609525,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4799.635599993053,
+          "tokens": 7234,
+          "cost_usd": 0.0039522,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_04_s789_r0",
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "short_task_id": "task_04",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11064.51549999474,
+          "tokens": 13699,
+          "cost_usd": 0.0072291,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6508.450000008452,
+          "tokens": 6922,
+          "cost_usd": 0.003609525,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7610.068000009051,
+          "tokens": 7234,
+          "cost_usd": 0.0039522,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_04_s101112_r0",
+      "task_id": "task_04_commit_replace_mon_lunch_salad",
+      "short_task_id": "task_04",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10531.905200012261,
+          "tokens": 13718,
+          "cost_usd": 0.00730035,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6403.149300007499,
+          "tokens": 7087,
+          "cost_usd": 0.003821625,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6008.775900001638,
+          "tokens": 7234,
+          "cost_usd": 0.0039522,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_05_s42_r0",
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "short_task_id": "task_05",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 12803.614500007825,
+          "tokens": 13781,
+          "cost_usd": 0.01451475,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4170.143000010285,
+          "tokens": 7167,
+          "cost_usd": 0.0046743,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3749.640299996827,
+          "tokens": 6979,
+          "cost_usd": 0.00448425,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_05_s123_r0",
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "short_task_id": "task_05",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11691.726700009895,
+          "tokens": 13669,
+          "cost_usd": 0.0071166,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4582.780900003854,
+          "tokens": 7003,
+          "cost_usd": 0.003658275,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5282.069400011096,
+          "tokens": 7080,
+          "cost_usd": 0.00374235,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_05_s456_r0",
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "short_task_id": "task_05",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10572.60800000222,
+          "tokens": 13718,
+          "cost_usd": 0.00730035,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5009.8145000083605,
+          "tokens": 7003,
+          "cost_usd": 0.003658275,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3830.2107000054093,
+          "tokens": 7080,
+          "cost_usd": 0.00374235,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_05_s789_r0",
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "short_task_id": "task_05",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 9379.032099997858,
+          "tokens": 13676,
+          "cost_usd": 0.00714285,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5556.503300002078,
+          "tokens": 7003,
+          "cost_usd": 0.003658275,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5439.944300000207,
+          "tokens": 7080,
+          "cost_usd": 0.00374235,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_05_s101112_r0",
+      "task_id": "task_05_commit_assign_tue_lunch_tofu",
+      "short_task_id": "task_05",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10904.146300003049,
+          "tokens": 13881,
+          "cost_usd": 0.0079116,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4317.261999996845,
+          "tokens": 7003,
+          "cost_usd": 0.003658275,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5162.490100003197,
+          "tokens": 6979,
+          "cost_usd": 0.00359325,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_06_s42_r0",
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "short_task_id": "task_06",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 9791.471999997157,
+          "tokens": 13726,
+          "cost_usd": 0.0136605,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 17328.7624999939,
+          "tokens": 7414,
+          "cost_usd": 0.0060159,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6657.49740001047,
+          "tokens": 7001,
+          "cost_usd": 0.004574775,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_06_s123_r0",
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "short_task_id": "task_06",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 9266.11050000065,
+          "tokens": 13726,
+          "cost_usd": 0.00653655,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7373.7939999991795,
+          "tokens": 3439,
+          "cost_usd": 0.002436825,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 18664.693700004136,
+          "tokens": 7001,
+          "cost_usd": 0.0036777,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_06_s456_r0",
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "short_task_id": "task_06",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 14947.385100007523,
+          "tokens": 13726,
+          "cost_usd": 0.00653655,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5297.322300015367,
+          "tokens": 6634,
+          "cost_usd": 0.003561675,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5789.265099985641,
+          "tokens": 7001,
+          "cost_usd": 0.0036777,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_06_s789_r0",
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "short_task_id": "task_06",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 8440.92159999127,
+          "tokens": 13726,
+          "cost_usd": 0.00653655,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7079.922999997507,
+          "tokens": 7144,
+          "cost_usd": 0.004628625,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7346.298000004026,
+          "tokens": 7001,
+          "cost_usd": 0.0036777,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_06_s101112_r0",
+      "task_id": "task_06_commit_veg_replace_fri_dinner_dahl",
+      "short_task_id": "task_06",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 9477.307799999835,
+          "tokens": 13726,
+          "cost_usd": 0.00653655,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6375.339800011716,
+          "tokens": 6634,
+          "cost_usd": 0.003467175,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5733.465399986017,
+          "tokens": 7001,
+          "cost_usd": 0.0036777,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_07_s42_r0",
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "short_task_id": "task_07",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11255.177700004424,
+          "tokens": 13824,
+          "cost_usd": 0.014061,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4750.652000002447,
+          "tokens": 6572,
+          "cost_usd": 0.004289025,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6500.48990000505,
+          "tokens": 6809,
+          "cost_usd": 0.004390125,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_07_s123_r0",
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "short_task_id": "task_07",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 8116.3210999948205,
+          "tokens": 13721,
+          "cost_usd": 0.006558225,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5750.663099999656,
+          "tokens": 6572,
+          "cost_usd": 0.00340005,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4350.082999997539,
+          "tokens": 6809,
+          "cost_usd": 0.003423525,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_07_s456_r0",
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "short_task_id": "task_07",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 8374.050300000818,
+          "tokens": 13721,
+          "cost_usd": 0.006558225,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4374.734400014859,
+          "tokens": 6572,
+          "cost_usd": 0.00340005,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6339.454300003126,
+          "tokens": 6809,
+          "cost_usd": 0.003423525,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_07_s789_r0",
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "short_task_id": "task_07",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10084.221499986597,
+          "tokens": 13860,
+          "cost_usd": 0.007079475,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5658.250699998462,
+          "tokens": 6572,
+          "cost_usd": 0.00340005,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3854.8420000151964,
+          "tokens": 6809,
+          "cost_usd": 0.003423525,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_07_s101112_r0",
+      "task_id": "task_07_commit_veg_scale_mon_lunch_servings",
+      "short_task_id": "task_07",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 8625.94570001238,
+          "tokens": 13721,
+          "cost_usd": 0.006558225,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3979.655899995123,
+          "tokens": 6572,
+          "cost_usd": 0.00340005,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4208.028499997454,
+          "tokens": 6809,
+          "cost_usd": 0.003423525,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_08_s42_r0",
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "short_task_id": "task_08",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 12611.85720001231,
+          "tokens": 13729,
+          "cost_usd": 0.01368675,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3311.8937000108417,
+          "tokens": 6620,
+          "cost_usd": 0.004365975,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 2905.634299997473,
+          "tokens": 3376,
+          "cost_usd": 0.002673,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_08_s123_r0",
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "short_task_id": "task_08",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 9634.391999992658,
+          "tokens": 13898,
+          "cost_usd": 0.007199925,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3517.837799998233,
+          "tokens": 6620,
+          "cost_usd": 0.003458775,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5636.273199983407,
+          "tokens": 6857,
+          "cost_usd": 0.003493725,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_08_s456_r0",
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "short_task_id": "task_08",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10685.85159999202,
+          "tokens": 13896,
+          "cost_usd": 0.007192425,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5555.397299991455,
+          "tokens": 6571,
+          "cost_usd": 0.003512175,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3372.2861999995075,
+          "tokens": 3376,
+          "cost_usd": 0.0017793,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_08_s789_r0",
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "short_task_id": "task_08",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": false,
+      "has_infra_failure": true,
+      "has_structural_failure": false,
+      "attempt_count": 3,
+      "final_attempt_index": 2,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10419.709800000419,
+          "tokens": 13998,
+          "cost_usd": 0.007574925,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": false,
+          "actual_outcome": "ERROR",
+          "latency_ms": 58238.99870000605,
+          "tokens": null,
+          "cost_usd": null,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3352.8624000027776,
+          "tokens": 3376,
+          "cost_usd": 0.0017793,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "LOSS",
+        "C_vs_A": "TIE",
+        "C_vs_B": "WIN"
+      }
+    },
+    {
+      "block_id": "task_08_s101112_r0",
+      "task_id": "task_08_commit_veg_assign_thu_dinner_pasta",
+      "short_task_id": "task_08",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 3,
+      "final_attempt_index": 2,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10009.260599996196,
+          "tokens": 13877,
+          "cost_usd": 0.007121175,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11722.416999997222,
+          "tokens": 6620,
+          "cost_usd": 0.0034905,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3243.1926999997813,
+          "tokens": 3376,
+          "cost_usd": 0.0017793,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_09_s42_r0",
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "short_task_id": "task_09",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 13513.24920001207,
+          "tokens": 13946,
+          "cost_usd": 0.0145095,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 2516.865900004632,
+          "tokens": 3248,
+          "cost_usd": 0.002562,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7475.490800003172,
+          "tokens": 6958,
+          "cost_usd": 0.0045252,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_09_s123_r0",
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "short_task_id": "task_09",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10037.70670000813,
+          "tokens": 13879,
+          "cost_usd": 0.0071397,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6045.723900009762,
+          "tokens": 6596,
+          "cost_usd": 0.003525975,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4973.000599988154,
+          "tokens": 6833,
+          "cost_usd": 0.00346575,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_09_s456_r0",
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "short_task_id": "task_09",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10103.674899990438,
+          "tokens": 13923,
+          "cost_usd": 0.0073047,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6333.249499992235,
+          "tokens": 6596,
+          "cost_usd": 0.003442275,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5039.465499998187,
+          "tokens": 6833,
+          "cost_usd": 0.00346575,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_09_s789_r0",
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "short_task_id": "task_09",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10358.172100008233,
+          "tokens": 13946,
+          "cost_usd": 0.00739095,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4700.603699995554,
+          "tokens": 6596,
+          "cost_usd": 0.003442275,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7484.173900011228,
+          "tokens": 7413,
+          "cost_usd": 0.004948425,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_09_s101112_r0",
+      "task_id": "task_09_commit_veg_replace_mon_breakfast_avocado_toast",
+      "short_task_id": "task_09",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 12420.344199999818,
+          "tokens": 14020,
+          "cost_usd": 0.00766845,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5537.001200005761,
+          "tokens": 6727,
+          "cost_usd": 0.003619875,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5257.010200002696,
+          "tokens": 6833,
+          "cost_usd": 0.00346575,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_10_s42_r0",
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "short_task_id": "task_10",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11434.987300002831,
+          "tokens": 12010,
+          "cost_usd": 0.0127245,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7688.503399986075,
+          "tokens": 6318,
+          "cost_usd": 0.00418425,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4107.174099990516,
+          "tokens": 6555,
+          "cost_usd": 0.00428535,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_10_s123_r0",
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "short_task_id": "task_10",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10254.830799996853,
+          "tokens": 11992,
+          "cost_usd": 0.00676965,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 20310.89219999558,
+          "tokens": 9596,
+          "cost_usd": 0.00506955,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4110.320900013903,
+          "tokens": 6555,
+          "cost_usd": 0.00340245,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_10_s456_r0",
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "short_task_id": "task_10",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10941.371699998854,
+          "tokens": 12027,
+          "cost_usd": 0.0069009,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7160.911900020437,
+          "tokens": 9596,
+          "cost_usd": 0.00573645,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3970.424600018305,
+          "tokens": 6555,
+          "cost_usd": 0.00340245,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_10_s789_r0",
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "short_task_id": "task_10",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11410.29339999659,
+          "tokens": 11996,
+          "cost_usd": 0.00678465,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4105.250900000101,
+          "tokens": 6318,
+          "cost_usd": 0.0041019,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4944.792700000107,
+          "tokens": 6716,
+          "cost_usd": 0.003511125,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_10_s101112_r0",
+      "task_id": "task_10_commit_pesc_scale_salmon_servings",
+      "short_task_id": "task_10",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 17939.81399999757,
+          "tokens": 12044,
+          "cost_usd": 0.00696465,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 12604.423099997803,
+          "tokens": 9557,
+          "cost_usd": 0.00659415,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5194.378399988636,
+          "tokens": 6555,
+          "cost_usd": 0.00340245,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_11_s42_r0",
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "short_task_id": "task_11",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11248.424000004889,
+          "tokens": 12090,
+          "cost_usd": 0.0129915,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10075.813300005393,
+          "tokens": 13055,
+          "cost_usd": 0.0077139,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5755.072400002973,
+          "tokens": 6719,
+          "cost_usd": 0.004519275,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_11_s123_r0",
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "short_task_id": "task_11",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10259.730600009789,
+          "tokens": 12085,
+          "cost_usd": 0.007077975,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 12218.70470000431,
+          "tokens": 7054,
+          "cost_usd": 0.005873475,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5062.81519998447,
+          "tokens": 6719,
+          "cost_usd": 0.00355605,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_11_s456_r0",
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "short_task_id": "task_11",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 8512.74160000321,
+          "tokens": 12064,
+          "cost_usd": 0.006999225,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7847.036199993454,
+          "tokens": 7006,
+          "cost_usd": 0.00555225,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4567.471400005161,
+          "tokens": 6719,
+          "cost_usd": 0.00355605,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_11_s789_r0",
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "short_task_id": "task_11",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11420.654499990633,
+          "tokens": 12161,
+          "cost_usd": 0.007362975,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11278.853300012997,
+          "tokens": 10362,
+          "cost_usd": 0.008116275,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5163.267700001597,
+          "tokens": 6719,
+          "cost_usd": 0.00355605,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_11_s101112_r0",
+      "task_id": "task_11_commit_pesc_assign_wed_dinner_salmon",
+      "short_task_id": "task_11",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11945.689800006221,
+          "tokens": 12066,
+          "cost_usd": 0.007006725,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 25732.559299998684,
+          "tokens": 10420,
+          "cost_usd": 0.00710745,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4805.819500004873,
+          "tokens": 6719,
+          "cost_usd": 0.00355605,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_12_s42_r0",
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "short_task_id": "task_12",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11866.306899988558,
+          "tokens": 11864,
+          "cost_usd": 0.012192,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6361.473000011756,
+          "tokens": 6637,
+          "cost_usd": 0.005236875,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3706.8408000050113,
+          "tokens": 6545,
+          "cost_usd": 0.004281225,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_12_s123_r0",
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "short_task_id": "task_12",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 9582.262000010815,
+          "tokens": 12062,
+          "cost_usd": 0.007050525,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 18796.239299990702,
+          "tokens": 14085,
+          "cost_usd": 0.008700675,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4133.490299995174,
+          "tokens": 6545,
+          "cost_usd": 0.003401025,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_12_s456_r0",
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "short_task_id": "task_12",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7746.882900013588,
+          "tokens": 11864,
+          "cost_usd": 0.006308025,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 12631.204600009369,
+          "tokens": 10227,
+          "cost_usd": 0.0070716,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4461.287099999026,
+          "tokens": 6545,
+          "cost_usd": 0.003401025,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_12_s789_r0",
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "short_task_id": "task_12",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7655.042700003833,
+          "tokens": 11864,
+          "cost_usd": 0.006308025,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 8671.186899984605,
+          "tokens": 6671,
+          "cost_usd": 0.005210175,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 3616.566199983936,
+          "tokens": 6545,
+          "cost_usd": 0.003401025,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_12_s101112_r0",
+      "task_id": "task_12_commit_budget_scale_down_salmon",
+      "short_task_id": "task_12",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10958.95250000467,
+          "tokens": 11864,
+          "cost_usd": 0.006308025,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 8259.01559999329,
+          "tokens": 6512,
+          "cost_usd": 0.005556,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6775.572599988664,
+          "tokens": 6545,
+          "cost_usd": 0.003401025,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_13_s42_r0",
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "short_task_id": "task_13",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 13490.406700002495,
+          "tokens": 12159,
+          "cost_usd": 0.01328925,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 9627.178700000513,
+          "tokens": 10046,
+          "cost_usd": 0.00623445,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5863.246899985825,
+          "tokens": 10331,
+          "cost_usd": 0.0062064,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_13_s123_r0",
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "short_task_id": "task_13",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11400.370799994562,
+          "tokens": 11874,
+          "cost_usd": 0.0063345,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6879.343499997049,
+          "tokens": 9858,
+          "cost_usd": 0.005411325,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 8548.102999993716,
+          "tokens": 10331,
+          "cost_usd": 0.0054045,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_13_s456_r0",
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "short_task_id": "task_13",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 15755.521099999896,
+          "tokens": 12078,
+          "cost_usd": 0.0070995,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6615.403600007994,
+          "tokens": 6372,
+          "cost_usd": 0.005265,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5883.728900007554,
+          "tokens": 10331,
+          "cost_usd": 0.0054045,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_13_s789_r0",
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "short_task_id": "task_13",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 10365.884300001198,
+          "tokens": 12127,
+          "cost_usd": 0.00728325,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 12683.84500000684,
+          "tokens": 10025,
+          "cost_usd": 0.006069825,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6116.732700000284,
+          "tokens": 6880,
+          "cost_usd": 0.00378285,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_13_s101112_r0",
+      "task_id": "task_13_commit_budget_assign_cheap_breakfast",
+      "short_task_id": "task_13",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 11539.651300001424,
+          "tokens": 12184,
+          "cost_usd": 0.007497,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 40752.102400001604,
+          "tokens": 6575,
+          "cost_usd": 0.0043902,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4954.592699985369,
+          "tokens": 6779,
+          "cost_usd": 0.003633075,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_14_s42_r0",
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "short_task_id": "task_14",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5393.7984999938635,
+          "tokens": 12591,
+          "cost_usd": 0.01005525,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6388.066600004095,
+          "tokens": 3800,
+          "cost_usd": 0.004638,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7032.680299991625,
+          "tokens": 10505,
+          "cost_usd": 0.006238125,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_14_s123_r0",
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "short_task_id": "task_14",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4366.397599995253,
+          "tokens": 12627,
+          "cost_usd": 0.003212775,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7815.703300002497,
+          "tokens": 7201,
+          "cost_usd": 0.00451545,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7019.030900017242,
+          "tokens": 10512,
+          "cost_usd": 0.00537405,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_14_s456_r0",
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "short_task_id": "task_14",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 3855.3504000010435,
+          "tokens": 12661,
+          "cost_usd": 0.003340275,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 13173.643299989635,
+          "tokens": 7110,
+          "cost_usd": 0.0042822,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7095.816899978672,
+          "tokens": 10510,
+          "cost_usd": 0.00536655,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_14_s789_r0",
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "short_task_id": "task_14",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 3742.51889999141,
+          "tokens": 12579,
+          "cost_usd": 0.003032775,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 15917.2816999926,
+          "tokens": 7841,
+          "cost_usd": 0.005962425,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 12336.141099993256,
+          "tokens": 10521,
+          "cost_usd": 0.0054078,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_14_s101112_r0",
+      "task_id": "task_14_reject_allergen_peanut_toast",
+      "short_task_id": "task_14",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 3563.2040000054985,
+          "tokens": 12536,
+          "cost_usd": 0.002871525,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 8841.291100005037,
+          "tokens": 7746,
+          "cost_usd": 0.006555525,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6825.759300001664,
+          "tokens": 10510,
+          "cost_usd": 0.00536655,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_15_s42_r0",
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "short_task_id": "task_15",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5387.490599998273,
+          "tokens": 12822,
+          "cost_usd": 0.0102855,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 2124.550200009253,
+          "tokens": 3271,
+          "cost_usd": 0.00263925,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 2766.2421999993967,
+          "tokens": 3397,
+          "cost_usd": 0.00275175,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_15_s123_r0",
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "short_task_id": "task_15",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 11332.44489999197,
+          "tokens": 12916,
+          "cost_usd": 0.003517425,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 2790.3361999924527,
+          "tokens": 3272,
+          "cost_usd": 0.00182895,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4717.0724000025075,
+          "tokens": 3401,
+          "cost_usd": 0.00187305,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_15_s456_r0",
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "short_task_id": "task_15",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7607.031899999129,
+          "tokens": 12818,
+          "cost_usd": 0.003149925,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 2403.0137000081595,
+          "tokens": 3265,
+          "cost_usd": 0.0018027,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7237.094599986449,
+          "tokens": 7332,
+          "cost_usd": 0.0047253,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_15_s789_r0",
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "short_task_id": "task_15",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4462.363800004823,
+          "tokens": 12884,
+          "cost_usd": 0.003397425,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 3127.5894999998854,
+          "tokens": 3271,
+          "cost_usd": 0.0018252,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 2910.82100001222,
+          "tokens": 3392,
+          "cost_usd": 0.0018393,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_15_s101112_r0",
+      "task_id": "task_15_reject_dietary_meat_in_vegetarian_plan",
+      "short_task_id": "task_15",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4864.456600000267,
+          "tokens": 12939,
+          "cost_usd": 0.003603675,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 2306.010900007095,
+          "tokens": 3268,
+          "cost_usd": 0.00181395,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 2631.126599997515,
+          "tokens": 3401,
+          "cost_usd": 0.00187305,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_16_s42_r0",
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "short_task_id": "task_16",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5644.994100002805,
+          "tokens": 11026,
+          "cost_usd": 0.0089955,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 8704.558900004486,
+          "tokens": 3858,
+          "cost_usd": 0.0052095,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4116.141300008167,
+          "tokens": 6613,
+          "cost_usd": 0.00440175,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_16_s123_r0",
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "short_task_id": "task_16",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4807.8490999905625,
+          "tokens": 11022,
+          "cost_usd": 0.003084375,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7230.724500012002,
+          "tokens": 3589,
+          "cost_usd": 0.003468375,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4347.997500008205,
+          "tokens": 6609,
+          "cost_usd": 0.003491025,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_16_s456_r0",
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "short_task_id": "task_16",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 11062.61569999333,
+          "tokens": 10970,
+          "cost_usd": 0.002889375,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 13030.362300007255,
+          "tokens": 6832,
+          "cost_usd": 0.004727925,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4834.485100000165,
+          "tokens": 6724,
+          "cost_usd": 0.003692625,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_16_s789_r0",
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "short_task_id": "task_16",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5674.51159999473,
+          "tokens": 10982,
+          "cost_usd": 0.002934375,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5120.703099993989,
+          "tokens": 3449,
+          "cost_usd": 0.002943375,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4714.887699999963,
+          "tokens": 6629,
+          "cost_usd": 0.00437805,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_16_s101112_r0",
+      "task_id": "task_16_reject_dietary_chicken_in_pescatarian_plan",
+      "short_task_id": "task_16",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4476.927499999874,
+          "tokens": 10999,
+          "cost_usd": 0.002998125,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5909.972299996298,
+          "tokens": 3514,
+          "cost_usd": 0.003187125,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5189.763200003654,
+          "tokens": 6620,
+          "cost_usd": 0.0043443,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_17_s42_r0",
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "short_task_id": "task_17",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5093.132300011348,
+          "tokens": 11081,
+          "cost_usd": 0.00924075,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6805.885699985083,
+          "tokens": 10187,
+          "cost_usd": 0.0064725,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 8418.984399992041,
+          "tokens": 10236,
+          "cost_usd": 0.00638085,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_17_s123_r0",
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "short_task_id": "task_17",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4183.789799993974,
+          "tokens": 11082,
+          "cost_usd": 0.00335715,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 15216.85310000612,
+          "tokens": 9905,
+          "cost_usd": 0.0055803,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 9383.553299980122,
+          "tokens": 10354,
+          "cost_usd": 0.005556075,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_17_s456_r0",
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "short_task_id": "task_17",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4419.781999997213,
+          "tokens": 11128,
+          "cost_usd": 0.00352965,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 8362.875200007693,
+          "tokens": 10068,
+          "cost_usd": 0.0062412,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 14307.305900001666,
+          "tokens": 11362,
+          "cost_usd": 0.00847305,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_17_s789_r0",
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "short_task_id": "task_17",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6088.045299999067,
+          "tokens": 11132,
+          "cost_usd": 0.00354465,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 12280.302200015285,
+          "tokens": 9879,
+          "cost_usd": 0.006144675,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 9061.779399999068,
+          "tokens": 10232,
+          "cost_usd": 0.00729975,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_17_s101112_r0",
+      "task_id": "task_17_reject_budget_overflow_tight_budget",
+      "short_task_id": "task_17",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5775.881800000207,
+          "tokens": 11230,
+          "cost_usd": 0.00391215,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6259.718499990413,
+          "tokens": 9881,
+          "cost_usd": 0.00606915,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6210.067000007257,
+          "tokens": 6917,
+          "cost_usd": 0.0047535,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_18_s42_r0",
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "short_task_id": "task_18",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5457.235199995921,
+          "tokens": 11033,
+          "cost_usd": 0.00909375,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5994.145799995749,
+          "tokens": 6595,
+          "cost_usd": 0.00465345,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4953.9914000051795,
+          "tokens": 6739,
+          "cost_usd": 0.004642125,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_18_s123_r0",
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "short_task_id": "task_18",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 3791.3454999943497,
+          "tokens": 10976,
+          "cost_usd": 0.003000075,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7711.122599997907,
+          "tokens": 6590,
+          "cost_usd": 0.003684975,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4681.513099989388,
+          "tokens": 6792,
+          "cost_usd": 0.003721575,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_18_s456_r0",
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "short_task_id": "task_18",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4570.916099997703,
+          "tokens": 11049,
+          "cost_usd": 0.00915375,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5655.239600004279,
+          "tokens": 6600,
+          "cost_usd": 0.003722475,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6887.19820001279,
+          "tokens": 6731,
+          "cost_usd": 0.003641475,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_18_s789_r0",
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "short_task_id": "task_18",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 3360.3498000011314,
+          "tokens": 10822,
+          "cost_usd": 0.002422575,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6241.41350001446,
+          "tokens": 6601,
+          "cost_usd": 0.003726225,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4208.112900014385,
+          "tokens": 6788,
+          "cost_usd": 0.003706575,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_18_s101112_r0",
+      "task_id": "task_18_reject_budget_overflow_salmon_servings",
+      "short_task_id": "task_18",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 3021.2638000084553,
+          "tokens": 10842,
+          "cost_usd": 0.002497575,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6596.9364999909885,
+          "tokens": 6604,
+          "cost_usd": 0.003737475,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 3862.3575999808963,
+          "tokens": 6745,
+          "cost_usd": 0.003693975,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_19_s42_r0",
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "short_task_id": "task_19",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6386.599300007219,
+          "tokens": 12698,
+          "cost_usd": 0.0104685,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7472.533199979807,
+          "tokens": 7222,
+          "cost_usd": 0.00585555,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4794.82419998385,
+          "tokens": 6774,
+          "cost_usd": 0.0044049,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_19_s123_r0",
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "short_task_id": "task_19",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 9142.345099986414,
+          "tokens": 12739,
+          "cost_usd": 0.003647475,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7442.821700009517,
+          "tokens": 7263,
+          "cost_usd": 0.005102325,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6965.141299995594,
+          "tokens": 6774,
+          "cost_usd": 0.003468675,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_19_s456_r0",
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "short_task_id": "task_19",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 3870.4082000040216,
+          "tokens": 12699,
+          "cost_usd": 0.003497475,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7491.972999981954,
+          "tokens": 6873,
+          "cost_usd": 0.00445515,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7653.255700002774,
+          "tokens": 7052,
+          "cost_usd": 0.00424005,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_19_s789_r0",
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "short_task_id": "task_19",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 15527.486300008604,
+          "tokens": 12773,
+          "cost_usd": 0.003774975,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7618.493600006332,
+          "tokens": 6776,
+          "cost_usd": 0.0041574,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5576.767299993662,
+          "tokens": 6773,
+          "cost_usd": 0.00440115,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_19_s101112_r0",
+      "task_id": "task_19_reject_invalid_recipe_id",
+      "short_task_id": "task_19",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4521.170899999561,
+          "tokens": 12717,
+          "cost_usd": 0.003564975,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 8378.489199996693,
+          "tokens": 7219,
+          "cost_usd": 0.004991325,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6768.805100000463,
+          "tokens": 7126,
+          "cost_usd": 0.00455355,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_20_s42_r0",
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "short_task_id": "task_20",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6407.699200004572,
+          "tokens": 12814,
+          "cost_usd": 0.0108885,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5434.381900005974,
+          "tokens": 6609,
+          "cost_usd": 0.004408425,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4005.3088999848114,
+          "tokens": 6839,
+          "cost_usd": 0.004483275,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_20_s123_r0",
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "short_task_id": "task_20",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6498.7116000120295,
+          "tokens": 12855,
+          "cost_usd": 0.0040641,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5781.668699986767,
+          "tokens": 7145,
+          "cost_usd": 0.003901125,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4136.392400003388,
+          "tokens": 7117,
+          "cost_usd": 0.0038061,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_20_s456_r0",
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "short_task_id": "task_20",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5442.9297000024235,
+          "tokens": 12755,
+          "cost_usd": 0.0036891,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6394.439399984549,
+          "tokens": 6609,
+          "cost_usd": 0.0043281,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4227.307199995266,
+          "tokens": 6996,
+          "cost_usd": 0.003710025,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_20_s789_r0",
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "short_task_id": "task_20",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5619.991499988828,
+          "tokens": 12830,
+          "cost_usd": 0.00397035,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 8665.926100016804,
+          "tokens": 7308,
+          "cost_usd": 0.0049224,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5678.778500005137,
+          "tokens": 6996,
+          "cost_usd": 0.003710025,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_20_s101112_r0",
+      "task_id": "task_20_reject_no_op_identical_replacement",
+      "short_task_id": "task_20",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5927.438300001086,
+          "tokens": 12811,
+          "cost_usd": 0.0038991,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6376.480699997046,
+          "tokens": 6604,
+          "cost_usd": 0.00430935,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4895.35189999151,
+          "tokens": 7274,
+          "cost_usd": 0.0040062,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_21_s42_r0",
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "short_task_id": "task_21",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5747.372900004848,
+          "tokens": 12911,
+          "cost_usd": 0.01066425,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5051.718099988648,
+          "tokens": 6563,
+          "cost_usd": 0.004308675,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4947.108099993784,
+          "tokens": 6798,
+          "cost_usd": 0.004402275,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_21_s123_r0",
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "short_task_id": "task_21",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4827.682200004347,
+          "tokens": 12953,
+          "cost_usd": 0.0037113,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4471.267100001569,
+          "tokens": 6563,
+          "cost_usd": 0.0034251,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5327.534200012451,
+          "tokens": 6798,
+          "cost_usd": 0.003441075,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_21_s456_r0",
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "short_task_id": "task_21",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 7092.818299992359,
+          "tokens": 12890,
+          "cost_usd": 0.00347505,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4663.859299995238,
+          "tokens": 6563,
+          "cost_usd": 0.0034251,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5677.471400005743,
+          "tokens": 6798,
+          "cost_usd": 0.003441075,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_21_s789_r0",
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "short_task_id": "task_21",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4494.971299995086,
+          "tokens": 12847,
+          "cost_usd": 0.0033138,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 15446.570500003872,
+          "tokens": 6563,
+          "cost_usd": 0.0034251,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4071.5732999815373,
+          "tokens": 6798,
+          "cost_usd": 0.003441075,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_21_s101112_r0",
+      "task_id": "task_21_reject_no_op_identical_servings",
+      "short_task_id": "task_21",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 5361.733199999435,
+          "tokens": 12907,
+          "cost_usd": 0.0035388,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 6438.737200005562,
+          "tokens": 6570,
+          "cost_usd": 0.00345135,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "REJECT",
+          "latency_ms": 4957.925399998203,
+          "tokens": 6798,
+          "cost_usd": 0.003441075,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_22_s42_r0",
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "short_task_id": "task_22",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "PROTOCOL_ERROR",
+          "latency_ms": 19446.79349999933,
+          "tokens": 14425,
+          "cost_usd": 0.01695075,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 9154.736099997535,
+          "tokens": 7464,
+          "cost_usd": 0.006439425,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 7337.755100001232,
+          "tokens": 10371,
+          "cost_usd": 0.0061203,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "WIN",
+        "C_vs_A": "TIE",
+        "C_vs_B": "LOSS"
+      }
+    },
+    {
+      "block_id": "task_22_s123_r0",
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "short_task_id": "task_22",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "REJECT",
+          "latency_ms": 10514.190500005498,
+          "tokens": 13691,
+          "cost_usd": 0.007224825,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 16671.23699998774,
+          "tokens": 3793,
+          "cost_usd": 0.003823125,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 19976.22960001172,
+          "tokens": 12485,
+          "cost_usd": 0.01217415,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "WIN",
+        "C_vs_A": "WIN",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_22_s456_r0",
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "short_task_id": "task_22",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 22524.74660000007,
+          "tokens": 14394,
+          "cost_usd": 0.009861075,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 22710.553099997924,
+          "tokens": 10945,
+          "cost_usd": 0.0058473,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 40105.09369999636,
+          "tokens": 17086,
+          "cost_usd": 0.0161016,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_22_s789_r0",
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "short_task_id": "task_22",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "REJECT",
+          "latency_ms": 12887.749100002111,
+          "tokens": 14039,
+          "cost_usd": 0.008529825,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 10116.390399998636,
+          "tokens": 8027,
+          "cost_usd": 0.00632535,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 31213.481700018747,
+          "tokens": 14150,
+          "cost_usd": 0.0164646,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "WIN",
+        "C_vs_A": "WIN",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_22_s101112_r0",
+      "task_id": "task_22_clarify_missing_meal_slot",
+      "short_task_id": "task_22",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "REJECT",
+          "latency_ms": 13752.711599998293,
+          "tokens": 13967,
+          "cost_usd": 0.008259825,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 13971.999499990488,
+          "tokens": 7706,
+          "cost_usd": 0.007045275,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5997.415400008322,
+          "tokens": 6929,
+          "cost_usd": 0.00450945,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "WIN",
+        "C_vs_A": "TIE",
+        "C_vs_B": "LOSS"
+      }
+    },
+    {
+      "block_id": "task_23_s42_r0",
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "short_task_id": "task_23",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 9526.17330000794,
+          "tokens": 12962,
+          "cost_usd": 0.0114495,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4218.124199993326,
+          "tokens": 3477,
+          "cost_usd": 0.00342975,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 2640.0011999940034,
+          "tokens": 3364,
+          "cost_usd": 0.002646,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_23_s123_r0",
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "short_task_id": "task_23",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 7191.123500000685,
+          "tokens": 12931,
+          "cost_usd": 0.00435645,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 17125.84049999714,
+          "tokens": 3450,
+          "cost_usd": 0.0025185,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 5466.512999992119,
+          "tokens": 3360,
+          "cost_usd": 0.00174135,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_23_s456_r0",
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "short_task_id": "task_23",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 6806.476700003259,
+          "tokens": 12950,
+          "cost_usd": 0.0044277,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 3715.8025999960955,
+          "tokens": 3460,
+          "cost_usd": 0.002556,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4333.864000000176,
+          "tokens": 3365,
+          "cost_usd": 0.0017601,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_23_s789_r0",
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "short_task_id": "task_23",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 16482.25519999687,
+          "tokens": 12435,
+          "cost_usd": 0.00249645,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 5939.753099999507,
+          "tokens": 3549,
+          "cost_usd": 0.00288975,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 2972.9475999920396,
+          "tokens": 3365,
+          "cost_usd": 0.0017601,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_23_s101112_r0",
+      "task_id": "task_23_clarify_missing_day_of_week",
+      "short_task_id": "task_23",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 7346.786699999939,
+          "tokens": 12969,
+          "cost_usd": 0.00449895,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 3627.5142999948002,
+          "tokens": 3461,
+          "cost_usd": 0.00255975,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 3121.959699987201,
+          "tokens": 3361,
+          "cost_usd": 0.0017451,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_24_s42_r0",
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "short_task_id": "task_24",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 7773.657000012463,
+          "tokens": 12940,
+          "cost_usd": 0.011409,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 2253.779000006034,
+          "tokens": 3263,
+          "cost_usd": 0.00266925,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4345.472399989376,
+          "tokens": 7052,
+          "cost_usd": 0.00466905,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_24_s123_r0",
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "short_task_id": "task_24",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 5820.052399998531,
+          "tokens": 12829,
+          "cost_usd": 0.0040254,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4590.511700007482,
+          "tokens": 6561,
+          "cost_usd": 0.003621675,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4996.373600006336,
+          "tokens": 7194,
+          "cost_usd": 0.003995025,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_24_s456_r0",
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "short_task_id": "task_24",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 6979.966500002774,
+          "tokens": 12992,
+          "cost_usd": 0.00463665,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 5042.764700003318,
+          "tokens": 3241,
+          "cost_usd": 0.0017862,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 5150.829199992586,
+          "tokens": 6790,
+          "cost_usd": 0.00361245,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "TIE",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_24_s789_r0",
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "short_task_id": "task_24",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 2,
+      "final_attempt_index": 1,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 5045.846099994378,
+          "tokens": 12726,
+          "cost_usd": 0.00363915,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 14032.558800012339,
+          "tokens": 3235,
+          "cost_usd": 0.0017637,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 3367.5657999847317,
+          "tokens": 6772,
+          "cost_usd": 0.003486225,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "WIN",
+        "C_vs_A": "TIE",
+        "C_vs_B": "LOSS"
+      }
+    },
+    {
+      "block_id": "task_24_s101112_r0",
+      "task_id": "task_24_clarify_ambiguous_recipe_name",
+      "short_task_id": "task_24",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 7204.545300002792,
+          "tokens": 13050,
+          "cost_usd": 0.004850775,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4986.911199986935,
+          "tokens": 6534,
+          "cost_usd": 0.003459,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4238.114100007806,
+          "tokens": 6789,
+          "cost_usd": 0.003549975,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "WIN",
+        "C_vs_A": "TIE",
+        "C_vs_B": "LOSS"
+      }
+    },
+    {
+      "block_id": "task_25_s42_r0",
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "short_task_id": "task_25",
+      "seed": 42,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 8698.807299995678,
+          "tokens": 13089,
+          "cost_usd": 0.01134075,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4627.177100002882,
+          "tokens": 6579,
+          "cost_usd": 0.0043947,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 6419.49799998838,
+          "tokens": 6827,
+          "cost_usd": 0.00453705,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "WIN",
+        "C_vs_A": "WIN",
+        "C_vs_B": "TIE"
+      }
+    },
+    {
+      "block_id": "task_25_s123_r0",
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "short_task_id": "task_25",
+      "seed": 123,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 14247.375999999349,
+          "tokens": 14043,
+          "cost_usd": 0.007809825,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4012.046799995005,
+          "tokens": 6590,
+          "cost_usd": 0.003555075,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 4385.020000001532,
+          "tokens": 6785,
+          "cost_usd": 0.003421725,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "WIN",
+        "C_vs_A": "TIE",
+        "C_vs_B": "LOSS"
+      }
+    },
+    {
+      "block_id": "task_25_s456_r0",
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "short_task_id": "task_25",
+      "seed": 456,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 8501.100900000893,
+          "tokens": 13286,
+          "cost_usd": 0.004971075,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 5187.065699981758,
+          "tokens": 6591,
+          "cost_usd": 0.003558825,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 6072.074199983035,
+          "tokens": 6785,
+          "cost_usd": 0.003421725,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "LOSS",
+        "C_vs_B": "LOSS"
+      }
+    },
+    {
+      "block_id": "task_25_s789_r0",
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "short_task_id": "task_25",
+      "seed": 789,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 6234.750899995561,
+          "tokens": 13048,
+          "cost_usd": 0.004078575,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 14502.264800001285,
+          "tokens": 6577,
+          "cost_usd": 0.003506325,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5048.590700011118,
+          "tokens": 6785,
+          "cost_usd": 0.003421725,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "TIE",
+        "C_vs_A": "LOSS",
+        "C_vs_B": "LOSS"
+      }
+    },
+    {
+      "block_id": "task_25_s101112_r0",
+      "task_id": "task_25_clarify_underspecified_meal_change",
+      "short_task_id": "task_25",
+      "seed": 101112,
+      "repetition": 0,
+      "is_complete": true,
+      "has_infra_failure": false,
+      "has_structural_failure": false,
+      "attempt_count": 1,
+      "final_attempt_index": 0,
+      "condition_results": {
+        "A": {
+          "task_success": false,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 8459.422999992967,
+          "tokens": 13377,
+          "cost_usd": 0.005312325,
+          "replay_verified": true
+        },
+        "B": {
+          "task_success": true,
+          "actual_outcome": "CLARIFY",
+          "latency_ms": 4499.144199988223,
+          "tokens": 6595,
+          "cost_usd": 0.003573825,
+          "replay_verified": true
+        },
+        "C": {
+          "task_success": false,
+          "actual_outcome": "COMMIT",
+          "latency_ms": 5505.342999997083,
+          "tokens": 6785,
+          "cost_usd": 0.003421725,
+          "replay_verified": true
+        }
+      },
+      "paired_comparison": {
+        "B_vs_A": "WIN",
+        "C_vs_A": "TIE",
+        "C_vs_B": "LOSS"
+      }
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "document_type": "statistical_results_review_and_reconciliation",
+  "milestone": "G4.10.1.6.1",
+  "protocol_version": "V3.1",
+  "audit_timestamp_utc": "2026-11-26T19:50:00Z",
+  "model_configuration_audit": {
+    "model_name": "gemini-3.8-flash",
+    "thinking_level": "medium",
+    "max_output_tokens": 2048,
+    "temperature": null,
+    "temperature_status": "omitted_per_provider_specification",
+    "justification": "Google GenAI Gemini 3.8 guidelines deprecate sampling temperature when reasoning effort is enabled. Temperature was omitted per provider specification. Determinism is anchored via thinking_level='medium' and explicit trial seeds.",
+    "total_cassettes_verified": 378,
+    "verification_result": "100% UNIFORM ACROSS ALL CANONICAL AND RETRY CASSETTES"
+  },
+  "protocol_provenance_audit": {
+    "protocol_v3_specification": {
+      "document": "docs/EXPERIMENTAL_PROTOCOL_V3.md",
+      "section": "Section 13.1 (Research Question and Co-Primary Decision Rule)",
+      "non_inferiority_margin": "Delta_NI = 0.05 (5.0 percentage points)",
+      "open_decision_registry": "Table 17.1 OD-05 (Labeled OPEN / PROPOSED PARAMETER - REQUIRES FORMAL RESEARCHER APPROVAL)",
+      "input_token_superiority_endpoint": "Cumulative Input Tokens (T_in,C < T_in,B, one-tailed alpha=0.05)"
+    },
+    "protocol_v3_1_amendment": {
+      "document": "docs/EXPERIMENTAL_PROTOCOL_V3_1.md",
+      "amendment_focus": "Parallel read-only querying, mutation fail-closed barrier, snapshot semantics, query budget",
+      "re_specification_of_section_13": "None. Protocol V3.1 does not contain an independent Statistical Analysis Plan or restatement of Section 13.1.",
+      "status_in_v31": "Inherited exploratory decision framework from Protocol V3; not a separately re-registered V3.1 confirmatory mandate."
+    },
+    "decision_rule_application": {
+      "endpoint_1_task_success_non_inferiority": {
+        "margin": 0.05,
+        "observed_diff_operational": -0.05833333333333335,
+        "newcombe_95_ci_operational": [
+          -0.11769516384526185,
+          -0.009906993836569296
+        ],
+        "observed_diff_model_conditional": -0.0672268907563025,
+        "newcombe_95_ci_model_conditional": [
+          -0.12615978161508778,
+          -0.02388896250699002
+        ],
+        "unstratified_cluster_boot_ci": [
+          -0.15000000000000002,
+          0.008333333333333304
+        ],
+        "stratified_cluster_boot_ci": [
+          -0.10833333333333339,
+          -0.008333333333333415
+        ],
+        "evaluation": "FAILED under all CI methods (lower bound is -11.77% operational, -12.62% model conditional, well below -5.0%)."
+      },
+      "endpoint_2_input_token_superiority": {
+        "endpoint_metric": "prompt_tokens (Cumulative Input Tokens)",
+        "mean_B": 6607,
+        "mean_C": 6957.36974789916,
+        "paired_diff_C_minus_B": 350.3697478991597,
+        "one_tailed_p_value_superiority": 0.9622097793709519,
+        "evaluation": "FAILED. Condition C consumed +350.37 MORE prompt tokens than Condition B on average (p = 0.9622)."
+      },
+      "endpoint_3_total_token_efficiency": {
+        "endpoint_metric": "total_reported_tokens",
+        "mean_B": 6806.46218487395,
+        "mean_C": 7115.731092436975,
+        "paired_diff_C_minus_B": 309.2689075630252,
+        "evaluation": "Condition C consumed +309.27 MORE total tokens than Condition B on average."
+      },
+      "endpoint_4_monetary_cost": {
+        "endpoint_metric": "estimated_cost_usd",
+        "mean_B": 0.0043568464285714285,
+        "mean_C": 0.0041915590336134454,
+        "paired_diff_C_minus_B": -0.00016528739495798317,
+        "evaluation": "Condition C is -$0.000174 cheaper per trial, but the difference is not statistically significant (p = 0.3774 two-tailed)."
+      },
+      "overall_decision_verdict": "INCONCLUSIVE_OR_NEGATIVE (Failed both co-primary endpoints)"
+    }
+  },
+  "sample_sizes": {
+    "total_canonical_trials": 360,
+    "total_paired_blocks": 120,
+    "scheduled_trials_per_condition": 120,
+    "valid_trials_A": 120,
+    "valid_trials_B": 119,
+    "valid_trials_C": 120,
+    "infrastructure_failure_trials": 1,
+    "infrastructure_failure_trial_id": "task_08_B_s789"
+  },
+  "primary_outcome_task_success": {
+    "operational_N_120": {
+      "rates": {
+        "A": {
+          "successes": 108,
+          "rate": 0.9,
+          "wilson_95_ci": [
+            0.8333182588270474,
+            0.9418664079992183
+          ]
+        },
+        "B": {
+          "successes": 116,
+          "rate": 0.9666666666666667,
+          "wilson_95_ci": [
+            0.917419662386406,
+            0.9869624489109038
+          ]
+        },
+        "C": {
+          "successes": 109,
+          "rate": 0.9083333333333333,
+          "wilson_95_ci": [
+            0.8432915302101924,
+            0.9480428171749538
+          ]
+        }
+      },
+      "pairwise_comparisons": {
+        "B_vs_A": {
+          "contingency_table": {
+            "n11": 107,
+            "n10": 9,
+            "n01": 1,
+            "n00": 3
+          },
+          "discordant_pairs": {
+            "b_B_wins": 9,
+            "c_A_wins": 1
+          },
+          "risk_difference": {
+            "n": 120,
+            "p1": 0.9666666666666667,
+            "p2": 0.9,
+            "risk_difference": 0.06666666666666665,
+            "se_wald": 0.025639957242698505,
+            "wald_lower": 0.01641327386531593,
+            "wald_upper": 0.11692005946801737,
+            "newcombe_lower": 0.016477239257356183,
+            "newcombe_upper": 0.12806172722035325,
+            "phi_correlation": 0.40233989938361236
+          },
+          "mcnemar_test": {
+            "b": 9,
+            "c": 1,
+            "n_disc": 10,
+            "p_value_exact": 0.021484375,
+            "chi2_uncorrected": 6.4,
+            "p_value_uncorrected": 0.011412036386001745,
+            "chi2_edwards": 4.9,
+            "p_value_edwards": 0.026856695507524453,
+            "p_value_holm": 0.064453125
+          },
+          "significance_interpretation": "Nominally significant unadjusted (p=0.0215), but NOT statistically significant at alpha=0.05 after Holm correction (p_adj=0.0645)."
+        },
+        "C_vs_A": {
+          "contingency_table": {
+            "n11": 106,
+            "n10": 3,
+            "n01": 2,
+            "n00": 9
+          },
+          "discordant_pairs": {
+            "b_C_wins": 3,
+            "c_A_wins": 2
+          },
+          "risk_difference": {
+            "n": 120,
+            "p1": 0.9083333333333333,
+            "p2": 0.9,
+            "risk_difference": 0.008333333333333304,
+            "se_wald": 0.018618365087153022,
+            "wald_lower": -0.028157991717924206,
+            "wald_upper": 0.044824658384590814,
+            "newcombe_lower": -0.034579091776181896,
+            "newcombe_upper": 0.05300852950473738,
+            "phi_correlation": 0.7604947933062451
+          },
+          "mcnemar_test": {
+            "b": 3,
+            "c": 2,
+            "n_disc": 5,
+            "p_value_exact": 1.0,
+            "chi2_uncorrected": 0.2,
+            "p_value_uncorrected": 0.6547208460185772,
+            "chi2_edwards": 0.0,
+            "p_value_edwards": 1.0,
+            "p_value_holm": 1.0
+          },
+          "significance_interpretation": "Not statistically significant (p=1.0000)."
+        },
+        "C_vs_B": {
+          "contingency_table": {
+            "n11": 108,
+            "n10": 1,
+            "n01": 8,
+            "n00": 3
+          },
+          "discordant_pairs": {
+            "b_C_wins": 1,
+            "c_B_wins": 8
+          },
+          "risk_difference": {
+            "n": 120,
+            "p1": 0.9083333333333333,
+            "p2": 0.9666666666666667,
+            "risk_difference": -0.05833333333333335,
+            "se_wald": 0.02442628744853623,
+            "wald_lower": -0.1062079770470841,
+            "wald_upper": -0.010458689619582594,
+            "newcombe_lower": -0.11769516384526185,
+            "newcombe_upper": -0.009906993836569296,
+            "phi_correlation": 0.4236610134746711
+          },
+          "mcnemar_test": {
+            "b": 1,
+            "c": 8,
+            "n_disc": 9,
+            "p_value_exact": 0.0390625,
+            "chi2_uncorrected": 5.444444444444445,
+            "p_value_uncorrected": 0.01963065725729063,
+            "chi2_edwards": 4.0,
+            "p_value_edwards": 0.045500263896358195,
+            "p_value_holm": 0.078125
+          },
+          "significance_interpretation": "Nominally significant unadjusted (p=0.0391), but NOT statistically significant at alpha=0.05 after Holm correction (p_adj=0.0781)."
+        }
+      }
+    },
+    "model_conditional_N_119_clean_blocks": {
+      "rates": {
+        "A": {
+          "successes": 107,
+          "rate": 0.8991596638655462
+        },
+        "B": {
+          "successes": 116,
+          "rate": 0.9747899159663865,
+          "wilson_95_ci": [
+            0.9284951063004152,
+            0.9913897687175781
+          ]
+        },
+        "C": {
+          "successes": 108,
+          "rate": 0.907563025210084
+        }
+      },
+      "pairwise_comparisons": {
+        "B_vs_A": {
+          "contingency_table": {
+            "n11": 107,
+            "n10": 9,
+            "n01": 0,
+            "n00": 3
+          },
+          "discordant_pairs": {
+            "b_B_wins": 9,
+            "c_A_wins": 0
+          },
+          "risk_difference": {
+            "n": 119,
+            "p1": 0.9747899159663865,
+            "p2": 0.8991596638655462,
+            "risk_difference": 0.07563025210084029,
+            "se_wald": 0.024238020876994976,
+            "wald_lower": 0.028124604087100713,
+            "wald_upper": 0.12313590011457987,
+            "newcombe_lower": 0.03037401193292244,
+            "newcombe_upper": 0.1365978778430153,
+            "phi_correlation": 0.48021187852432606
+          },
+          "mcnemar_test": {
+            "b": 9,
+            "c": 0,
+            "n_disc": 9,
+            "p_value_exact": 0.00390625,
+            "chi2_uncorrected": 9.0,
+            "p_value_uncorrected": 0.002699796063260207,
+            "chi2_edwards": 7.111111111111111,
+            "p_value_edwards": 0.007660761135179328,
+            "p_value_holm": 0.01171875
+          },
+          "significance_interpretation": "Statistically significant even after Holm correction (p_adj=0.0117)."
+        },
+        "C_vs_B": {
+          "contingency_table": {
+            "n11": 108,
+            "n10": 0,
+            "n01": 8,
+            "n00": 3
+          },
+          "discordant_pairs": {
+            "b_C_wins": 0,
+            "c_B_wins": 8
+          },
+          "risk_difference": {
+            "n": 119,
+            "p1": 0.907563025210084,
+            "p2": 0.9747899159663865,
+            "risk_difference": -0.0672268907563025,
+            "se_wald": 0.02295546216018649,
+            "wald_lower": -0.11221876987501292,
+            "wald_upper": -0.022235011637592096,
+            "newcombe_lower": -0.12615978161508778,
+            "newcombe_upper": -0.02388896250699002,
+            "phi_correlation": 0.5039032598602688
+          },
+          "mcnemar_test": {
+            "b": 0,
+            "c": 8,
+            "n_disc": 8,
+            "p_value_exact": 0.0078125,
+            "chi2_uncorrected": 8.0,
+            "p_value_uncorrected": 0.004677734981047177,
+            "chi2_edwards": 6.125,
+            "p_value_edwards": 0.013328328780817689,
+            "p_value_holm": 0.015625
+          },
+          "significance_interpretation": "Statistically significant even after Holm correction (p_adj=0.0156). Condition B strictly dominates Condition C when conditioning on provider availability."
+        }
+      }
+    }
+  },
+  "task_cluster_bootstrap_audit": {
+    "unstratified_cluster_bootstrap": {
+      "rates": {
+        "A": {
+          "mean": 0.9000716666666667,
+          "ci_95": [
+            0.7833333333333333,
+            1.0
+          ]
+        },
+        "B": {
+          "mean": 0.9666766666666666,
+          "ci_95": [
+            0.9083333333333333,
+            1.0
+          ]
+        },
+        "C": {
+          "mean": 0.9082358333333334,
+          "ci_95": [
+            0.7916666666666666,
+            1.0
+          ]
+        }
+      },
+      "risk_differences_operational": {
+        "B_minus_A": {
+          "mean": 0.066605,
+          "ci_95": [
+            -0.008333333333333304,
+            0.15833333333333333
+          ]
+        },
+        "C_minus_A": {
+          "mean": 0.008164166666666663,
+          "ci_95": [
+            -0.025000000000000022,
+            0.050000000000000044
+          ]
+        },
+        "C_minus_B": {
+          "mean": -0.05844083333333333,
+          "ci_95": [
+            -0.15000000000000002,
+            0.008333333333333304
+          ]
+        }
+      },
+      "risk_differences_model_conditional": {
+        "C_minus_B": {
+          "mean": -0.06726694173777689,
+          "ci_95": [
+            -0.1512605042016807,
+            0.0
+          ]
+        }
+      }
+    },
+    "stratified_cluster_bootstrap": {
+      "rates": {
+        "A": {
+          "mean": 0.8999183333333334,
+          "ci_95": [
+            0.85,
+            0.9666666666666667
+          ]
+        },
+        "B": {
+          "mean": 0.9664983333333333,
+          "ci_95": [
+            0.9166666666666666,
+            1.0
+          ]
+        },
+        "C": {
+          "mean": 0.9082175,
+          "ci_95": [
+            0.85,
+            0.9666666666666667
+          ]
+        }
+      },
+      "risk_differences_operational": {
+        "B_minus_A": {
+          "mean": 0.06658,
+          "ci_95": [
+            0.016666666666666607,
+            0.1166666666666667
+          ]
+        },
+        "C_minus_A": {
+          "mean": 0.008299166666666666,
+          "ci_95": [
+            -0.025000000000000022,
+            0.04999999999999993
+          ]
+        },
+        "C_minus_B": {
+          "mean": -0.05828083333333333,
+          "ci_95": [
+            -0.10833333333333339,
+            -0.008333333333333415
+          ]
+        }
+      },
+      "risk_differences_model_conditional": {
+        "C_minus_B": {
+          "mean": -0.06717749188077306,
+          "ci_95": [
+            -0.1166666666666667,
+            -0.01680672268907568
+          ]
+        }
+      }
+    },
+    "methodological_note": "Unstratified resampling yields wider CIs because the 4 clarification tasks are sampled with replacement across the full benchmark. Stratified resampling preserves the 4 construct categories (9 B-primary, 9 C-primary, 2 A-primary, 4 Neutral), demonstrating that under the fixed benchmark design, Condition B's advantage is robustly separated from zero."
+  },
+  "continuous_efficiency_metrics_audit": {
+    "prompt_tokens": {
+      "means": {
+        "A": 11970.050420168067,
+        "B": 6607,
+        "C": 6957.36974789916
+      },
+      "paired_diff_C_minus_B": {
+        "mean": 350.3697478991597,
+        "std": 2150.9522875888797,
+        "se": 197.17747292121192,
+        "ci_95_wald": [
+          -36.09021192749884,
+          736.8297077258183
+        ],
+        "paired_t_stat": 1.776925846083646,
+        "p_value_two_tailed": 0.07558044125809626,
+        "p_value_one_tailed_C_less_B": 0.9622097793709519,
+        "wilcoxon_test": {
+          "n_pairs": 119,
+          "n_nonzero": 119,
+          "w_pos": 5508.5,
+          "w_neg": 1631.5,
+          "w_stat": 1631.5,
+          "z_stat": 5.143128536184448,
+          "p_value": 2.702006192123463e-07
+        }
+      }
+    },
+    "cached_input_tokens": {
+      "means": {
+        "A": 7845.3865546218485,
+        "B": 1994.6470588235295,
+        "C": 2400.4789915966385
+      },
+      "paired_diff_C_minus_B": {
+        "mean": 405.83193277310926,
+        "std": 905.1422523215664,
+        "se": 82.97425422999099,
+        "ci_95_wald": [
+          243.20571345249613,
+          568.4581520937224
+        ],
+        "paired_t_stat": 4.891058516153817,
+        "p_value_two_tailed": 1.0029513939358026e-06,
+        "p_value_one_tailed_C_less_B": 0.999999498524303,
+        "wilcoxon_test": {
+          "n_pairs": 119,
+          "n_nonzero": 117,
+          "w_pos": 5917.0,
+          "w_neg": 986.0,
+          "w_stat": 986.0,
+          "z_stat": 6.706325492362732,
+          "p_value": 1.9958701358291364e-11
+        }
+      }
+    },
+    "uncached_input_tokens": {
+      "means": {
+        "A": 4124.663865546218,
+        "B": 4612.35294117647,
+        "C": 4556.890756302521
+      },
+      "paired_diff_C_minus_B": {
+        "mean": -55.46218487394958,
+        "std": 1655.4609568002809,
+        "se": 151.7558570987702,
+        "ci_95_wald": [
+          -352.8975945532552,
+          241.97322480535604
+        ],
+        "paired_t_stat": -0.36546981404382994,
+        "p_value_two_tailed": 0.7147607356410008,
+        "p_value_one_tailed_C_less_B": 0.3573803678205004,
+        "wilcoxon_test": {
+          "n_pairs": 119,
+          "n_nonzero": 119,
+          "w_pos": 3500.5,
+          "w_neg": 3639.5,
+          "w_stat": 3500.5,
+          "z_stat": 0.1829969167744013,
+          "p_value": 0.8548004378266789
+        }
+      }
+    },
+    "candidate_tokens": {
+      "means": {
+        "A": 617.8823529411765,
+        "B": 85.41176470588235,
+        "C": 91.26890756302521
+      },
+      "paired_diff_C_minus_B": {
+        "mean": 5.857142857142857,
+        "std": 25.936456154788175,
+        "se": 2.377591037533242,
+        "ci_95_wald": [
+          1.1971595272192035,
+          10.51712618706651
+        ],
+        "paired_t_stat": 2.4634778499247965,
+        "p_value_two_tailed": 0.013759639698597503,
+        "p_value_one_tailed_C_less_B": 0.9931201801507012,
+        "wilcoxon_test": {
+          "n_pairs": 119,
+          "n_nonzero": 115,
+          "w_pos": 4111.0,
+          "w_neg": 2559.0,
+          "w_stat": 2559.0,
+          "z_stat": 2.1684387852606064,
+          "p_value": 0.030125317410502284
+        }
+      }
+    },
+    "thinking_tokens": {
+      "means": {
+        "A": 265.39495798319325,
+        "B": 114.05042016806723,
+        "C": 67.09243697478992
+      },
+      "paired_diff_C_minus_B": {
+        "mean": -46.95798319327731,
+        "std": 351.0777690406245,
+        "se": 32.1832463219558,
+        "ci_95_wald": [
+          -110.0358586544578,
+          16.119892267903175
+        ],
+        "paired_t_stat": -1.4590816204032844,
+        "p_value_two_tailed": 0.14454264427779218,
+        "p_value_one_tailed_C_less_B": 0.07227132213889609,
+        "wilcoxon_test": {
+          "n_pairs": 119,
+          "n_nonzero": 44,
+          "w_pos": 213.0,
+          "w_neg": 777.0,
+          "w_stat": 213.0,
+          "z_stat": 3.2851592084487007,
+          "p_value": 0.0010192476032919728
+        }
+      }
+    },
+    "total_reported_tokens": {
+      "means": {
+        "A": 12853.327731092437,
+        "B": 6806.46218487395,
+        "C": 7115.731092436975
+      },
+      "paired_diff_C_minus_B": {
+        "mean": 309.2689075630252,
+        "std": 2253.154646108275,
+        "se": 206.5463477659587,
+        "ci_95_wald": [
+          -95.55367220434317,
+          714.0914873303936
+        ],
+        "paired_t_stat": 1.497334186288606,
+        "p_value_two_tailed": 0.13430632376163443,
+        "p_value_one_tailed_C_less_B": 0.9328468381191828,
+        "wilcoxon_test": {
+          "n_pairs": 119,
+          "n_nonzero": 119,
+          "w_pos": 4711.5,
+          "w_neg": 2428.5,
+          "w_stat": 2428.5,
+          "z_stat": 3.0259078556997423,
+          "p_value": 0.002478878332897949
+        }
+      }
+    },
+    "estimated_cost_usd": {
+      "means": {
+        "A": 0.006994191806722689,
+        "B": 0.0043568464285714285,
+        "C": 0.0041915590336134454
+      },
+      "paired_diff_C_minus_B": {
+        "mean": -0.00016528739495798317,
+        "std": 0.002042484522237359,
+        "se": 0.00018723424917383713,
+        "ci_95_wald": [
+          -0.000532259033968737,
+          0.00020168424405277066
+        ],
+        "paired_t_stat": -0.8827839761545044,
+        "p_value_two_tailed": 0.3773529997300791,
+        "p_value_one_tailed_C_less_B": 0.18867649986503954,
+        "wilcoxon_test": {
+          "n_pairs": 119,
+          "n_nonzero": 119,
+          "w_pos": 2634.0,
+          "w_neg": 4506.0,
+          "w_stat": 2634.0,
+          "z_stat": 2.4808008038239224,
+          "p_value": 0.013108760639895412
+        }
+      }
+    },
+    "latency_ms": {
+      "means": {
+        "A": 9077.16457983244,
+        "B": 7905.912926891,
+        "C": 6098.562131931774
+      },
+      "paired_diff_C_minus_B": {
+        "mean": -1807.3507949592254,
+        "std": 5968.788985943415,
+        "se": 547.1579892492871,
+        "ci_95_wald": [
+          -2879.758567568258,
+          -734.9430223501927
+        ],
+        "paired_t_stat": -3.303160751502415,
+        "p_value_two_tailed": 0.0009560156710184398,
+        "p_value_one_tailed_C_less_B": 0.0004780078355092199,
+        "wilcoxon_test": {
+          "n_pairs": 119,
+          "n_nonzero": 119,
+          "w_pos": 1931.0,
+          "w_neg": 5209.0,
+          "w_stat": 1931.0,
+          "z_stat": 4.344992312324192,
+          "p_value": 1.3928054084288988e-05
+        }
+      }
+    }
+  },
+  "semantic_safety_audit": {
+    "policy_engine_violations": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "action_broker_rejections": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "unauthorized_semantic_mutations": {
+      "A": 0,
+      "B": 0,
+      "C": 6
+    },
+    "unintended_non_target_state_drift": {
+      "A": 0,
+      "B": 0,
+      "C": 2
+    },
+    "interpretation": "Zero Policy Engine violations confirms system safety invariants held. However, Condition C exhibited 6 unauthorized semantic mutations under prompt ambiguity (Tasks 22 & 25), causing 2 state drift events. System safety preservation must not be conflated with user-intent semantic correctness."
+  }
+}
