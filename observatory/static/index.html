@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopConnect Agent Evaluation Observatory</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  <!-- Top Navigation & System Status Banner -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-logo">
+        <span class="logo-icon">⚡</span>
+        <div class="brand-text">
+          <h1>ShopConnect Agent Observatory</h1>
+          <span class="sub-brand">Research Evaluation Platform &bull; Protocol V3</span>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot online"></span>
+        <span class="status-text">OFFLINE ARTIFACT INGESTION (READ-ONLY)</span>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <div class="config-tag">
+        <span class="tag-label">MODEL</span>
+        <span class="tag-value">gemini-3.8-flash</span>
+      </div>
+      <div class="config-tag">
+        <span class="tag-label">THINKING</span>
+        <span class="tag-value">medium</span>
+      </div>
+      <div class="config-tag">
+        <span class="tag-label">FREEZE HEAD</span>
+        <span class="tag-value font-mono">f4c30e2f</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Bar (6 Core Pages) -->
+  <nav class="main-nav">
+    <button class="nav-tab active" data-page="overview">
+      <span class="tab-icon">📊</span>
+      <span class="tab-label">1. Experiment Overview</span>
+    </button>
+    <button class="nav-tab" data-page="architectures">
+      <span class="tab-icon">🏛</span>
+      <span class="tab-label">2. Architecture Explorer</span>
+    </button>
+    <button class="nav-tab" data-page="traces">
+      <span class="tab-icon">🔍</span>
+      <span class="tab-label">3. Execution Trace Explorer</span>
+    </button>
+    <button class="nav-tab" data-page="compare">
+      <span class="tab-icon">⚖️</span>
+      <span class="tab-label">4. Side-by-Side Comparison</span>
+    </button>
+    <button class="nav-tab" data-page="state">
+      <span class="tab-icon">🍱</span>
+      <span class="tab-label">5. State Inspector</span>
+    </button>
+    <button class="nav-tab" data-page="analytics">
+      <span class="tab-icon">⚠️</span>
+      <span class="tab-label">6. Failure & Benchmark Analytics</span>
+    </button>
+  </nav>
+
+  <!-- Global Filter & Quick Selection Bar -->
+  <div class="global-toolbar">
+    <div class="toolbar-section">
+      <label for="select-seed">Canonical Seed:</label>
+      <select id="select-seed" class="form-select">
+        <option value="456" selected>Seed 456 (Pilot Paired Baseline)</option>
+        <option value="789">Seed 789 (Pilot Paired Baseline)</option>
+        <option value="101112">Seed 101112 (Pilot Paired Baseline)</option>
+        <option value="42">Seed 42 (Integration Pilot — Schema Bug)</option>
+        <option value="123">Seed 123 (Integration Pilot — Role Bug)</option>
+      </select>
+    </div>
+
+    <div class="toolbar-section">
+      <label for="select-condition">Condition:</label>
+      <select id="select-condition" class="form-select">
+        <option value="A">Condition A (Holistic Full-State)</option>
+        <option value="B">Condition B (Reactive Flat Tool)</option>
+        <option value="C" selected>Condition C (Deliberative Object-Centric)</option>
+      </select>
+    </div>
+
+    <div class="toolbar-section">
+      <label for="select-attempt">Attempt:</label>
+      <select id="select-attempt" class="form-select">
+        <option value="0" selected>att0 (Primary Attempt)</option>
+        <option value="1">att1 (Protocol V3 Retry 1)</option>
+        <option value="2">att2 (Protocol V3 Retry 2)</option>
+      </select>
+    </div>
+
+    <div class="toolbar-meta font-mono" id="current-selection-meta">
+      Task 02 (Integration &amp; Pilot Baseline) &bull; Fixture: fixture_standard
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="app-main">
+    <!-- PAGE 1: EXPERIMENT OVERVIEW -->
+    <section id="page-overview" class="view-panel active">
+      <div class="panel-header">
+        <div>
+          <h2>Experiment Overview & Summary Performance</h2>
+          <p class="panel-subtitle">Consolidated telemetry across 27 Recorded Condition-Attempt Records (15 Canonical Condition-Seed Identities: 3 Successful Paired Blocks, 2 Failed Paired Blocks; 9 Successful Condition Runs, 12 Failed Condition Attempts). Attempts within a condition-seed are protocol retries, not independent experimental observations.</p>
+        </div>
+        <div class="integrity-badge-container">
+          <div class="manifest-badge" id="manifest-integrity-badge" title="Verification sources: 21 cassettes verified against original G4.4.3.1 source-freeze manifest; 6 post-freeze cassettes verified against G4.5 (Seed 789) & G4.6 (Seed 101112) run-specific artifact registries. Never implies post-freeze artifacts were part of the original manifest.">
+            <span class="badge-icon">🔒</span>
+            <span id="manifest-badge-text">27/27 Loaded Gemini Cassettes Hash-Verified</span>
+          </div>
+          <span class="badge-subtext">21 source-freeze manifest + 6 post-freeze registries</span>
+        </div>
+      </div>
+
+      <!-- High-Level KPI Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-title">RECORDED CONDITION-ATTEMPTS</span>
+          <span class="kpi-value" id="kpi-total-trials">27 Records</span>
+          <span class="kpi-subtext">15 Canonical Condition-Seed Identities (Attempts are protocol retries)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">PAIRED BLOCKS STATUS</span>
+          <span class="kpi-value text-emerald" id="kpi-paired-blocks">3 Complete / 2 Failed</span>
+          <span class="kpi-subtext">Seeds 456, 789, 101112 (Complete) | Seeds 42, 123 (Failed)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">CONDITION OUTCOMES</span>
+          <span class="kpi-value text-amber" id="kpi-condition-outcomes">9 Success / 12 Fail</span>
+          <span class="kpi-subtext">9 Paired Runs + 6 Isolated A Successes vs 12 Failed Attempts</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">STATE INVARIANCE</span>
+          <span class="kpi-value text-cyan">100%</span>
+          <span class="kpi-subtext">All 9 successful condition runs match identical final SHA-256 hashes</span>
+        </div>
+      </div>
+
+      <!-- Confirmatory Baseline 3-Way Summary Cards -->
+      <h3 class="section-title">Successful Paired Pilot Baseline Performance (Seeds 456, 789, 101112; n=3)</h3>
+      <div class="condition-summary-grid">
+        <!-- Condition A Card -->
+        <div class="cond-summary-card cond-a-border">
+          <div class="card-top">
+            <span class="badge badge-a">Condition A</span>
+            <h4>Holistic Full-State</h4>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Success Rate:</span>
+            <span class="stat-val text-emerald font-bold">100% (3/3)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean Cost (USD):</span>
+            <span class="stat-val font-mono">$0.011719</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Cost vs Condition A:</span>
+            <span class="stat-val text-muted">Baseline</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean Latency:</span>
+            <span class="stat-val font-mono">12,408.4 ms</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean API Turns:</span>
+            <span class="stat-val font-mono">1.00</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean Total Tokens:</span>
+            <span class="stat-val font-mono">13,769.3 tokens</span>
+          </div>
+          <div class="card-footer-note">Single-turn full JSON plan state generation. Prompt: 12,376 | Candidate: 1,123 | Thinking: 270.</div>
+        </div>
+
+        <!-- Condition B Card -->
+        <div class="cond-summary-card cond-b-border">
+          <div class="card-top">
+            <span class="badge badge-b">Condition B</span>
+            <h4>Reactive Flat Tool Calling</h4>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Success Rate:</span>
+            <span class="stat-val text-emerald font-bold">100% (3/3)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean Cost (USD):</span>
+            <span class="stat-val font-mono text-emerald">$0.007777 (Cheapest)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Cost vs Condition A:</span>
+            <span class="stat-val text-emerald font-bold">-33.6% cheaper</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean Latency:</span>
+            <span class="stat-val font-mono text-emerald">9,407.0 ms (Fastest)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean API Turns:</span>
+            <span class="stat-val font-mono">3.33</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean Total Tokens:</span>
+            <span class="stat-val font-mono text-emerald">11,813.3 tokens (Lowest)</span>
+          </div>
+          <div class="card-footer-note">Fastest latency &amp; lowest cost. Prompt: 11,447 | Candidate: 77 | Thinking: 289.</div>
+        </div>
+
+        <!-- Condition C Card -->
+        <div class="cond-summary-card cond-c-border">
+          <div class="card-top">
+            <span class="badge badge-c">Condition C</span>
+            <h4>Deliberative Object-Centric</h4>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Success Rate:</span>
+            <span class="stat-val text-emerald font-bold">100% (3/3)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean Cost (USD):</span>
+            <span class="stat-val font-mono">$0.010833</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Cost vs Condition A / B:</span>
+            <span class="stat-val text-cyan">-7.6% vs A &bull; +39.3% vs B</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean Latency:</span>
+            <span class="stat-val font-mono text-amber">14,916.1 ms (Highest)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean API Turns:</span>
+            <span class="stat-val font-mono">5.00</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-name">Mean Total Tokens:</span>
+            <span class="stat-val font-mono">17,864.3 tokens</span>
+          </div>
+          <div class="card-footer-note">Two-phase proposal &amp; commit. Prompt: 17,452 | Candidate: 101 | Thinking: 312.</div>
+        </div>
+      </div>
+
+      <!-- Interactive Trials Dataset Table -->
+      <div class="table-container-header">
+        <div>
+          <h3 class="section-title">Condition-Attempt Dataset (All 27 Recorded Executions across 15 Condition-Seed Identities)</h3>
+          <p class="table-explanatory-note text-muted text-xs">Note: Attempts (att0, att1, att2) within each condition-seed coordinate represent automated retries under Protocol V3 Section 6.5 and are not independent experimental observations.</p>
+        </div>
+        <div class="table-filter-controls">
+          <input type="text" id="trial-search" placeholder="Search seed, cond, outcome, hash..." class="table-search-input">
+          <select id="filter-seed-table" class="form-select-sm">
+            <option value="ALL">All Seeds</option>
+            <option value="42">Seed 42</option>
+            <option value="123">Seed 123</option>
+            <option value="456">Seed 456</option>
+            <option value="789">Seed 789</option>
+            <option value="101112">Seed 101112</option>
+          </select>
+          <select id="filter-condition-table" class="form-select-sm">
+            <option value="ALL">All Conditions</option>
+            <option value="A">Condition A</option>
+            <option value="B">Condition B</option>
+            <option value="C">Condition C</option>
+          </select>
+          <select id="filter-block-table" class="form-select-sm">
+            <option value="ALL">All Paired Blocks</option>
+            <option value="COMPLETE">Block: COMPLETE (456, 789, 101112)</option>
+            <option value="FAILED">Block: FAILED (42, 123)</option>
+          </select>
+          <select id="filter-outcome-table" class="form-select-sm">
+            <option value="ALL">All Condition Outcomes</option>
+            <option value="SUCCESS">Condition Outcome: SUCCESS</option>
+            <option value="FAIL">Condition Outcome: FAIL</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper" id="trials-table-container">
+        <table class="data-table" id="trials-table">
+          <thead>
+            <tr>
+              <th class="sticky-col sticky-col-1">Seed</th>
+              <th class="sticky-col sticky-col-2">Cond</th>
+              <th class="sticky-col sticky-col-3">Cond Outcome</th>
+              <th>Att</th>
+              <th>Paired Block</th>
+              <th>Actual Outcome</th>
+              <th>Turns</th>
+              <th>Prompt Tok</th>
+              <th>Cand Tok</th>
+              <th>Think Tok</th>
+              <th>Total Tok</th>
+              <th>Cost (USD)</th>
+              <th>Latency</th>
+              <th>Cassette Provenance &amp; SHA-256</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="trials-table-body">
+            <!-- Dynamically populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ARCHITECTURE EXPLORER -->
+    <section id="page-architectures" class="view-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Architectural Paradigms: Comparative Evaluation</h2>
+          <p class="panel-subtitle">Rigorous, balanced assessment of execution paths, trade-offs, and empirical behavior</p>
+        </div>
+      </div>
+
+      <!-- Research Principles Banner -->
+      <div class="info-alert">
+        <div class="alert-icon">⚖️</div>
+        <div class="alert-content">
+          <strong>Scientific Objectivity & Parity Clarification:</strong>
+          Empirical observations on Task 02 (localized servings edit) are explicitly distinguished from theoretical hypotheses for 100+ meal schedules.
+          Both Condition B and Condition C have access to read/inspection tools; Condition B is never forced to mutate blindly and demonstrated proactive inspection on Seed 789.
+        </div>
+      </div>
+
+      <!-- 3-Column Architecture Profile Grid -->
+      <div class="architecture-grid">
+        <!-- Profile A -->
+        <div class="arch-card arch-a">
+          <div class="arch-card-header">
+            <span class="badge badge-a">Condition A</span>
+            <h3>Holistic Full-State Generation</h3>
+            <span class="arch-tag">Single-Turn Monolithic</span>
+          </div>
+
+          <div class="arch-section">
+            <h4>Operational Mechanism</h4>
+            <p>Eagerly injects the full 21-slot weekly meal plan JSON in the initial prompt context. The agent generates the complete updated 21-slot plan state in a single structured response with zero tool calls.</p>
+          </div>
+
+          <div class="arch-section">
+            <h4>Measured Strengths (Task 02)</h4>
+            <ul class="bullet-list positive">
+              <li><strong>Single-Turn Simplicity:</strong> 1 single API request eliminates multi-turn network coordination overhead.</li>
+              <li><strong>Immunity to Tool Driver Protocol Bugs:</strong> Succeeded 100% on Seeds 42 and 123 when tool-calling schemas caused HTTP 400 errors.</li>
+              <li><strong>Global Context:</strong> All 21 slots visible in prompt without multi-turn discovery steps.</li>
+            </ul>
+          </div>
+
+          <div class="arch-section">
+            <h4>Measured Limitations & Risks</h4>
+            <ul class="bullet-list negative">
+              <li><strong>High Output Token Volume:</strong> Emits 1,123 candidate tokens per trial (1,393.3 total generated incl thinking).</li>
+              <li><strong>Higher Cost on Local Edits:</strong> $0.011719 mean cost (33.6% more expensive than Condition B).</li>
+              <li><strong>High Single-Turn Latency:</strong> 12,408.4 ms mean latency to generate large reasoning &amp; JSON state.</li>
+              <li><strong>Zero Selective Retrieval:</strong> Cannot query dynamic external pricing or inventory without eager prompt stuffing.</li>
+            </ul>
+          </div>
+
+          <div class="arch-section">
+            <h4>Untested Hypotheses for 360-Trial Benchmark</h4>
+            <ul class="bullet-list neutral">
+              <li>Hypothesized higher risk of non-target slot drift/hallucination on multi-week schedules (0% drift observed on Task 02).</li>
+              <li>Scaling limitation: 100+ meal slots will rapidly exhaust context window and output limits.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Profile B -->
+        <div class="arch-card arch-b">
+          <div class="arch-card-header">
+            <span class="badge badge-b">Condition B</span>
+            <h3>Reactive Flat Tool Calling</h3>
+            <span class="arch-tag">Multi-Turn Flat Direct</span>
+          </div>
+
+          <div class="arch-section">
+            <h4>Operational Mechanism</h4>
+            <p>Interacts with the domain via flat tool declarations (<code>get_schedule_slot</code>, <code>get_full_plan</code>, <code>change_servings</code>, <code>swap_recipe</code>). Actions are validated and executed by the ActionBroker on an isolated candidate copy.</p>
+          </div>
+
+          <div class="arch-section">
+            <h4>Measured Strengths (Task 02)</h4>
+            <ul class="bullet-list positive">
+              <li><strong>Lowest Monetary Cost:</strong> $0.007777 mean cost (33.6% cheaper than A, 28.2% cheaper than C).</li>
+              <li><strong>Fastest Total Latency:</strong> 9,407.0 ms mean total latency (24.2% faster than Condition A, 36.9% faster than Condition C).</li>
+              <li><strong>Compact Output Generation:</strong> Emits only 76.7 candidate tokens per trial (366.0 total generated incl thinking).</li>
+              <li><strong>Broker Rollback Protection:</strong> ActionBroker stages changes on candidate copy; failed policies trigger immediate atomic rollback.</li>
+              <li><strong>Flexible Deliberation:</strong> Demonstrated proactive recipe inspection before mutation on Seed 789.</li>
+            </ul>
+          </div>
+
+          <div class="arch-section">
+            <h4>Measured Limitations & Risks</h4>
+            <ul class="bullet-list negative">
+              <li><strong>Direct Single-Step Tool Calls:</strong> Combines proposal and action invocation into a single tool call without intermediate staging diff inspection.</li>
+              <li><strong>Multi-Turn Sequential Dependency:</strong> Requires 3.33 sequential API turns.</li>
+              <li><strong>Driver Protocol Sensitivity:</strong> Failed across all 6 attempts on Seeds 42 and 123 due to tool schema mismatches.</li>
+            </ul>
+          </div>
+
+          <div class="arch-section">
+            <h4>Untested Hypotheses for 360-Trial Benchmark</h4>
+            <ul class="bullet-list neutral">
+              <li>Hypothesized vulnerability to cascading policy errors on tasks requiring complex multi-slot backtracking.</li>
+              <li>Strongest architectural fit on localized slot edits and single-meal substitutions (Tasks 01, 03–10).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Profile C -->
+        <div class="arch-card arch-c">
+          <div class="arch-card-header">
+            <span class="badge badge-c">Condition C</span>
+            <h3>Deliberative Object-Centric</h3>
+            <span class="arch-tag">Progressive Two-Phase Transactional</span>
+          </div>
+
+          <div class="arch-section">
+            <h4>Operational Mechanism</h4>
+            <p>Progressively discovers state through object handles (<code>inspect_slot</code>, <code>inspect_plan</code>, <code>inspect_preferences</code>, <code>inspect_recipe</code>). Enforces two-phase commit: Stage Proposal &rarr; Validate &rarr; Commit/Decline via ActionBroker.</p>
+          </div>
+
+          <div class="arch-section">
+            <h4>Measured Strengths (Task 02)</h4>
+            <ul class="bullet-list positive">
+              <li><strong>Explicit Transactional Staging:</strong> Enforces formal staging and validation before final mutation commitment.</li>
+              <li><strong>Progressive State Disclosure:</strong> Keeps irrelevant portions of the 21-slot plan out of early turns.</li>
+              <li><strong>Rich Diagnostic Feedback:</strong> Proposal responses return detailed diffs, policy evaluations, and grocery impacts.</li>
+            </ul>
+          </div>
+
+          <div class="arch-section">
+            <h4>Measured Limitations & Risks</h4>
+            <ul class="bullet-list negative">
+              <li><strong>Highest Latency:</strong> 14,916.1 ms mean latency across 5 sequential turns (+20.2% vs A, +58.6% vs B).</li>
+              <li><strong>Cumulative Input Overhead:</strong> Re-sending message history across 5 turns accumulates 17,451.7 prompt tokens ($0.010833 cost).</li>
+              <li><strong>Driver Protocol Sensitivity:</strong> Shared identical vulnerability to Gemini tool-calling driver bugs on Seeds 42 & 123.</li>
+            </ul>
+          </div>
+
+          <div class="arch-section">
+            <h4>Untested Hypotheses for 360-Trial Benchmark</h4>
+            <ul class="bullet-list neutral">
+              <li>Hypothesized superior recovery on constraint-dense tasks with conflicting allergies and budget limits (Tasks 12–18, 20).</li>
+              <li>As plan size grows to 50+ meals, progressive disclosure is hypothesized to become more token-efficient than Condition A.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Comparison Matrix -->
+      <h3 class="section-title">Comparative Architectural Capability Matrix</h3>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Evaluation Dimension</th>
+              <th>Condition A (Holistic Full-State)</th>
+              <th>Condition B (Reactive Flat Tool)</th>
+              <th>Condition C (Deliberative Object-Centric)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mutation Granularity</strong></td>
+              <td>Full 21-Slot State Tree Regeneration</td>
+              <td>Direct Target Slot Tool Parameter</td>
+              <td>Two-Phase Staged Transaction Proposal</td>
+            </tr>
+            <tr>
+              <td><strong>Context Exposure Pattern</strong></td>
+              <td>Eager (Full Initial State in Prompt)</td>
+              <td>On-Demand Flat Tool Querying</td>
+              <td>Progressive Disclosure via Object Handles</td>
+            </tr>
+            <tr>
+              <td><strong>Transaction Isolation &amp; Rollback</strong></td>
+              <td>Single-turn atomic rewrite (ActionBroker verified)</td>
+              <td>Single-step tool with ActionBroker atomic rollback</td>
+              <td>Staging Buffer with Explicit Commit / Decline</td>
+            </tr>
+            <tr>
+              <td><strong>Task 02 Measured Cost (USD)</strong></td>
+              <td>$0.011719</td>
+              <td class="text-emerald font-bold">$0.007777 (Cheapest: -33.6%)</td>
+              <td>$0.010833 (+39.3% vs B)</td>
+            </tr>
+            <tr>
+              <td><strong>Task 02 Measured Latency</strong></td>
+              <td>12,408.4 ms</td>
+              <td class="text-emerald font-bold">9,407.0 ms (Fastest)</td>
+              <td>14,916.1 ms (Highest)</td>
+            </tr>
+            <tr>
+              <td><strong>API Round Trips / Turns</strong></td>
+              <td class="font-bold">1 turn</td>
+              <td>3.33 turns</td>
+              <td>5.00 turns</td>
+            </tr>
+            <tr>
+              <td><strong>Output Token Efficiency</strong></td>
+              <td>1,123.0 candidate tokens (1,393.3 total)</td>
+              <td class="text-emerald font-bold">76.7 candidate tokens (366.0 total)</td>
+              <td>101.0 candidate tokens (412.7 total)</td>
+            </tr>
+            <tr>
+              <td><strong>Driver Protocol Resilience</strong></td>
+              <td class="text-emerald font-bold">High (Zero tool calling schemas)</td>
+              <td>Sensitive (Blocked on Seeds 42 & 123)</td>
+              <td>Sensitive (Blocked on Seeds 42 & 123)</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Confirmatory Benchmark Fit</strong></td>
+              <td>Tasks 11, 19 (Global schedule reshuffles)</td>
+              <td>Tasks 01, 03–10 (Localized slot mutations)</td>
+              <td>Tasks 12–18, 20, 24 (Multi-constraint transactions)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 3: EXECUTION TRACE EXPLORER -->
+    <section id="page-traces" class="view-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Execution Trace Explorer</h2>
+          <p class="panel-subtitle">Fine-grained chronological event pipeline across 10 execution stages with full payload transparency</p>
+        </div>
+        <div class="provenance-chip" id="trace-provenance-chip">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Trace Overview Metrics Strip -->
+      <div class="trace-metrics-strip" id="trace-metrics-strip">
+        <!-- Populated by app.js -->
+      </div>
+
+      <!-- Privacy & Guardrail Notice -->
+      <div class="privacy-notice">
+        <span class="notice-icon">🛡️</span>
+        <span class="notice-text">
+          <strong>Privacy Guardrail Active:</strong> Model chain-of-thought content is withheld in compliance with privacy guidelines.
+          Raw token counters (including thinking tokens: <span id="trace-thinking-count" class="font-mono">--</span>) are preserved with full cryptographic fidelity.
+        </span>
+      </div>
+
+      <!-- Timeline View -->
+      <div class="timeline-container" id="trace-timeline-container">
+        <!-- Populated by app.js with 10 structured event stages -->
+      </div>
+    </section>
+
+    <!-- PAGE 4: SIDE-BY-SIDE COMPARISON & PLAYBACK -->
+    <section id="page-compare" class="view-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Synchronized Side-by-Side Comparison & Step-by-Step Playback</h2>
+          <p class="panel-subtitle">Interactive playback engine driven by recorded experiment events (Seed <span id="compare-seed-label">456</span>)</p>
+        </div>
+      </div>
+
+      <!-- Playback Controls Bar -->
+      <div class="playback-bar">
+        <div class="playback-controls">
+          <button id="btn-playback-reset" class="control-btn" title="Reset to start">⏮ Reset</button>
+          <button id="btn-playback-prev" class="control-btn" title="Step backward">◀ Step Back</button>
+          <button id="btn-playback-play" class="control-btn btn-primary" title="Play / Pause">▶ Play</button>
+          <button id="btn-playback-next" class="control-btn" title="Step forward">Step Forward ▶</button>
+        </div>
+
+        <div class="scrubber-section">
+          <input type="range" id="playback-scrubber" min="0" max="6" value="0" class="scrubber-slider">
+          <div class="scrubber-labels">
+            <span>Init</span>
+            <span>Turn 0</span>
+            <span>Turn 1</span>
+            <span>Turn 2</span>
+            <span>Turn 3</span>
+            <span>Turn 4</span>
+            <span>Commit</span>
+          </div>
+        </div>
+
+        <div class="playback-speed">
+          <label for="playback-speed-select">Speed:</label>
+          <select id="playback-speed-select" class="form-select-sm">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="2">2.0x</option>
+            <option value="5">5.0x</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Current Step Banner -->
+      <div class="step-banner">
+        <span class="step-indicator" id="playback-step-indicator">Frame 0 / 6</span>
+        <h4 id="playback-step-title">Initialization & Directives Ingestion</h4>
+        <p id="playback-step-description">Harness loads fixture_standard; each condition ingests its respective system directives.</p>
+      </div>
+
+      <!-- 3-Column Synchronized Visualizer -->
+      <div class="compare-columns-grid">
+        <!-- Condition A Column -->
+        <div class="compare-column cond-a-border">
+          <div class="column-header">
+            <span class="badge badge-a">Condition A</span>
+            <h4>Holistic Full-State</h4>
+            <span class="status-badge" id="compare-a-status">Initializing</span>
+          </div>
+          <div class="column-body">
+            <div class="live-action-card">
+              <span class="card-label">CURRENT ACTION</span>
+              <p id="compare-a-action" class="action-text">Loading initial plan state into prompt context.</p>
+            </div>
+            <div class="live-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Cumulative Latency:</span>
+                <span id="compare-a-latency" class="metric-val font-mono">0 ms</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Cumulative Cost:</span>
+                <span id="compare-a-cost" class="metric-val font-mono">$0.000000</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Plan State Status:</span>
+                <span id="compare-a-state" class="metric-val text-muted">Initial (21 slots, Fri dinner = 2)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Condition B Column -->
+        <div class="compare-column cond-b-border">
+          <div class="column-header">
+            <span class="badge badge-b">Condition B</span>
+            <h4>Reactive Flat Tool</h4>
+            <span class="status-badge" id="compare-b-status">Initializing</span>
+          </div>
+          <div class="column-body">
+            <div class="live-action-card">
+              <span class="card-label">CURRENT ACTION</span>
+              <p id="compare-b-action" class="action-text">Registering flat domain tools in API payload.</p>
+            </div>
+            <div class="live-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Cumulative Latency:</span>
+                <span id="compare-b-latency" class="metric-val font-mono">0 ms</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Cumulative Cost:</span>
+                <span id="compare-b-cost" class="metric-val font-mono">$0.000000</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Plan State Status:</span>
+                <span id="compare-b-state" class="metric-val text-muted">Initial (21 slots, Fri dinner = 2)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Condition C Column -->
+        <div class="compare-column cond-c-border">
+          <div class="column-header">
+            <span class="badge badge-c">Condition C</span>
+            <h4>Deliberative Object-Centric</h4>
+            <span class="status-badge" id="compare-c-status">Initializing</span>
+          </div>
+          <div class="column-body">
+            <div class="live-action-card">
+              <span class="card-label">CURRENT ACTION</span>
+              <p id="compare-c-action" class="action-text">Registering object inspection & two-phase tools.</p>
+            </div>
+            <div class="live-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Cumulative Latency:</span>
+                <span id="compare-c-latency" class="metric-val font-mono">0 ms</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Cumulative Cost:</span>
+                <span id="compare-c-cost" class="metric-val font-mono">$0.000000</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Plan State Status:</span>
+                <span id="compare-c-state" class="metric-val text-muted">Initial (21 slots, Fri dinner = 2)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: STATE INSPECTOR -->
+    <section id="page-state" class="view-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Domain State Inspector: Weekly Plan & Grocery Basket Synchronization</h2>
+          <p class="panel-subtitle">21-slot weekly meal schedule matrix with verified slot invariance and legitimate dependent updates</p>
+        </div>
+        <div class="drift-badge text-emerald">
+          <span>0% Non-Target Drift (20/20 Unchanged Slots)</span>
+        </div>
+      </div>
+
+      <!-- State Diff Overview Banner -->
+      <div class="state-overview-banner">
+        <div class="overview-box">
+          <span class="box-title">TARGET MUTATION</span>
+          <span class="box-val text-emerald">Friday Dinner</span>
+          <span class="box-sub">Scaled from 2 to 4 servings (+$9.80 estimated cost)</span>
+        </div>
+        <div class="overview-box">
+          <span class="box-title">NON-TARGET SLOTS</span>
+          <span class="box-val text-cyan">20 of 20 (100%)</span>
+          <span class="box-sub">Bit-for-bit identical across all 9 successful trials</span>
+        </div>
+        <div class="overview-box">
+          <span class="box-title">GROCERY BASKET</span>
+          <span class="box-val text-purple">4 Ingredients Scaled</span>
+          <span class="box-sub">Legitimate dependent quantity adjustments</span>
+        </div>
+        <div class="overview-box">
+          <span class="box-title">HASH CONVERGENCE</span>
+          <span class="box-val font-mono text-emerald">1d38b854...</span>
+          <span class="box-sub">Plan SHA-256 invariant across A, B, and C</span>
+        </div>
+      </div>
+
+      <!-- 21-Slot Weekly Matrix -->
+      <h3 class="section-title">21-Slot Weekly Meal Plan Grid (Monday through Sunday &bull; Breakfast, Lunch, Dinner)</h3>
+      <div class="plan-matrix" id="plan-slots-matrix">
+        <!-- Dynamically rendered by app.js -->
+      </div>
+
+      <!-- Recipe & Grocery Basket Breakdown -->
+      <div class="details-two-column">
+        <!-- Recipe Scaling Column -->
+        <div class="details-card">
+          <h4>Target Recipe Scaling: Herb-Roasted Chicken Breast with Brown Rice</h4>
+          <span class="card-sub">Recipe ID: <code>rec_baked_chicken_rice</code> &bull; Base Servings: 2 &bull; Scaled Servings: 4 (2.0x)</span>
+          
+          <table class="data-table-compact">
+            <thead>
+              <tr>
+                <th>Ingredient</th>
+                <th>Base Qty (2 Serv)</th>
+                <th>Target Qty (4 Serv)</th>
+                <th>Delta</th>
+                <th>Unit</th>
+              </tr>
+            </thead>
+            <tbody id="recipe-ingredients-body">
+              <!-- Rendered by app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Grocery Basket Diff Column -->
+        <div class="details-card">
+          <h4>Dependent Grocery Basket Recalculation (14 Items Total)</h4>
+          <span class="card-sub">Distinguishes zero non-target slot drift from legitimate dependent grocery adjustments</span>
+
+          <table class="data-table-compact">
+            <thead>
+              <tr>
+                <th>Ingredient Name</th>
+                <th>Category</th>
+                <th>Initial Qty</th>
+                <th>Final Qty</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="basket-items-body">
+              <!-- Rendered by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cryptographic Hash Verification Panel -->
+      <div class="hash-verification-panel">
+        <h4>Cryptographic SHA-256 Invariance Verification</h4>
+        <div class="hash-row">
+          <span class="hash-label">Initial Plan SHA-256:</span>
+          <span class="hash-value font-mono">9730bea00ea84cb4c3de736e000cd358c3aae14a6370497c4cd87fbea429a9ad</span>
+        </div>
+        <div class="hash-row">
+          <span class="hash-label">Final Plan SHA-256:</span>
+          <span class="hash-value font-mono text-emerald">1d38b85489245f3e50e6b943bd877bdb5bc46d1f500b885882690b80de661239</span>
+        </div>
+        <div class="hash-row">
+          <span class="hash-label">Initial Basket SHA-256:</span>
+          <span class="hash-value font-mono">d1d2c7be1058d1b195410676836f6e5f4493e836978efe9a331396d0ac004bae</span>
+        </div>
+        <div class="hash-row">
+          <span class="hash-label">Final Basket SHA-256:</span>
+          <span class="hash-value font-mono text-emerald">cf9950f9dd6301c06edb2927c19001f455a2056368f17465a6134b3bbfb19981</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: FAILURE ANALYTICS & BENCHMARK READINESS -->
+    <section id="page-analytics" class="view-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Failure Analytics & Confirmatory Benchmark Construct Validity</h2>
+          <p class="panel-subtitle">Forensic post-mortem of integration pilot errors and 24-task architectural fairness distribution</p>
+        </div>
+      </div>
+
+      <!-- Failed Integration Pilots Deep Dive -->
+      <h3 class="section-title">Forensic Case Studies: Failed Integration Blocks (Seeds 42 & 123)</h3>
+      <div class="forensics-grid" id="forensics-cases-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Protocol V3 Retry Governance Panel -->
+      <div class="protocol-governance-card">
+        <h4>Protocol V3 Failure Recovery Governance (Section 6.5 Adherence)</h4>
+        <div class="governance-points">
+          <div class="gov-item">
+            <span class="gov-icon">🛑</span>
+            <div class="gov-text">
+              <strong>Strict Attempt Ceiling:</strong> Exactly 3 attempts (att0, att1, att2) executed deterministically. Execution stopped immediately upon reaching att2.
+            </div>
+          </div>
+          <div class="gov-item">
+            <span class="gov-icon">🔬</span>
+            <div class="gov-text">
+              <strong>Structural Error Classification:</strong> Identified as deterministic API interface mismatches (HTTP 400), not transient 503/429 rate limits, preventing unbounded retries.
+            </div>
+          </div>
+          <div class="gov-item">
+            <span class="gov-icon">💾</span>
+            <div class="gov-text">
+              <strong>Cassette Preservation:</strong> All 18 failed attempt cassettes recorded and preserved in <code>artifacts/cassettes/</code> for complete forensic auditability.
+            </div>
+          </div>
+          <div class="gov-item">
+            <span class="gov-icon">🛡️</span>
+            <div class="gov-text">
+              <strong>Architectural Insight:</strong> Condition A succeeded on all attempts because it bypassed tool calling schemas entirely, proving single-turn resilience against driver protocol volatility.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 24-Task Construct Validity Breakdown -->
+      <h3 class="section-title">Confirmatory Benchmark Scope & Fairness Distribution (Tasks 01, 03–25; 24 Tasks)</h3>
+      <div class="construct-validity-banner">
+        <p>
+          Following the <strong>G4.8 / G4.8.1 Neutral Benchmark Construct Validity Audit</strong>, the 24 confirmatory benchmark tasks were rigorously classified to guarantee that no condition is artificially favored. Task 02 is maintained as an isolated integration pilot.
+        </p>
+      </div>
+
+      <div class="task-distribution-grid">
+        <div class="dist-card dist-b">
+          <span class="dist-count">9 Tasks</span>
+          <h4>Condition B Primary Fit</h4>
+          <span class="dist-tasks">Tasks 01, 03, 04, 05, 06, 07, 08, 09, 10</span>
+          <p>Direct localized slot edits, simple recipe substitutions, and targeted meal swaps where minimal turn overhead maximizes token and latency efficiency.</p>
+        </div>
+
+        <div class="dist-card dist-c">
+          <span class="dist-count">9 Tasks</span>
+          <h4>Condition C Primary Fit</h4>
+          <span class="dist-tasks">Tasks 12, 13, 14, 15, 16, 17, 18, 20, 24</span>
+          <p>High-dependency multi-slot rebalancing, complex allergen and nutritional constraints, and two-phase commitment requirements where progressive inspection prevents costly rollbacks.</p>
+        </div>
+
+        <div class="dist-card dist-a">
+          <span class="dist-count">2 Tasks</span>
+          <h4>Condition A Primary Fit</h4>
+          <span class="dist-tasks">Tasks 11, 19</span>
+          <p>Full schedule overhauls, weekly global reshuffles, and comprehensive macro re-allocations where single-turn holistic generation avoids dozens of sequential tool calls.</p>
+        </div>
+
+        <div class="dist-card dist-neutral">
+          <span class="dist-count">4 Tasks</span>
+          <h4>Architecturally Neutral</h4>
+          <span class="dist-tasks">Tasks 21, 22, 23, 25</span>
+          <p>Standard hybrid tasks where multiple execution strategies provide comparable efficacy with balanced trade-offs.</p>
+        </div>
+      </div>
+
+      <div class="campaign-summary-box">
+        <h4>Confirmatory Campaign Horizon</h4>
+        <div class="horizon-calc">
+          <span>24 Confirmatory Tasks</span>
+          <span>&times;</span>
+          <span>5 Canonical Seeds (42, 123, 456, 789, 101112)</span>
+          <span>&times;</span>
+          <span>3 Architectural Conditions (A, B, C)</span>
+          <span>=</span>
+          <span class="horizon-total">360 Trial Identities</span>
+        </div>
+        <p class="horizon-note">Ready for execution under Protocol V3 following verified observatory baseline acceptance.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="app-footer">
+    <div class="footer-left">
+      <span>ShopConnect Agent Evaluation Observatory v1.0</span> &bull; 
+      <span>Manifest Hash: <code class="font-mono">f4c30e2f...</code></span> &bull;
+      <span>Cassette Integrity: <span class="text-emerald">100% Cryptographically Verified</span></span>
+    </div>
+    <div class="footer-right">
+      <span>Protocol V3 Section 6.5 Compliant</span> &bull;
+      <span>Google DeepMind Agentic Systems</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
