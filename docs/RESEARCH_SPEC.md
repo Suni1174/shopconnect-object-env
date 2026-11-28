@@ -9,9 +9,9 @@
 > For the authoritative, completed research documentation, refer to:
 > - **[Research Overview](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/RESEARCH_OVERVIEW.md)**: Scientific motivation, research questions, paradigm vs. implementation distinction, and empirical boundaries.
 > - **[Experimental Protocol V3.1](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/EXPERIMENTAL_PROTOCOL.md)**: Authoritative 24-task benchmark design, seed allocations, and statistical methodology.
-> - **[Results and Scientific Limitations](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/RESULTS_AND_LIMITATIONS.md)**: Authoritative statistical findings (N=120 operational equivalence, N=119 clean-block sensitivity, task concentration).
+> - **[Results and Scientific Limitations](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/RESULTS_AND_LIMITATIONS.md)**: Authoritative statistical findings (N=120 operational contrasts, N=119 clean-block sensitivity, task concentration).
 > - **[System Architecture](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/SYSTEM_ARCHITECTURE.md)**: Current code-referenced runtime architecture.
-> - **[Final Research Closeout (G4.10.1.7)](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/G4_10_1_7_FINAL_RESEARCH_CLOSEOUT.md)**: Complete reconciled project closeout.
+> - **[Final Research Closeout (G4.10.1.7)](file:///c:/Users/deepu/OneDrive/Desktop/shopconnect-object-env/docs/G4_10_1_7_FINAL_RESEARCH_RESULTS_AND_EVIDENCE_CLOSEOUT.md)**: Complete reconciled project closeout.
 >
 > The Phase 2–4 extensions described in Section 13 (graph ontology, kitchen appliance simulation, edge SLMs) remain planned future research horizons beyond the completed Phase 1 / Protocol V3.1 study.
 

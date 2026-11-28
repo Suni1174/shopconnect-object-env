@@ -18,7 +18,7 @@ The ShopConnect benchmark provides a rigorous, controlled comparative evaluation
 +-------------------------------------------------------------------------------------------------+
 |  - Tasks: Tasks 01, 03-25 (Task 02 excluded due to construct invalidity)                       |
 |  - Seeds: [42, 123, 456, 789, 101112]                                                           |
-|  - Model: gemini-3.8-flash (thinking_level='low', max_output_tokens=2048, temp omitted)        |
+|  - Model: gemini-3.8-flash (thinking_level='medium', max_output_tokens=2048, temp omitted)      |
 |  - Populations: Operational Intent-to-Treat (N=120) and Clean-Provider Sensitivity (N=119)     |
 +-------------------------------------------------------------------------------------------------+
 ```
@@ -114,8 +114,8 @@ Random seeds govern initial meal plan slot assignments, household preference gen
 ## 5. Execution Environment & LLM Configuration
 
 - **Model:** `gemini-3.8-flash`
-- **SDK:** Google GenAI Python SDK (`google-genai` 1.60.0)
-- **Thinking Configuration:** `thinking_level='low'`
+- **SDK:** Google GenAI Python SDK (`google-genai` 3.1.0)
+- **Thinking Configuration:** `thinking_level='medium'`
 - **Output Token Ceiling:** `max_output_tokens=2048`
 - **Temperature:** **Omitted from request payloads** (defaults to provider server-side decoding).
 - **Execution Harness:** Local deterministic runner (`src/shopconnect_env/evaluation/runner.py`) running in Standard Sandbox Mode with network egress blocked.
@@ -143,7 +143,7 @@ A trial is evaluated as `SUCCESS` if and only if:
 
 ## 7. Treatment of Infrastructure Failures
 
-During the live confirmatory campaign, trial `task_08_commit_veg_assign_thu_dinner_pasta`, Condition B, Seed 789 encountered an upstream Google Gemini HTTP 503 (`UNAVAILABLE`) error across all three retry attempts (`att0`, `att1`, `att2`). Zero model tokens were generated.
+During the live confirmatory campaign, trial `task_08_commit_veg_assign_thu_dinner_pasta`, Condition B, Seed 789 encountered an upstream Google Gemini HTTP 503 (`UNAVAILABLE`) error across all three retry attempts (`att0`, `att1`, `att2`). Token-usage telemetry is missing (recorded as None).
 
 To ensure transparent reporting without survivorship bias, the analysis defines two complementary populations:
 
@@ -189,7 +189,7 @@ To ensure transparent reporting without survivorship bias, the analysis defines 
 
 ## 9. Research Governance & Source Code Freeze
 
-Prior to launching the confirmatory benchmark runs, all 92 runtime source files were frozen and hashed into `docs/g4_v31_experiment_manifest.json` under root SHA-256 hash:
+Prior to launching the confirmatory benchmark runs, all 92 entries in the source-freeze manifest (including 43 source files, 34 test files, 3 benchmark data files, 3 configuration files, 2 execution script files, and 7 documentation files) were frozen and hashed into `docs/g4_v31_experiment_manifest.json` under root SHA-256 hash:
 `b0966da8d3478cc13ba23301281502fd0ce9424854a0939abcc39d66dff51d65`
 
 Governance rules enforce that:

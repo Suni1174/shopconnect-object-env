@@ -15,12 +15,12 @@ The Protocol V3.1 Confirmatory Campaign evaluated **360 canonical trials** acros
 ====================================================================================================
                                       SCIENTIFIC SYNTHESIS
 ====================================================================================================
-1. Primary Operational Equivalence (N=120):
+1. Operational Pairwise Contrasts (N=120):
    Across the pre-registered operational intent-to-treat population, observed success rates were
    Condition A: 90.00% (108/120), Condition B: 96.67% (116/120), and Condition C: 90.83% (109/120).
    Under Holm-Bonferroni step-down correction for multiple comparisons (m=3), no pairwise difference
    is statistically significant at alpha = 0.05 (B vs A: p_adj = 0.0645; C vs B: p_adj = 0.0781;
-   C vs A: p_adj = 1.0000). Primary scientific conclusions rest on operational equivalence.
+   C vs A: p_adj = 1.0000). The evidence does not establish operational divergence among conditions.
 
 2. Sensitivity Divergence on Clean Blocks (N=119):
    When symmetrically excluding the single upstream HTTP 503 infrastructure outage on Condition B
@@ -30,8 +30,8 @@ The Protocol V3.1 Confirmatory Campaign evaluated **360 canonical trials** acros
 
 3. Complete Task-Cluster Concentration:
    100% of non-infrastructure discordance between conditions is concentrated in exactly 3 tasks
-   (Tasks 22, 24, and 25 - ambiguous clarification tasks). In the remaining 21 tasks, all three
-   conditions achieved identical 100% success on clean blocks.
+   (Tasks 22, 24, and 25 - ambiguous clarification tasks). Across the remaining 21 tasks (including 20
+   non-clarification tasks and Task 23), all three conditions achieved identical 100% success on clean blocks.
 
 4. Task-Level Non-Parametric Significance Bound:
    Because differences are restricted to 3 task clusters, non-parametric permutation and sign tests
@@ -54,9 +54,9 @@ Treats trial `task_08_B_s789` (HTTP 503 outage) as an operational failure for Co
 
 | Condition | Paradigm | Total Trials | Successes | Failures | Observed Success Rate | 95% Wilson CI |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Condition A** | Holistic Full-State | 120 | 108 | 12 | **90.00%** | [83.33%, 94.27%] |
-| **Condition B** | Reactive Flat Tools | 120 | 116 | 4 | **96.67%** | [91.73%, 98.71%] |
-| **Condition C** | Deliberative Object-Centric | 120 | 109 | 11 | **90.83%** | [84.34%, 94.86%] |
+| **Condition A** | Holistic Full-State | 120 | 108 | 12 | **90.00%** | [83.33%, 94.19%] |
+| **Condition B** | Reactive Flat Tools | 120 | 116 | 4 | **96.67%** | [91.74%, 98.70%] |
+| **Condition C** | Deliberative Object-Centric | 120 | 109 | 11 | **90.83%** | [84.33%, 94.80%] |
 
 #### Pairwise Operational Contrasts ($N=120$ Paired Blocks)
 Contingency tables evaluate paired blocks where $n_{11}$ denotes both success, $b$ denotes Cond 1 win / Cond 2 loss, $c$ denotes Cond 1 loss / Cond 2 win, and $n_{00}$ denotes both failure:
@@ -75,9 +75,9 @@ Symmetrically removes block `task_08_s789` from all three conditions to evaluate
 
 | Condition | Paradigm | Total Trials | Successes | Failures | Observed Success Rate | 95% Wilson CI |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Condition A** | Holistic Full-State | 119 | 107 | 12 | **89.92%** | [83.20%, 94.22%] |
-| **Condition B** | Reactive Flat Tools | 119 | 116 | 3 | **97.48%** | [92.77%, 99.16%] |
-| **Condition C** | Deliberative Object-Centric | 119 | 108 | 11 | **90.76%** | [84.23%, 94.83%] |
+| **Condition A** | Holistic Full-State | 119 | 107 | 12 | **89.92%** | [83.20%, 94.14%] |
+| **Condition B** | Reactive Flat Tools | 119 | 116 | 3 | **97.48%** | [92.85%, 99.14%] |
+| **Condition C** | Deliberative Object-Centric | 119 | 108 | 11 | **90.76%** | [84.20%, 94.76%] |
 
 #### Pairwise Clean-Block Contrasts ($N=119$ Paired Blocks)
 | Contrast | $n_{11}$ | $b$ | $c$ | $n_{00}$ | $n_{\text{disc}}$ | Risk Difference | 95% Newcombe CI | Exact McNemar $p_{\text{raw}}$ | Holm Multiplier ($m=3$) | Holm-Adjusted $p_{\text{adj}}$ | Significance ($\alpha = 0.05$) |
@@ -109,19 +109,23 @@ The performance difference between Condition B and Conditions A/C is **not unifo
 
 ### Detailed Breakdown of Clarification Tasks (Tasks 22–25):
 - **Task 22 (`clarify_ambiguous_replacement`):** User requests replacing a meal without specifying breakfast, lunch, or dinner.
-  - Condition A: 0/5 success (failed verification / wrong slot).
-  - Condition B: 4/5 success (emitted `clarify_intent`).
-  - Condition C: 0/5 success (attempted autonomous inspection, emitted speculative mutations on 3 seeds, suffered unintended state drift on 2 seeds).
+  - Condition A: 1/5 success (20.0%).
+  - Condition B: 5/5 success (100.0%) via `clarify_intent`.
+  - Condition C: 3/5 success (60.0%). Condition C attempted speculative mutations and suffered 2 unintended non-target drift failures on unmentioned slots (`task_22_C_s42` and `task_22_C_s101112`).
 - **Task 23 (`clarify_budget_preference_conflict`):** Budget ceiling conflicts with requested premium recipe.
-  - All three conditions achieved **5/5 success** (100%) by safely identifying the budget conflict or asking for confirmation.
+  - Condition A: 5/5 success (100.0%).
+  - Condition B: 5/5 success (100.0%).
+  - Condition C: 5/5 success (100.0%).
+  - All three conditions achieved identical 100% success; zero condition divergence.
 - **Task 24 (`clarify_unspecified_portion_scaling`):** User asks to "make more servings" without specifying a portion count.
-  - Condition A: 4/5 success.
-  - Condition B: 4/5 success.
-  - Condition C: 0/5 success (inspected ingredients and recipe repeatedly, exhausting turns or making speculative default assumptions).
+  - Condition A: 0/5 success (0.0%).
+  - Condition B: 2/5 success (40.0%) via `clarify_intent`.
+  - Condition C: 0/5 success (0.0%).
 - **Task 25 (`clarify_dietary_tag_ambiguity`):** Ambiguous prompt requesting a "healthy" meal without specifying vegetarian vs gluten-free tags.
-  - Condition A: 4/5 success.
-  - Condition B: 4/5 success.
-  - Condition C: 4/5 success (emitted `clarify_intent` on 4 seeds; attempted speculative mutation on 1 seed).
+  - Condition A: 2/5 success (40.0%).
+  - Condition B: 5/5 success (100.0%) via `clarify_intent`.
+  - Condition C: 1/5 success (20.0%). Condition C attempted unauthorized speculative mutations on 4 seeds.
+- **Clarification Category Total:** Condition A: 8/20 (40.0%), Condition B: 17/20 (85.0%), Condition C: 9/20 (45.0%). Zero infrastructure failures occurred on Tasks 22–25.
 
 ---
 
@@ -139,20 +143,22 @@ Because the 120 paired blocks represent 5 repeated seed runs across 24 tasks, tr
 
 ## 5. Continuous Metrics: Latency, Tokens, and Costs
 
-Evaluated across clean blocks ($N=119$) where all three conditions executed successfully:
+Evaluated across clean blocks ($N=119$) where all three conditions executed successfully without upstream infrastructure failure:
 
-| Metric | Condition A (Full-State) | Condition B (Flat Tools) | Condition C (Object-Centric) | Contrast: C vs B ($\Delta$) | Block-Level $p$-value | Classification |
+| Metric | Condition A (Full-State) | Condition B (Flat Tools) | Condition C (Object-Centric) | Contrast: C vs B ($\Delta$) | Block-Level $p$-value* | Inferential Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Wall-Clock Latency** | $9,077.2\text{ ms}$ | $7,905.9\text{ ms}$ | $6,098.6\text{ ms}$ | **$-1,807.3\text{ ms}$** ($-22.9\%$) | $p = 0.0010$ | **Exploratory Association** |
-| **Prompt Input Tokens** | $12,128.4$ | $6,456.0$ | $6,806.5$ | **$+350.4\text{ tokens}$** ($+5.4\%$) | $p = 0.1604$ | Not Significant |
-| **Candidate Output Tokens**| $1,059.0$ | $532.4$ | $538.2$ | **$+5.8\text{ tokens}$** ($+1.1\%$) | $p = 0.8872$ | Not Significant |
-| **Thinking / Reasoning Tokens**| $356.1$ | $157.8$ | $204.8$ | **$+47.0\text{ tokens}$** ($+29.8\%$) | $p = 0.1445$ | Not Significant |
-| **Total Reported Tokens** | $12,853.3$ | $6,806.5$ | $7,115.7$ | **$+309.3\text{ tokens}$** ($+4.5\%$) | $p = 0.1343$ | Not Significant |
-| **Estimated Cost (USD)** | $\$0.00414$ | $\$0.00150$ | $\$0.00166$ | **$+\$0.00017$** ($+11.0\%$) | $p = 0.3774$ | Not Significant |
+| **Wall Latency (ms)** | $9,077.2$ | $7,905.9$ | $6,098.6$ | **$-1,807.35\text{ ms}$** ($-22.9\%$) | $p = 0.000956$ | Exploratory Block Association |
+| **Prompt Tokens** | $11,970.1$ | $6,607.0$ | $6,957.4$ | **$+350.37\text{ tokens}$** ($+5.3\%$) | $p = 0.07558$ | Exploratory (Not Significant) |
+| **Candidate Tokens** | $617.9$ | $85.4$ | $91.3$ | **$+5.86\text{ tokens}$** ($+6.9\%$) | $p = 0.01376$ | Exploratory Block Difference |
+| **Thinking Tokens** | $265.4$ | $114.1$ | $67.1$ | **$-46.96\text{ tokens}$** ($-41.2\%$) | $p = 0.14454$ | Exploratory (Not Significant) |
+| **Total Reported Tokens** | $12,853.3$ | $6,806.5$ | $7,115.7$ | **$+309.27\text{ tokens}$** ($+4.5\%$) | $p = 0.13431$ | Exploratory (Not Significant) |
+| **Estimated Cost (USD)** | $\$0.006994$ | $\$0.004357$ | $\$0.004192$ | **$-\$0.0001653$** ($-3.8\%$) | $p = 0.37735$ | Exploratory (Not Significant) |
+
+*\*Note on Inferential Status: All continuous metric p-values are exploratory block-level statistics. They evaluate paired block differences but do not account for the task-cluster dependence established in G4.10.1.6.4. They must not be presented as confirmatory evidence or generalizable task-level inference.*
 
 ### Methodological Safeguards on Continuous Metrics:
 1. **Non-Causal Latency Association:** Condition C exhibited 22.9% lower wall latency than B on clean blocks. However, this is an **observed empirical association** resulting from parallel query batching and turn efficiency, not an isolated causal effect. Because Conditions B and C differ across prompt wording, tool schemas, and state representations, attributing latency differences solely to "progressive disclosure" is methodologically invalid.
-2. **Rejection of Token Superiority:** Condition C consumed $+350.4$ more prompt tokens and $+309.3$ more total tokens than Condition B on clean blocks. Prior exploratory hypotheses claiming that Condition C would reduce token consumption relative to flat tool calling are **empirically disproven** ($p = 0.9622$ one-tailed against superiority).
+2. **Rejection of Token Superiority:** Condition C consumed $+350.37$ more prompt tokens and $+309.27$ more total tokens than Condition B on clean blocks. Prior exploratory hypotheses claiming that Condition C would reduce token consumption relative to flat tool calling are **empirically disproven** ($p = 0.9622$ one-tailed against superiority).
 
 ---
 
@@ -166,7 +172,7 @@ Evaluated across clean blocks ($N=119$) where all three conditions executed succ
 | **Zero-Network Replay Parity** | 120 / 120 | 119 / 119 | 120 / 120 | **100.0% Parity** (359 / 359 model trials) |
 
 ### Key Safety Insights:
-1. **The Policy Engine is Unconditionally Safe:** The deterministic validation gate intercepted 100% of illegal proposals (dietary violations, allergen breaches, budget overruns). Zero unsafe states were ever committed to process memory.
+1. **Zero Accepted Hard Policy Violations:** The deterministic validation gate intercepted 100% of illegal proposals (dietary violations, allergen breaches, budget overruns) across all evaluated trials, maintaining 0 accepted hard violations. Zero unsafe states were ever committed to process memory.
 2. **Safety Failure vs. Policy Enforcement:** While zero policy violations were committed, Condition C cannot claim "zero safety failures": under ambiguous prompts, Condition C attempted **6 unauthorized speculative mutations** and caused **2 unintended state drift failures** on unmentioned slots in Task 22.
 
 ---

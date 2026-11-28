@@ -17,7 +17,7 @@ To reproduce the findings of this research project, it is essential to distingui
 | Mode 1: Deterministic Offline Software Verification (727 / 727 Tests)                             |
 | - Runs 100% locally with zero external network calls.                                              |
 | - Verifies domain models, schemas, policy engine, action broker, context builders, and runners.   |
-| - Deterministic execution time: ~14 seconds.                                                      |
+| - Execution time: typically 15–30 seconds (varies by environment).                                 |
 +----------------------------------------------------------------------------------------------------+
 | Mode 2: Historical Cassette Replay Parity (359 / 359 Model Trials)                                 |
 | - Replays recorded LLM response cassettes through the ShopConnect environment.                    |
@@ -64,16 +64,19 @@ source .venv/bin/activate
 
 ### 2.3 Dependency Installation
 
-Install the package in editable development mode:
+Install dependencies from `requirements.txt`:
 
 ```bash
-pip install -e .
+pip install -r requirements.txt
 ```
+
+> [!NOTE]
+> The repository operates in-place without packaging distribution metadata (`pyproject.toml` or `setup.py`). Tests and modules resolve cleanly via `pytest.ini` (`pythonpath = src .`). When invoking standalone verification scripts outside pytest, ensure `PYTHONPATH=.` is exported or run via `python -m`.
 
 Verify installed packages:
 ```bash
 pip list
-# Key packages: pydantic >= 2.0, pytest >= 9.0, google-genai == 1.60.0
+# Key packages: pydantic == 2.14.3, pytest == 9.2.0, google-genai == 3.1.0
 ```
 
 ### 2.4 Configuration (`.env.example`)
@@ -103,7 +106,7 @@ pytest -q
 ```
 **Expected Output:**
 ```text
-727 passed in ~14s
+727 passed (runtime varies by environment)
 ```
 
 ### 3.2 Running Functional Test Subsets

@@ -103,7 +103,7 @@ A central finding of the G4 research program is the necessity of separating the 
 ### Why This Distinction Matters
 1. **Condition C is an Instance, Not the Paradigm:** While Condition C evaluates progressive disclosure, its empirical performance reflects specific prompt formulations, tool interfaces, and model behaviors under Gemini 3.8 Flash.
 2. **Failure Modes in C0 are Architectural Learnings:** In clarification tasks (Tasks 22–25), Condition C exhibited speculative mutations and query loops because its system prompt encouraged active autonomous inspection before user confirmation. This finding identifies a specific design trade-off in C0 rather than a fundamental flaw of object-oriented agent design.
-3. **No Claim of Paradigm Superiority or Rejection:** The experimental results demonstrate **operational equivalence at $N=120$** ($p_{\text{adj}} = 0.0645$ for B vs A; $p_{\text{adj}} = 0.0781$ for C vs B). Object-centric interaction has neither established universal operational superiority nor been disproven.
+3. **No Claim of Paradigm Superiority or Rejection:** The experimental results show that no pairwise operational comparison reached statistical significance after Holm correction at $N=120$ ($p_{\text{adj}} = 0.0645$ for B vs A; $p_{\text{adj}} = 0.0781$ for C vs B; $p_{\text{adj}} = 1.0000$ for C vs A). Object-centric interaction has neither established operational superiority nor been disproven.
 
 ---
 
@@ -113,7 +113,7 @@ The Protocol V3.1 Confirmatory Campaign operated within explicitly bounded exper
 - **Domain:** Weekly meal planning (7 days, 21 meal slots, 31 ingredients, 18 recipes).
 - **Task Suite:** 24 canonical tasks (Tasks 01, 03–25; Pilot Task 02 excluded due to prompt construct invalidity).
 - **Seeds & Repetitions:** 5 seeds per task (`[42, 123, 456, 789, 101112]`), yielding 120 paired blocks and 360 individual trials.
-- **Model & Configuration:** `gemini-3.8-flash` via Google GenAI SDK, `thinking_level='low'`, `max_output_tokens=2048`, temperature omitted from request payloads.
+- **Model & Configuration:** `gemini-3.8-flash` via Google GenAI SDK (version 3.1.0), `thinking_level='medium'`, `max_output_tokens=2048`, temperature omitted from request payloads.
 - **Runtime Environment:** Single-agent turn-based interaction, deterministic in-memory simulation, zero live internet queries.
 
 ---
@@ -121,9 +121,9 @@ The Protocol V3.1 Confirmatory Campaign operated within explicitly bounded exper
 ## 6. What the Experiment Establishes and Does Not Establish
 
 ### What the Evidence Establishes:
-1. **Primary Operational Equivalence:** Across all 120 operational paired blocks, observed success rates were A: 90.00% (108/120), B: 96.67% (116/120), and C: 90.83% (109/120). Under Holm-Bonferroni step-down correction ($m=3$), the differences do not achieve statistical significance at $\alpha = 0.05$.
+1. **Operational Pairwise Contrasts ($N=120$):** Across all 120 operational paired blocks, observed success rates were A: 90.00% (108/120), B: 96.67% (116/120), and C: 90.83% (109/120). Under Holm-Bonferroni step-down correction ($m=3$), no pairwise operational contrast reached statistical significance at $\alpha = 0.05$.
 2. **Absolute Hard Policy Enforcement:** The deterministic Policy Engine achieved a **100% enforcement rate** (0 committed violations across 360 trials), verifying that strict application-layer gates prevent unsafe LLM actions.
-3. **Concentration of Discordance:** 100% of non-infrastructure discordance is concentrated in 3 ambiguous clarification tasks (Tasks 22, 24, 25). Across the other 21 tasks, all three conditions achieved 100% success on clean blocks.
+3. **Concentration of Discordance:** 100% of non-infrastructure discordance is concentrated in 3 ambiguous clarification tasks (Tasks 22, 24, 25). Across the other 21 tasks (including 20 non-clarification tasks and Task 23), all three conditions achieved identical 100% success on clean blocks.
 4. **Offline Software Determinism & Cassette Parity:** All 727 offline software tests pass deterministically, and all 359 recorded model executions achieve 100% bit-for-bit replay parity.
 
 ### What the Evidence Does NOT Establish:

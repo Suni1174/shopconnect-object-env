@@ -107,7 +107,7 @@ All inferential statistics, McNemar discordant counts, Holm adjustments, and tas
 - **Execution Cassettes (`artifacts/cassettes/gemini_3.8_flash/`):**
   - Contains **359 JSON files** corresponding to every successfully executed trial.
   - Each cassette archives the prompt messages, model completion payloads, token usage, and state hashes.
-  - Note: Trial `task_08_B_s789` contains error records documenting upstream HTTP 503 responses across 3 attempts without token usage.
+  - Note: Trial `task_08_B_s789` contains error records documenting upstream HTTP 503 responses across 3 attempts with missing token usage telemetry (recorded as None).
 - **Confirmatory Task Outputs (`artifacts/confirmatory_v3_1/`):**
   - Organized by task directory (`task_01/` to `task_25/`).
   - Contains intermediate checkpoints, per-seed cassettes, and normalization logs.
@@ -117,7 +117,7 @@ All inferential statistics, McNemar discordant counts, Holm adjustments, and tas
 ## 5. Source Freeze Manifest & Historical Governance
 
 - **Source Freeze Manifest:** [`docs/g4_v31_experiment_manifest.json`](g4_v31_experiment_manifest.json)
-  - Records the SHA-256 checksums of all **92 runtime source files** in `src/shopconnect_env/`.
+  - Records the SHA-256 checksums of all **92 entries in the source-freeze manifest, including 43 source files** in `src/shopconnect_env/`.
   - Authoritative Root Hash: `b0966da8d3478cc13ba23301281502fd0ce9424854a0939abcc39d66dff51d65` (100% invariant).
 - **Historical Milestone Audits:**
   - `G4_10_1_5_FULL_V31_CONFIRMATORY_CAMPAIGN_REPORT.md`: Raw campaign completion.

@@ -14,7 +14,7 @@
 
 Milestone **G4.10.2** establishes a comprehensive, internally consistent, and technically rigorous documentation suite for the ShopConnect Object-Centric Agent research project. Following the successful completion of the research closeout ([G4.10.1.7](G4_10_1_7_FINAL_RESEARCH_RESULTS_AND_EVIDENCE_CLOSEOUT.md)), software test inventory ([G4.10.1.8](G4_10_1_8_FINAL_TESTING_AND_REPRODUCIBILITY_REPORT_v2.md)), statistical claim reconciliation ([G4.10.1.8.1](G4_10_1_8_1_FINAL_STATISTICAL_CLAIM_RECONCILIATION.md)), reproducibility errata ([G4.10.1.8.2](G4_10_1_8_2_REPRODUCIBILITY_TERMINOLOGY_ERRATA.md)), and Git release ([G4.10.1.9](G4_10_1_9_FINAL_GIT_RELEASE.md)), this milestone ensures that an independent researcher, systems engineer, or academic reviewer can navigate, understand, evaluate, and reproduce the entire experimental campaign without external assistance.
 
-Every document authored in this milestone is grounded directly in the live repository source code, canonical datasets, and peer-reviewed statistical audits. Zero benchmark trials were executed, zero live API calls were performed, and all 43 frozen runtime source files and canonical datasets remain 100% bit-for-bit invariant.
+Every document authored in this milestone is grounded directly in the live repository source code, canonical datasets, and independently reconciled internal statistical audits. Zero benchmark trials were executed, zero live API calls were performed, and all 43 frozen runtime source files and canonical datasets remain 100% bit-for-bit invariant.
 
 ---
 
@@ -164,7 +164,7 @@ In accordance with research governance requirements, zero historical files were 
 
 All new documentation strictly adheres to the empirical standards mandated in G4.10.1.7, G4.10.1.8.1, and G4.10.1.8.2:
 
-1. **Primary Operational Equivalence:** Documentation consistently reports that under operational intent-to-treat analysis ($N=120$), pairwise success differences are **not statistically significant** after Holm-Bonferroni correction ($p_{\text{adj}} = 0.0645$ for B vs. A; $p_{\text{adj}} = 0.0781$ for C vs. B).
+1. **Operational Pairwise Contrasts at $N=120$:** Documentation consistently reports that under operational intent-to-treat analysis ($N=120$), pairwise success differences are **not statistically significant** after Holm-Bonferroni correction ($p_{\text{adj}} = 0.0645$ for B vs. A; $p_{\text{adj}} = 0.0781$ for C vs. B; $p_{\text{adj}} = 1.0000$ for C vs. A). Operational pairwise comparisons show no statistically significant difference.
 2. **Cluster Sensitivity Context:** Clean-block sensitivity results ($N=119, p_{\text{adj}} = 0.0117$) are explicitly accompanied by the task cluster analysis showing that 100% of non-infrastructure differences are concentrated in Tasks 22, 24, and 25, yielding a non-parametric bound of $p = 0.2500$ across task clusters ($K=24$).
 3. **Associational Latency Framing:** Latency reductions in Condition C ($-1,807.3\text{ ms}$ vs. B, $p = 0.0010$) are documented as **observed empirical associations**, not proven causal mechanisms, acknowledging the absence of isolated factorial ablations.
 4. **Clarification Specificity:** Condition B's higher success under ambiguity (85.0% vs. 45.0% in C) is linked specifically to its dedicated `clarify_intent` conversational affordance, without claiming generalized superiority across well-specified tasks.
@@ -186,4 +186,4 @@ The repository is now:
 - **Reproducible:** Independent researchers have unambiguous instructions to verify offline software tests, replay recorded cassettes, or launch the interactive Observatory.
 - **Governed & Traceable:** All data artifacts and scratch scripts are cataloged with cryptographic provenance.
 
-The repository is formally certified as ready for peer review, academic paper drafting, and long-term scientific archival.
+The repository is formally certified as ready for academic paper drafting and long-term scientific archival.

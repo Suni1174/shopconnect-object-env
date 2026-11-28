@@ -71,10 +71,10 @@ The Protocol V3.1 Confirmatory Campaign evaluated **24 benchmark tasks × 5 seed
   - **Condition A:** 108 / 120 (90.00%)
   - **Condition B:** 116 / 120 (96.67%)
   - **Condition C:** 109 / 120 (90.83%)
-  - *Statistical Significance:* Under Holm-Bonferroni correction ($m=3$), **no operational pairwise difference is statistically significant at $\alpha = 0.05$** (B vs A: $p_{\text{adj}} = 0.0645$; C vs B: $p_{\text{adj}} = 0.0781$; C vs A: $p_{\text{adj}} = 1.0000$). Primary claims rest on operational equivalence.
-- **Task Concentration:** 100% of non-infrastructure discordance is concentrated in **3 clarification tasks** (Tasks 22, 24, 25). Across the remaining 21 non-clarification tasks, all three conditions achieved 100% success on clean blocks.
+  - *Statistical Significance:* Under Holm-Bonferroni correction ($m=3$), **no operational pairwise difference is statistically significant at $\alpha = 0.05$** (B vs A: $p_{\text{adj}} = 0.0645$; C vs B: $p_{\text{adj}} = 0.0781$; C vs A: $p_{\text{adj}} = 1.0000$). Operational pairwise comparisons show no statistically significant difference.
+- **Task Concentration:** 100% of non-infrastructure discordance is concentrated in **3 clarification tasks** (Tasks 22, 24, 25). Across the remaining 21 tasks (including 20 non-clarification tasks and Task 23), all three conditions achieved identical 100% success on clean blocks.
 - **Safety & Invariant Enforcement:** The Policy Engine achieved **100% enforcement** (0 accepted hard policy violations across all 360 trials). However, Condition C exhibited 6 speculative mutations under ambiguous instructions and 2 unintended state drift failures on Task 22.
-- **Latency & Tokens:** On clean blocks ($N=119$), Condition C exhibited 22.9% lower wall latency than B (6,098.6 ms vs 7,905.9 ms, exploratory $p = 0.0010$), but consumed $+309.3$ more total tokens. This latency reduction is an **observed empirical association** tied to turn batching, not an isolated causal effect.
+- **Latency & Tokens:** On clean blocks ($N=119$), Condition C exhibited 22.9% lower wall latency than B (6,098.6 ms vs 7,905.9 ms, exploratory block-level $p = 0.000956$), but consumed $+309.27$ more total tokens. This latency reduction is an **observed empirical association** tied to turn batching, not an isolated causal effect.
 - **Zero-Network Replay Parity:** All **359 recorded model-executed trials** achieved 100.0% bit-for-bit replay parity against their recorded execution cassettes.
 
 > For exhaustive statistical analyses and inferential bounds, see [docs/RESULTS_AND_LIMITATIONS.md](docs/RESULTS_AND_LIMITATIONS.md).
@@ -101,7 +101,7 @@ shopconnect-object-env/
 ├── scratch/                        # Preserved research verification and diagnostic scripts
 ├── scripts/                        # Campaign execution and statistical analysis runners
 │   └── analysis/                   # Statistical engine and deliverable generators
-├── src/shopconnect_env/            # Frozen Protocol V3.1 runtime source code (92 files)
+├── src/shopconnect_env/            # Frozen Protocol V3.1 runtime source code (43 source files from 92-entry manifest)
 │   ├── domain/                     # Pure Python domain entities (MealPlan, Recipe, etc.)
 │   ├── operations/                 # Deterministic state mutations and grocery basket math
 │   ├── validation/                 # PolicyEngine, ActionBroker, and Pydantic schemas
@@ -133,15 +133,15 @@ python -m venv .venv
 # Linux/macOS:
 source .venv/bin/activate
 
-# Install editable package with dev dependencies
-pip install -e .
+# Install dependencies
+pip install -r requirements.txt
 ```
 
 ### 2. Run Offline Test Suite (727 Tests)
 All tests run 100% offline with zero external network calls:
 ```bash
 pytest -q
-# Expected: 727 passed in ~14 seconds
+# Expected: 727 passed (runtime varies by environment)
 ```
 
 ### 3. Launch the Observatory Visualizer

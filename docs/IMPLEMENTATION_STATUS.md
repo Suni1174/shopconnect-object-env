@@ -244,16 +244,17 @@ Stage 5 serves as an offline integration and compatibility harness across all th
 ## 8. Verification: Passing Automated Test Suite
 
 ### 8.1 Current Full Test Suite (727 Passed / 0 Failed)
-As verified in [docs/G4_10_1_8_FINAL_TESTING_AND_REPRODUCIBILITY_REPORT_v2.md](G4_10_1_8_FINAL_TESTING_AND_REPRODUCIBILITY_REPORT_v2.md) and cataloged in [docs/G4_10_1_8_TEST_INVENTORY.md](G4_10_1_8_TEST_INVENTORY.md), the complete repository test suite spans 5 distinct test suites, comprising 40 test files and 727 tests, all passing with zero failures, zero skipped tests, and zero network calls:
+As cataloged in [docs/G4_10_1_8_TEST_INVENTORY.md](G4_10_1_8_TEST_INVENTORY.md) and verified in [docs/G4_10_1_8_FINAL_TESTING_AND_REPRODUCIBILITY_REPORT_v2.md](G4_10_1_8_FINAL_TESTING_AND_REPRODUCIBILITY_REPORT_v2.md), the repository test suite located in `tests/` consists of exactly **35 test modules** organized into 6 architectural groups, collecting **727 tests**, all passing offline with zero failures, zero skipped tests, and zero network calls:
 
-| Test Category | Directory / Suite | Files | Tests | Pass Rate | Execution Scope |
+| Functional Group | Scope & Verification Purpose | Modules | Tests | Pass Rate | Execution Mode |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **Unit & Core Integration** | `tests/` | 13 | 196 | 100% | Domain models, broker, mutations, policies, context builders |
-| **Observatory Backend** | `web/tests/` | 4 | 22 | 100% | FastAPI API, routes, metrics endpoints |
-| **Observatory Frontend** | `web/frontend/src/**/__tests__/` | 6 | 48 | 100% | Vitest frontend components, charts, state management |
-| **Comprehensive Integration** | `tests_isolated/` | 13 | 436 | 100% | Isolated runner, cassette mocking, edge invariants |
-| **Cassette Replay Verification** | `tests/test_benchmark_cassette_replay.py` | 1 | 25 | 100% | Cassette loading, determinism, replay fidelity |
-| **Total** | **All Suites** | **40** | **727** | **100%** | **Complete repository test coverage** |
+| **Group 1: Domain, Schemas & Broker** | Domain models, validation schemas, mutations, ActionBroker, PolicyEngine | 6 | 83 | 100% | Offline Unit |
+| **Group 2: Agents & Context Architecture** | Condition A, B, C builders, interaction budgets, parallel read batching | 5 | 118 | 100% | Offline Unit |
+| **Group 3: Evaluation, Tasks & Runner** | Task catalog, scoring logic, repetition scheduling, simulation reproducibility | 5 | 99 | 100% | Offline Unit/Mock |
+| **Group 4: Telemetry, Tracing & Replay** | CacheReplayProvider, dialogue tracing, telemetry hardening, offline pipeline | 5 | 84 | 100% | Offline Unit/Mock |
+| **Group 5: Protocols & Version Isolation** | Protocol V2/V3/V3.1 version matrices, failure classification | 3 | 69 | 100% | Offline Unit |
+| **Group 6: Providers & Pilot Suites** | Provider implementations, guardrails, dry-run pilot suites (Gemini, Groq, Ollama) | 11 | 274 | 100% | Offline Unit/Mock |
+| **Total** | **Authoritative Offline Suite (`tests/`)** | **35** | **727** | **100%** | **Complete repository test coverage** |
 
 ### 8.2 Historical Stage 5 Baseline (105 Passed)
 *(Archival record from 2026-11-10 Stage 5 initial baseline run via `pytest -v tests/`)*:
