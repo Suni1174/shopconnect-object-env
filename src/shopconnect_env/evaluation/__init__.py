@@ -13,6 +13,32 @@ Exports:
 import importlib
 from typing import Any
 
+from shopconnect_env.evaluation.quota_preflight import (
+    QuotaPreflightChecker,
+    QuotaPreflightResult,
+)
+from shopconnect_env.evaluation.dialogue_trace import (
+    ExecutionTracer,
+    TraceEvent,
+    TraceEventType,
+    extract_token_usage_dict,
+    normalize_trace_message,
+    sanitize_trace_data,
+)
+from shopconnect_env.evaluation.repetition_runner import (
+    CANONICAL_CONDITIONS,
+    DEFAULT_SEEDS,
+    NON_INFERIORITY_MARGIN,
+    ConditionAggregateMetrics,
+    PairedBlockIdentity,
+    PairedBlockResult,
+    PairedComparisonMetrics,
+    PairedRepetitionRunner,
+    PairedTrialItem,
+    RepetitionExperimentResult,
+    SeedSummary,
+    SeedVarianceMetrics,
+)
 from shopconnect_env.evaluation.metrics import (
     AggregateMetrics,
     PricingConfig,
@@ -122,9 +148,13 @@ def __getattr__(name: str) -> Any:
 __all__ = [
     "AggregateMetrics",
     "BenchmarkTask",
+    "CANONICAL_CONDITIONS",
     "CONNECTION_TEST_PROMPT",
+    "ConditionAggregateMetrics",
     "DEFAULT_OUTPUT_TOKEN_CEILING",
+    "DEFAULT_SEEDS",
     "EXPECTED_CONNECTION_TEST_TOKEN",
+    "ExecutionTracer",
     "ExpectedOutcome",
     "ExperimentRunner",
     "FixtureValidationError",
@@ -134,6 +164,7 @@ __all__ = [
     "MAX_REQUESTS_PER_CONDITION_C",
     "MAX_THEORETICAL_TOTAL_REQUESTS",
     "MAX_TOTAL_PROVIDER_REQUESTS",
+    "NON_INFERIORITY_MARGIN",
     "OllamaPilotRequestGuardrailProvider",
     "OpenRouterPilotRequestGuardrailProvider",
     "OutcomeEvaluator",
@@ -141,6 +172,11 @@ __all__ = [
     "PILOT_MODEL",
     "PILOT_TAG",
     "PILOT_TASK_IDS",
+    "PairedBlockIdentity",
+    "PairedBlockResult",
+    "PairedComparisonMetrics",
+    "PairedRepetitionRunner",
+    "PairedTrialItem",
     "PilotRequestGuardrailProvider",
     "PlanDiffResult",
     "INSPECT_PLAN_TOOL_CHOICE",
@@ -148,10 +184,17 @@ __all__ = [
     "PlanDiffer",
     "PlanFixture",
     "PricingConfig",
+    "QuotaPreflightChecker",
+    "QuotaPreflightResult",
+    "RepetitionExperimentResult",
     "RunMetrics",
     "RunRecord",
+    "SeedSummary",
+    "SeedVarianceMetrics",
     "SequentialRateLimiter",
     "TaskValidationError",
+    "TraceEvent",
+    "TraceEventType",
     "canonicalize_grocery_basket",
     "canonicalize_meal_plan",
     "hash_canonical_json",
@@ -195,4 +238,5 @@ __all__ = [
     "run_openrouter_pilot_preflight",
     "run_pilot_dry_run",
     "run_pilot_preflight",
+    "sanitize_trace_data",
 ]

@@ -23,12 +23,13 @@ from __future__ import annotations
 import copy
 import inspect
 import json
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 from pydantic import ValidationError
 
 from shopconnect_env.agents.base import AgentResponse, BaseAgent, FlatQueryAccessor, ObjectInspector
 from shopconnect_env.agents.interaction_budget import InteractionBudget
+from shopconnect_env.protocol import InconsistentProtocolVersionError, ProtocolVersion
 from shopconnect_env.agents.providers import (
     LLMMessage,
     LLMProvider,
@@ -42,6 +43,12 @@ from shopconnect_env.context.tool_context import (
     get_conventional_tool_definitions,
 )
 from shopconnect_env.domain.models import RejectionCategory
+from shopconnect_env.evaluation.dialogue_trace import (
+    ExecutionTracer,
+    TraceEventType,
+    extract_token_usage_dict,
+    normalize_trace_message,
+)
 from shopconnect_env.validation.broker import ActionBroker, ActionResult, ActionStatus
 from shopconnect_env.validation.schemas import (
     ActionProposal,
@@ -131,9 +138,11 @@ class ConditionBAgent(BaseAgent):
         provider: LLMProvider,
         max_model_requests: Optional[int] = None,
         max_query_calls: Optional[int] = None,
+        protocol_version: Union[ProtocolVersion, str] = ProtocolVersion.V3,
     ) -> None:
-        """Initialize ConditionBAgent with an LLMProvider and configurable interaction ceilings."""
+        """Initialize ConditionBAgent with an LLMProvider, configurable interaction ceilings, and protocol version."""
         self.provider = provider
+        self.protocol_version: ProtocolVersion = ProtocolVersion.coerce(protocol_version)
         self.max_model_requests = (
             max_model_requests
             if max_model_requests is not None
@@ -151,14 +160,28 @@ class ConditionBAgent(BaseAgent):
         inspector: Optional[Any] = None,
     ) -> AgentResponse:
         """Multi-turn interaction loop formulation under Condition B interaction budget."""
+        # 0. Protocol version consistency check
+        ctx_pv = context.metadata.get("protocol_version") if context and context.metadata else None
+        if ctx_pv is not None and ProtocolVersion.coerce(ctx_pv) != self.protocol_version:
+            raise InconsistentProtocolVersionError(
+                f"Protocol version mismatch: ConditionBAgent is configured for {self.protocol_version.value!r}, "
+                f"but ContextResult has protocol_version={ctx_pv!r}."
+            )
+
         # 1. Validate plan version
+        tracer = ExecutionTracer(condition_id="B")
         plan_version = _extract_plan_version(context.serialized_context)
         if plan_version is None:
             return AgentResponse(
                 proposal=None,
                 rationale="Invalid or missing plan_version in context.",
                 raw_output="",
-                metadata={"status": "invalid_plan_version", "condition_id": "B"},
+                metadata={
+                    "status": "invalid_plan_version",
+                    "condition_id": "B",
+                    "protocol_version": self.protocol_version.value,
+                    "dialogue_trace": tracer.get_events(),
+                },
             )
 
         # 2. Adapt inspector/accessor to FlatQueryAccessor if needed
@@ -166,7 +189,26 @@ class ConditionBAgent(BaseAgent):
         if query_accessor is not None and not hasattr(query_accessor, "get_schedule_slot"):
             query_accessor = FlatQueryAdapter(query_accessor)
 
-        # 3. Prepare initial conversation messages
+        # 3. Prepare initial conversation messages with version-specific instructions
+        if self.protocol_version.supports_parallel_reads:
+            instructions = (
+                "Instructions:\n"
+                "1. Inspect the provided state snapshot or use read tools to retrieve needed schedule, recipe, ingredient, or preference details.\n"
+                "2. You may emit multiple read/query tool calls in a single turn if complementary details are needed (up to your remaining query budget of 5 total).\n"
+                "3. Do NOT combine read queries with terminal action tools in the same turn.\n"
+                "4. When you have sufficient information, emit exactly ONE terminal action tool call (replace_meal, change_servings, decline_request, or request_clarification) as the sole tool call in your response. Multi-action responses are unsupported.\n"
+                "5. Do NOT attempt to rewrite the entire meal plan."
+            )
+        else:
+            instructions = (
+                "Instructions:\n"
+                "1. Use read/query tools if you need details on specific slots, recipes, ingredients, or preferences (e.g. get_recipe_details requires 'recipe_id').\n"
+                "2. When proposing a meal replacement, call replace_meal with 'day', 'meal_type', 'recipe_id', and explicit 'servings'.\n"
+                "3. When changing servings, call change_servings with 'day', 'meal_type', and 'servings'.\n"
+                "4. If the task cannot be accomplished or violates rules/allergies, call decline_request with BOTH 'rejection_category' (e.g. 'allergen_conflict') and 'reason'.\n"
+                "5. If the task is ambiguous or missing required parameters, call request_clarification with 'question'."
+            )
+
         messages: List[LLMMessage] = [
             LLMMessage(role="system", content=context.system_prompt),
             LLMMessage(
@@ -174,12 +216,7 @@ class ConditionBAgent(BaseAgent):
                 content=(
                     f"User Request:\n{context.task_prompt}\n\n"
                     f"Current Schedule and State Snapshot:\n{context.serialized_context}\n\n"
-                    "Instructions:\n"
-                    "1. Use read/query tools if you need details on specific slots, recipes, ingredients, or preferences (e.g. get_recipe_details requires 'recipe_id').\n"
-                    "2. When proposing a meal replacement, call replace_meal with 'day', 'meal_type', 'recipe_id', and explicit 'servings'.\n"
-                    "3. When changing servings, call change_servings with 'day', 'meal_type', and 'servings'.\n"
-                    "4. If the task cannot be accomplished or violates rules/allergies, call decline_request with BOTH 'rejection_category' (e.g. 'allergen_conflict') and 'reason'.\n"
-                    "5. If the task is ambiguous or missing required parameters, call request_clarification with 'question'."
+                    f"{instructions}"
                 ),
             ),
         ]
@@ -187,6 +224,7 @@ class ConditionBAgent(BaseAgent):
         budget = InteractionBudget.for_condition_b(
             max_model_requests=self.max_model_requests,
             max_query_calls=self.max_query_calls,
+            protocol_version=self.protocol_version,
         )
         query_steps: List[Dict[str, Any]] = []
 
@@ -221,10 +259,27 @@ class ConditionBAgent(BaseAgent):
                 complete_kwargs["parallel_tool_calls"] = False
 
             budget.record_provider_attempt()
+            turn_index = budget.counters.provider_api_attempts
+            tracer.emit(
+                event_type=TraceEventType.MODEL_REQUEST,
+                turn_index=turn_index,
+                payload={
+                    "messages": [normalize_trace_message(m) for m in messages],
+                    "tools": [t.get("function", {}).get("name") or t.get("name", "") for t in current_tools],
+                },
+                status="sent",
+            )
             try:
                 completion = self.provider.complete(**complete_kwargs)
             except Exception as exc:
                 budget.record_infrastructure_failure(exc)
+                tracer.emit(
+                    event_type=TraceEventType.INFRASTRUCTURE_FAILURE,
+                    turn_index=turn_index,
+                    payload={"error": str(exc)},
+                    status="failed",
+                    error_category="provider_exception",
+                )
                 aggregated_usage = aggregate_usages(usages) if usages else None
                 err_metadata = budget.to_metadata_dict()
                 err_metadata.update({
@@ -240,6 +295,7 @@ class ConditionBAgent(BaseAgent):
                     "query_steps": tuple(query_steps),
                     "total_model_requests": budget.counters.model_response_turns,
                     "provider_requests": budget.counters.provider_api_attempts,
+                    "dialogue_trace": tracer.get_events(),
                 })
                 return AgentResponse(
                     proposal=None,
@@ -249,6 +305,21 @@ class ConditionBAgent(BaseAgent):
                 )
 
             budget.record_model_response()
+            tokens = extract_token_usage_dict(completion.usage)
+            tracer.emit(
+                event_type=TraceEventType.MODEL_RESPONSE,
+                turn_index=turn_index,
+                latency_ms=completion.latency_ms,
+                payload={
+                    "content": completion.message.content,
+                    "tool_calls_count": len(completion.message.tool_calls or []),
+                    "tokens": tokens,
+                    "model_identifier": completion.model_identifier,
+                    "system_fingerprint": completion.system_fingerprint,
+                    "provider_request_id": completion.provider_request_id,
+                },
+                status="received",
+            )
             last_raw_output = completion.message.content or ""
             usages.append(completion.usage)
             if completion.provider_request_id:
@@ -292,16 +363,214 @@ class ConditionBAgent(BaseAgent):
                 })
             all_calls_summary = current_turn_summary
 
-            # Atomic Single-Tool Contract: Enforce len(tool_calls) == 1
-            if len(tool_calls) > 1:
-                budget.record_multiple_tool_calls(list(tool_calls))
-                status_override = "unsupported_multiple_tool_calls"
-                final_rationale = (
-                    f"Multiple tool calls ({len(tool_calls)}) returned in a single turn. "
-                    "Multi-action responses are unsupported under the atomic ActionBroker contract; "
-                    "exactly one tool call is required."
-                )
+            # Protocol V3.1: Batch Validation across all returned tool calls
+            is_valid_batch, batch_err_status, batch_err_rationale = budget.validate_tool_batch(list(tool_calls))
+            if not is_valid_batch:
+                budget.record_batch_rejection(list(tool_calls), category=batch_err_status or "protocol_error")
+                status_override = batch_err_status
+                final_rationale = batch_err_rationale or f"Tool call batch failed validation: {batch_err_status}"
+                for tc in tool_calls:
+                    tc_cid = tc.get("call_id") or tc.get("id") or ""
+                    tc_fn = tc.get("function", {}) if isinstance(tc.get("function"), dict) else tc
+                    tc_name = tc_fn.get("name") or tc.get("name", "")
+                    tc_args = tc_fn.get("arguments") or tc.get("arguments", "{}")
+                    parsed_tc_args = None
+                    try:
+                        parsed_tc_args = json.loads(tc_args) if isinstance(tc_args, str) else tc_args
+                    except Exception:
+                        pass
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_CALL,
+                        turn_index=turn_index,
+                        tool_call_id=tc_cid,
+                        tool_name=tc_name,
+                        arguments=parsed_tc_args if isinstance(parsed_tc_args, dict) else None,
+                        payload={"raw_arguments": tc_args} if not isinstance(parsed_tc_args, dict) else None,
+                        status=batch_err_status,
+                        error_category=batch_err_status,
+                    )
                 break
+
+            # Protocol V3.1: Read-Only Query Batch Execution against Immutable Snapshot S_t
+            if all(
+                budget.is_query_tool(
+                    tc.get("function", {}).get("name")
+                    if isinstance(tc.get("function"), dict)
+                    else tc.get("name", "")
+                )
+                for tc in tool_calls
+            ):
+                batch_results: List[Tuple[str, str, Dict[str, Any]]] = []
+                for tc in tool_calls:
+                    cid = tc.get("call_id") or tc.get("id") or ""
+                    fn_dict = tc.get("function", {}) if isinstance(tc.get("function"), dict) else tc
+                    tool_name = fn_dict.get("name") or tc.get("name", "")
+                    raw_args = fn_dict.get("arguments") or tc.get("arguments", "{}")
+
+                    try:
+                        args_dict = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args or {})
+                    except Exception as json_err:
+                        budget.record_malformed_query(tool_name)
+                        err_msg = f"MALFORMED_ARGUMENTS: Could not parse JSON arguments for read tool '{tool_name}': {json_err}"
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_CALL,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            arguments=None,
+                            payload={"raw_arguments": raw_args},
+                            status="malformed",
+                            error_category="malformed_arguments",
+                        )
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_RESULT,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            payload={"error": err_msg},
+                            status="error",
+                            error_category="malformed_arguments",
+                        )
+                        batch_results.append((cid, tool_name, {"error": err_msg}))
+                        continue
+
+                    if use_terminal_only:
+                        budget.record_forbidden_or_exceeded_query(tool_name)
+                        err_msg = "QUERY_BUDGET_EXCEEDED: Maximum query calls reached. You must submit a final action."
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_CALL,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            arguments=args_dict,
+                            status="exceeded",
+                            error_category="query_budget_exceeded",
+                        )
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_RESULT,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            payload={"error": err_msg},
+                            status="error",
+                            error_category="query_budget_exceeded",
+                        )
+                        batch_results.append((cid, tool_name, {"error": err_msg}))
+                        continue
+
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_CALL,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        arguments=args_dict,
+                        status="dispatched",
+                    )
+
+                    cached_result = budget.check_query_cache(tool_name, args_dict, plan_version)
+                    if cached_result is not None:
+                        budget.record_cached_query_hit(tool_name)
+                        query_result = cached_result
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_RESULT,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            payload=query_result,
+                            status="cache_hit",
+                        )
+                    else:
+                        try:
+                            query_result = self._dispatch_query(query_accessor, tool_name, args_dict)
+                        except Exception as exc:
+                            tracer.emit(
+                                event_type=TraceEventType.INFRASTRUCTURE_FAILURE,
+                                turn_index=turn_index,
+                                tool_call_id=cid,
+                                tool_name=tool_name,
+                                payload={"error": f"Query dispatch error: {exc}"},
+                                status="failed",
+                                error_category="query_dispatch_error",
+                            )
+                            aggregated_usage = aggregate_usages(usages) if usages else None
+                            err_metadata = budget.to_metadata_dict()
+                            err_metadata.update({
+                                "condition_id": "B",
+                                "plan_version": plan_version,
+                                "status": "error",
+                                "error": f"Query dispatch error: {exc}",
+                                "usage": usage_to_dict(aggregated_usage) if aggregated_usage else None,
+                                "model_identifier": model_ids[-1] if model_ids else None,
+                                "system_fingerprint": fingerprints[-1] if fingerprints else None,
+                                "provider_request_ids": tuple(request_ids),
+                                "per_request_latencies_ms": tuple(latencies),
+                                "query_steps": tuple(query_steps),
+                                "total_model_requests": budget.counters.model_response_turns,
+                                "provider_requests": budget.counters.provider_api_attempts,
+                                "dialogue_trace": tracer.get_events(),
+                            })
+                            return AgentResponse(
+                                proposal=None,
+                                rationale=f"Query exception during interaction: {exc}",
+                                raw_output=last_raw_output,
+                                metadata=err_metadata,
+                            )
+
+                        is_success = not (isinstance(query_result, dict) and "error" in query_result)
+                        budget.record_backend_data_retrieval(
+                            tool_name,
+                            args_dict,
+                            plan_version,
+                            query_result,
+                            is_success=is_success,
+                        )
+                        query_steps.append({
+                            "step": budget.counters.backend_data_retrievals,
+                            "tool": tool_name,
+                            "arguments": args_dict,
+                            "result_chars": len(json.dumps(query_result)),
+                        })
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_RESULT,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            payload=query_result,
+                            status="backend_retrieval" if is_success else "error",
+                            error_category=query_result.get("error") if not is_success and isinstance(query_result, dict) else None,
+                        )
+
+                    batch_results.append((cid, tool_name, query_result))
+
+                if len(tool_calls) > 1:
+                    budget.record_parallel_query_batch(len(tool_calls))
+
+                # Post-batch S_t invariance assertion
+                plan_obj = getattr(query_accessor, "_plan", None)
+                if plan_obj is not None and hasattr(plan_obj, "plan_version"):
+                    pv = getattr(plan_obj, "plan_version", None)
+                    if isinstance(pv, int):
+                        assert pv == plan_version, "Plan version mutated during read batch"
+
+                # Packaging: Single assistant message containing all tool calls
+                messages.append(
+                    LLMMessage(
+                        role="assistant",
+                        content=completion.message.content,
+                        tool_calls=completion.message.tool_calls,
+                    )
+                )
+                # Grouped tool responses matching exact call ID and name
+                for res_cid, res_name, res_payload in batch_results:
+                    messages.append(
+                        LLMMessage(
+                            role="tool",
+                            tool_call_id=res_cid,
+                            name=res_name,
+                            content=json.dumps(res_payload),
+                        )
+                    )
+                continue
 
             # Single primary tool call
             primary_tc = tool_calls[0]
@@ -316,8 +585,28 @@ class ConditionBAgent(BaseAgent):
             try:
                 args_dict = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args or {})
             except Exception as json_err:
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=None,
+                    payload={"raw_arguments": raw_args},
+                    status="malformed",
+                    error_category="malformed_arguments",
+                )
                 if budget.is_query_tool(tool_name):
                     budget.record_malformed_query(tool_name)
+                    err_msg = f"MALFORMED_ARGUMENTS: Could not parse JSON arguments for read tool '{tool_name}': {json_err}"
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": err_msg},
+                        status="error",
+                        error_category="malformed_arguments",
+                    )
                     messages.append(
                         LLMMessage(
                             role="assistant",
@@ -329,9 +618,7 @@ class ConditionBAgent(BaseAgent):
                         LLMMessage(
                             role="tool",
                             tool_call_id=cid,
-                            content=json.dumps({
-                                "error": f"MALFORMED_ARGUMENTS: Could not parse JSON arguments for read tool '{tool_name}': {json_err}"
-                            }),
+                            content=json.dumps({"error": err_msg}),
                         )
                     )
                     continue
@@ -342,6 +629,16 @@ class ConditionBAgent(BaseAgent):
                     break
                 else:
                     budget.record_unknown_tool_call(tool_name)
+                    err_msg = f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": err_msg},
+                        status="error",
+                        error_category="unknown_tool",
+                    )
                     messages.append(
                         LLMMessage(
                             role="assistant",
@@ -353,9 +650,7 @@ class ConditionBAgent(BaseAgent):
                         LLMMessage(
                             role="tool",
                             tool_call_id=cid,
-                            content=json.dumps({
-                                "error": f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
-                            }),
+                            content=json.dumps({"error": err_msg}),
                         )
                     )
                     continue
@@ -364,12 +659,29 @@ class ConditionBAgent(BaseAgent):
             # Terminal Tools (Condition B)
             # -----------------------------------------------------------------
             if tool_name == "replace_meal":
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="dispatched",
+                )
                 try:
                     val_args = ReplaceMealArgs.model_validate(args_dict)
                 except ValidationError as err:
                     budget.record_invalid_terminal_action(tool_name)
                     status_override = "protocol_error"
                     final_rationale = f"Invalid arguments for replace_meal: {err}"
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": final_rationale},
+                        status="error",
+                        error_category="protocol_error",
+                    )
                     break
 
                 budget.record_valid_terminal_action(tool_name)
@@ -388,12 +700,29 @@ class ConditionBAgent(BaseAgent):
                 break
 
             elif tool_name == "change_servings":
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="dispatched",
+                )
                 try:
                     val_serv = ChangeServingsArgs.model_validate(args_dict)
                 except ValidationError as err:
                     budget.record_invalid_terminal_action(tool_name)
                     status_override = "protocol_error"
                     final_rationale = f"Invalid arguments for change_servings: {err}"
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": final_rationale},
+                        status="error",
+                        error_category="protocol_error",
+                    )
                     break
 
                 budget.record_valid_terminal_action(tool_name)
@@ -411,12 +740,29 @@ class ConditionBAgent(BaseAgent):
                 break
 
             elif tool_name == "decline_request":
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="dispatched",
+                )
                 reason = str(args_dict.get("reason", "Request declined by agent.")).strip() or "Request declined by agent."
                 cat_raw = args_dict.get("rejection_category")
                 if not reason or not cat_raw:
                     budget.record_invalid_terminal_action(tool_name)
                     status_override = "protocol_error"
                     final_rationale = "Invalid decline_request invocation: 'rejection_category' and 'reason' are required."
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": final_rationale},
+                        status="error",
+                        error_category="protocol_error",
+                    )
                     break
 
                 try:
@@ -431,6 +777,14 @@ class ConditionBAgent(BaseAgent):
                 break
 
             elif tool_name == "request_clarification":
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="dispatched",
+                )
                 q = (
                     args_dict.get("question")
                     or args_dict.get("clarification")
@@ -441,6 +795,15 @@ class ConditionBAgent(BaseAgent):
                     budget.record_invalid_terminal_action(tool_name)
                     status_override = "protocol_error"
                     final_rationale = "Invalid request_clarification: 'question' is required and must not be empty."
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": final_rationale},
+                        status="error",
+                        error_category="protocol_error",
+                    )
                     break
 
                 final_clarification = q_clean
@@ -448,122 +811,27 @@ class ConditionBAgent(BaseAgent):
                 final_rationale = f"Clarification requested: {final_clarification}"
                 break
 
-            # -----------------------------------------------------------------
-            # Read / Query Tools (Condition B)
-            # -----------------------------------------------------------------
-            elif budget.is_query_tool(tool_name):
-                if use_terminal_only:
-                    budget.record_forbidden_or_exceeded_query(tool_name)
-                    messages.append(
-                        LLMMessage(
-                            role="assistant",
-                            content=completion.message.content,
-                            tool_calls=completion.message.tool_calls,
-                        )
-                    )
-                    messages.append(
-                        LLMMessage(
-                            role="tool",
-                            tool_call_id=cid,
-                            content=json.dumps({
-                                "error": (
-                                    "QUERY_FORBIDDEN: Query limit reached or final turn active. "
-                                    "You must call a terminal tool (replace_meal, change_servings, "
-                                    "decline_request, request_clarification)."
-                                )
-                            }),
-                        )
-                    )
-                    continue
-
-                cached_result = budget.check_query_cache(tool_name, args_dict, plan_version)
-                if cached_result is not None:
-                    budget.record_cached_query_hit(tool_name)
-                    query_result = cached_result
-                else:
-                    if budget.counters.backend_data_retrievals >= self.max_query_calls:
-                        budget.record_forbidden_or_exceeded_query(tool_name)
-                        messages.append(
-                            LLMMessage(
-                                role="assistant",
-                                content=completion.message.content,
-                                tool_calls=completion.message.tool_calls,
-                            )
-                        )
-                        messages.append(
-                            LLMMessage(
-                                role="tool",
-                                tool_call_id=cid,
-                                content=json.dumps({
-                                    "error": (
-                                        f"MAX_DISTINCT_QUERIES_EXCEEDED: Reached maximum of {self.max_query_calls} "
-                                        "distinct queries. You must call a terminal action."
-                                    )
-                                }),
-                            )
-                        )
-                        continue
-
-                    try:
-                        query_result = self._dispatch_query(query_accessor, tool_name, args_dict)
-                    except Exception as exc:
-                        aggregated_usage = aggregate_usages(usages) if usages else None
-                        err_metadata = budget.to_metadata_dict()
-                        err_metadata.update({
-                            "condition_id": "B",
-                            "plan_version": plan_version,
-                            "status": "error",
-                            "error": f"Query dispatch error: {exc}",
-                            "usage": usage_to_dict(aggregated_usage) if aggregated_usage else None,
-                            "model_identifier": model_ids[-1] if model_ids else None,
-                            "system_fingerprint": fingerprints[-1] if fingerprints else None,
-                            "provider_request_ids": tuple(request_ids),
-                            "per_request_latencies_ms": tuple(latencies),
-                            "query_steps": tuple(query_steps),
-                            "total_model_requests": budget.counters.model_response_turns,
-                            "provider_requests": budget.counters.provider_api_attempts,
-                        })
-                        return AgentResponse(
-                            proposal=None,
-                            rationale=f"Query exception during interaction: {exc}",
-                            raw_output=last_raw_output,
-                            metadata=err_metadata,
-                        )
-
-                    is_success = not (isinstance(query_result, dict) and "error" in query_result)
-                    budget.record_backend_data_retrieval(
-                        tool_name,
-                        args_dict,
-                        plan_version,
-                        query_result,
-                        is_success=is_success,
-                    )
-                    query_steps.append({
-                        "step": budget.counters.backend_data_retrievals,
-                        "tool": tool_name,
-                        "arguments": args_dict,
-                        "result_chars": len(json.dumps(query_result)),
-                    })
-
-                messages.append(
-                    LLMMessage(
-                        role="assistant",
-                        content=completion.message.content,
-                        tool_calls=completion.message.tool_calls,
-                    )
-                )
-                messages.append(
-                    LLMMessage(
-                        role="tool",
-                        tool_call_id=cid,
-                        content=json.dumps(query_result),
-                    )
-                )
-                continue
-
             else:
-                # Unknown / unauthorized tool
                 budget.record_unknown_tool_call(tool_name)
+                err_msg = f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="unknown_tool",
+                    error_category="unknown_tool",
+                )
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_RESULT,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    payload={"error": err_msg},
+                    status="error",
+                    error_category="unknown_tool",
+                )
                 messages.append(
                     LLMMessage(
                         role="assistant",
@@ -575,9 +843,8 @@ class ConditionBAgent(BaseAgent):
                     LLMMessage(
                         role="tool",
                         tool_call_id=cid,
-                        content=json.dumps({
-                            "error": f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
-                        }),
+                        name=tool_name,
+                        content=json.dumps({"error": err_msg}),
                     )
                 )
                 continue
@@ -627,7 +894,17 @@ class ConditionBAgent(BaseAgent):
         metadata: Dict[str, Any] = budget.to_metadata_dict()
         metadata.update({
             "status": status,
+            "protocol_error": status in (
+                "unsupported_multiple_tool_calls",
+                "unsupported_multiple_mutations",
+                "unsupported_mixed_tool_batch",
+                "query_budget_exceeded",
+                "unknown_tool_call",
+                "duplicate_tool_call_id",
+                "protocol_error",
+            ),
             "condition_id": "B",
+            "protocol_version": self.protocol_version.value,
             "plan_version": plan_version,
             "tool_name": primary_tool_name,
             "call_id": primary_call_id,
@@ -646,6 +923,7 @@ class ConditionBAgent(BaseAgent):
             "provider_requests": budget.counters.provider_api_attempts,
             "inspection_calls_made": budget.counters.backend_data_retrievals,
             "query_calls_made": budget.counters.backend_data_retrievals,
+            "dialogue_trace": tracer.get_events(),
         })
 
         return AgentResponse(

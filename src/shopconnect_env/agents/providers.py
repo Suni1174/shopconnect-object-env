@@ -29,7 +29,10 @@ class ProviderError(Exception):
 
 class ConfigurationError(ProviderError):
     """Raised when provider configuration or credentials are missing or invalid."""
-    pass
+
+    def __init__(self, message: str, is_structural: bool = True, **kwargs: Any) -> None:
+        super().__init__(message)
+        self.is_structural = is_structural
 
 
 class AuthenticationError(ProviderError):
@@ -39,7 +42,64 @@ class AuthenticationError(ProviderError):
 
 class RateLimitError(ProviderError):
     """Raised when provider rate limits or quotas are exceeded."""
-    pass
+
+    def __init__(
+        self,
+        message: str = "Groq API rate limit or quota exceeded.",
+        retry_after_seconds: Optional[float] = None,
+        reset_tokens_seconds: Optional[float] = None,
+        reset_requests_seconds: Optional[float] = None,
+        remaining_tokens: Optional[int] = None,
+        remaining_requests: Optional[int] = None,
+        headers: Optional[Dict[str, str]] = None,
+    ) -> None:
+        super().__init__(message)
+        self.retry_after_seconds = retry_after_seconds
+        self.reset_tokens_seconds = reset_tokens_seconds
+        self.reset_requests_seconds = reset_requests_seconds
+        self.remaining_tokens = remaining_tokens
+        self.remaining_requests = remaining_requests
+        self.headers = headers or {}
+
+
+class StructuralQuotaExceededError(ProviderError):
+    """Raised when request payload or token demand exceeds provider/tier maximum limits (e.g. HTTP 413).
+
+    Indicates a deterministic structural incompatibility that cannot be resolved by retrying.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        status_code: Optional[int] = 413,
+        requested_tokens: Optional[int] = None,
+        limit_tokens: Optional[int] = None,
+    ) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.requested_tokens = requested_tokens
+        self.limit_tokens = limit_tokens
+        self.is_structural = True
+
+
+class ModelToolCallValidationError(ProviderError):
+    """Raised when the model's generated tool call arguments violate the tool's JSON schema (e.g. Groq HTTP 400).
+
+    This is an agent/model behavioral failure, NOT a provider infrastructure error.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        tool_name: Optional[str] = None,
+        missing_properties: Optional[List[str]] = None,
+        status_code: int = 400,
+    ) -> None:
+        super().__init__(message)
+        self.tool_name = tool_name
+        self.missing_properties = missing_properties or []
+        self.status_code = status_code
+        self.is_model_failure = True
 
 
 class TimeoutError(ProviderError):
@@ -784,10 +844,30 @@ class OpenAIProvider:
 # 6. GOOGLE GEMINI PROVIDER ADAPTER
 # =============================================================================
 
+def sanitize_gemini_schema(schema: Any) -> Any:
+    """Recursively strip additionalProperties and additional_properties for Gemini compatibility.
+
+    Gemini API strictly disallows additionalProperties/additional_properties in schema declarations.
+    Preserves properties, required, descriptions, enums, types, and all nested field definitions.
+    Strict schema validation remains enforced by ShopConnect's trusted Pydantic layer and Action Broker.
+    """
+    if isinstance(schema, dict):
+        return {
+            k: sanitize_gemini_schema(v)
+            for k, v in schema.items()
+            if k not in ("additionalProperties", "additional_properties")
+        }
+    elif isinstance(schema, list):
+        return [sanitize_gemini_schema(item) for item in schema]
+    return schema
+
+
 def convert_to_gemini_tools(tools: Optional[List[Dict[str, Any]]]) -> Optional[List[Any]]:
     """Convert Stage 4/5/6 tool specifications to google-genai Tool declarations.
 
     Ensures compatibility with client.models.generate_content(config=...).
+    Recursively strips additionalProperties/additional_properties from parameters schemas
+    as required by Google GenAI.
     Does not enable grounding, code execution, web search, or other paid tools.
     """
     if not tools:
@@ -801,19 +881,98 @@ def convert_to_gemini_tools(tools: Optional[List[Dict[str, Any]]]) -> Optional[L
             func_decls.append({
                 "name": fn["name"],
                 "description": fn.get("description", ""),
-                "parameters": fn.get("parameters", {}),
+                "parameters": sanitize_gemini_schema(fn.get("parameters", {})),
             })
         elif "name" in tool:
             func_decls.append({
                 "name": tool["name"],
                 "description": tool.get("description", ""),
-                "parameters": tool.get("parameters", {}),
+                "parameters": sanitize_gemini_schema(tool.get("parameters", {})),
             })
 
     if not func_decls:
         return None
 
     return [types.Tool(function_declarations=func_decls)]
+
+
+def serialize_gemini_content(content: Any) -> Optional[Dict[str, Any]]:
+    """Serialize a google.genai.types.Content object using standard RFC 4648 Base64 for bytes."""
+    if content is None:
+        return None
+
+    import base64
+
+    def _encode_bytes(obj: Any) -> Any:
+        if isinstance(obj, bytes):
+            return base64.b64encode(obj).decode("ascii")
+        elif isinstance(obj, dict):
+            return {k: _encode_bytes(v) for k, v in obj.items()}
+        elif isinstance(obj, (list, tuple)):
+            return [_encode_bytes(v) for v in obj]
+        return obj
+
+    if hasattr(content, "model_dump"):
+        try:
+            raw_dict = content.model_dump(mode="python", exclude_none=True)
+            return _encode_bytes(raw_dict)
+        except Exception:
+            pass
+
+    if isinstance(content, dict):
+        return _encode_bytes(content)
+
+    # Fallback for SimpleNamespace or test mock objects
+    try:
+        parts_data = []
+        for p in getattr(content, "parts", []):
+            if hasattr(p, "model_dump"):
+                try:
+                    parts_data.append(p.model_dump(mode="python", exclude_none=True))
+                    continue
+                except Exception:
+                    pass
+            if isinstance(p, dict):
+                parts_data.append(dict(p))
+                continue
+
+            pd: Dict[str, Any] = {}
+            if getattr(p, "thought", False):
+                pd["thought"] = True
+            sig = getattr(p, "thought_signature", None)
+            if sig is not None:
+                pd["thought_signature"] = sig
+            if getattr(p, "text", None):
+                pd["text"] = p.text
+            fc_obj = getattr(p, "function_call", None)
+            if fc_obj is not None:
+                if hasattr(fc_obj, "model_dump"):
+                    try:
+                        pd["function_call"] = fc_obj.model_dump(mode="python", exclude_none=True)
+                    except Exception:
+                        fc_obj = None
+                if fc_obj is not None and not hasattr(fc_obj, "model_dump"):
+                    raw_a = getattr(fc_obj, "args", {})
+                    if isinstance(raw_a, str):
+                        try:
+                            a_dict = json.loads(raw_a)
+                        except Exception:
+                            a_dict = {"raw_arguments": raw_a}
+                    elif isinstance(raw_a, dict):
+                        a_dict = dict(raw_a)
+                    else:
+                        a_dict = {}
+                    pd["function_call"] = {
+                        "id": getattr(fc_obj, "id", None),
+                        "name": getattr(fc_obj, "name", ""),
+                        "args": a_dict,
+                    }
+            parts_data.append(pd)
+
+        raw_dict = {"role": getattr(content, "role", "model"), "parts": parts_data}
+        return _encode_bytes(raw_dict)
+    except Exception:
+        return None
 
 
 class GeminiProvider:
@@ -866,6 +1025,8 @@ class GeminiProvider:
         self._injected_client = client
         self._client: Optional[Any] = client
         self.max_retries = max_retries
+        self.temperature: Optional[float] = None
+        self._last_response_headers: Dict[str, str] = {}
 
     def __repr__(self) -> str:
         """Return safe string representation without exposing API credentials."""
@@ -927,6 +1088,22 @@ class GeminiProvider:
         """Return thinking level for Gemini provider."""
         return self.thinking_level or "low"
 
+    @property
+    def retry_after_seconds(self) -> Optional[float]:
+        """Return Retry-After seconds from the most recent rate-limited response, if available."""
+        raw = self._last_response_headers.get("retry-after") or self._last_response_headers.get("Retry-After")
+        if not raw:
+            return None
+        try:
+            return float(str(raw).strip())
+        except (ValueError, TypeError):
+            return None
+
+    @property
+    def last_response_headers(self) -> Dict[str, str]:
+        """Return headers from the most recent response or error."""
+        return dict(self._last_response_headers)
+
     def complete(
         self,
         messages: List[LLMMessage],
@@ -954,6 +1131,7 @@ class GeminiProvider:
         # 1. Format contents and separate system instructions
         instructions_parts: List[str] = []
         contents: List[types.Content] = []
+        call_id_to_name: Dict[str, str] = {}
 
         for msg in messages:
             if msg.role == "system":
@@ -965,37 +1143,104 @@ class GeminiProvider:
                     parts.append(types.Part.from_text(text=msg.content))
                 contents.append(types.Content(role="user", parts=parts))
             elif msg.role in ("assistant", "model"):
-                parts = []
-                if msg.content:
-                    parts.append(types.Part.from_text(text=msg.content))
+                # Track tool call names for function response name matching
                 if msg.tool_calls:
                     for tc in msg.tool_calls:
-                        cid = tc.get("id") or tc.get("call_id")
-                        fn_data = tc.get("function", tc)
-                        fn_name = fn_data.get("name", tc.get("name", ""))
-                        raw_args = fn_data.get("arguments", tc.get("arguments", {}))
-                        if isinstance(raw_args, str):
+                        cid = (
+                            tc.get("id") or tc.get("call_id")
+                            if isinstance(tc, dict)
+                            else getattr(tc, "id", None)
+                        )
+                        fn_data = (
+                            tc.get("function", tc)
+                            if isinstance(tc, dict)
+                            else getattr(tc, "function", tc)
+                        )
+                        fn_name = (
+                            fn_data.get("name", tc.get("name", ""))
+                            if isinstance(fn_data, dict)
+                            else getattr(fn_data, "name", "")
+                        )
+                        if cid and fn_name:
+                            call_id_to_name[str(cid)] = fn_name
+                        if isinstance(tc, dict) and "_gemini_content" in tc:
+                            raw_content = tc["_gemini_content"]
+                            if isinstance(raw_content, dict):
+                                for p in raw_content.get("parts", []):
+                                    if isinstance(p, dict):
+                                        fc_dict = p.get("function_call")
+                                        if isinstance(fc_dict, dict):
+                                            fc_id = fc_dict.get("id")
+                                            fc_nm = fc_dict.get("name")
+                                            if fc_id and fc_nm:
+                                                call_id_to_name[str(fc_id)] = fc_nm
+
+                # Requirement C: When stored original Content metadata is present,
+                # restore the exact original Content object.
+                restored_content = None
+                if msg.tool_calls:
+                    for tc in msg.tool_calls:
+                        if isinstance(tc, dict) and "_gemini_content" in tc:
+                            raw_content = tc["_gemini_content"]
                             try:
-                                args_dict = json.loads(raw_args)
+                                restored_content = types.Content.model_validate(raw_content)
+                                break
                             except Exception:
-                                args_dict = {"raw_arguments": raw_args}
-                        elif isinstance(raw_args, dict):
-                            args_dict = dict(raw_args)
-                        else:
-                            args_dict = {}
-                        parts.append(
-                            types.Part(
-                                function_call=types.FunctionCall(
-                                    id=cid,
-                                    name=fn_name,
-                                    args=args_dict,
+                                restored_content = None
+
+                if restored_content is not None:
+                    contents.append(restored_content)
+                else:
+                    parts = []
+                    if msg.content:
+                        parts.append(types.Part.from_text(text=msg.content))
+                    if msg.tool_calls:
+                        for tc in msg.tool_calls:
+                            cid = tc.get("id") or tc.get("call_id")
+                            fn_data = tc.get("function", tc)
+                            fn_name = fn_data.get("name", tc.get("name", ""))
+                            raw_args = fn_data.get("arguments", tc.get("arguments", {}))
+                            if isinstance(raw_args, str):
+                                try:
+                                    args_dict = json.loads(raw_args)
+                                except Exception:
+                                    args_dict = {"raw_arguments": raw_args}
+                            elif isinstance(raw_args, dict):
+                                args_dict = dict(raw_args)
+                            else:
+                                args_dict = {}
+                            parts.append(
+                                types.Part(
+                                    function_call=types.FunctionCall(
+                                        id=cid,
+                                        name=fn_name,
+                                        args=args_dict,
+                                    )
                                 )
                             )
-                        )
-                contents.append(types.Content(role="model", parts=parts))
+                    contents.append(types.Content(role="model", parts=parts))
             elif msg.role == "tool":
                 cid = msg.tool_call_id
-                fn_name = msg.name or "tool_response"
+                if msg.name:
+                    fn_name = msg.name
+                    if cid and str(cid) in call_id_to_name and call_id_to_name[str(cid)] != msg.name:
+                        raise ConfigurationError(
+                            f"GeminiProvider tool response function name mismatch for tool_call_id {cid!r}: "
+                            f"message specifies name={msg.name!r}, but preceding call was registered as {call_id_to_name[str(cid)]!r}.",
+                            is_structural=True,
+                        )
+                elif cid and str(cid) in call_id_to_name:
+                    fn_name = call_id_to_name[str(cid)]
+                else:
+                    detail = (
+                        f"for tool_call_id={cid!r} (not found in preceding tool calls: {list(call_id_to_name.keys())})"
+                        if cid
+                        else "because both 'name' and 'tool_call_id' are missing"
+                    )
+                    raise ConfigurationError(
+                        f"GeminiProvider cannot resolve function name for tool response {detail}.",
+                        is_structural=True,
+                    )
                 raw_out = msg.content or ""
                 if isinstance(raw_out, str):
                     try:
@@ -1016,7 +1261,17 @@ class GeminiProvider:
                         response=resp_dict,
                     )
                 )
-                contents.append(types.Content(role="tool", parts=[fr_part]))
+                # Requirement G4.2.1: Gemini GenerateContent API strictly requires role='user'
+                # (or 'model') and rejects role='tool'. Consecutive function responses in the
+                # same turn are grouped into the same user Content to maintain alternating turns.
+                if (
+                    contents
+                    and contents[-1].role == "user"
+                    and any(getattr(p, "function_response", None) is not None for p in contents[-1].parts)
+                ):
+                    contents[-1].parts.append(fr_part)
+                else:
+                    contents.append(types.Content(role="user", parts=[fr_part]))
 
         instructions = "\n\n".join(instructions_parts) if instructions_parts else None
 
@@ -1093,12 +1348,16 @@ class GeminiProvider:
 
         # 3. Execute request with stopwatch timing and exception mapping
         t0 = time.perf_counter()
+        self._last_response_headers = {}
         try:
             raw_response = client.models.generate_content(
                 model=self.model,
                 contents=contents,
                 config=gen_config,
             )
+            resp_headers = getattr(raw_response, "headers", None)
+            if resp_headers and isinstance(resp_headers, dict):
+                self._last_response_headers = dict(resp_headers)
         except Exception as exc:
             self._handle_api_exception(exc)
 
@@ -1155,14 +1414,47 @@ class GeminiProvider:
             or "quota" in exc_msg.lower()
             or "ratelimit" in exc_type.lower()
         ):
+            headers: Dict[str, str] = {}
+            resp = getattr(exc, "response", None)
+            if resp is not None:
+                headers = dict(getattr(resp, "headers", {}) or {})
+            elif hasattr(exc, "headers") and isinstance(exc.headers, dict):
+                headers = dict(exc.headers)
+
+            retry_after: Optional[float] = None
+            raw_retry = headers.get("retry-after") or headers.get("Retry-After")
+            if raw_retry:
+                try:
+                    retry_after = float(str(raw_retry).strip())
+                except (ValueError, TypeError):
+                    pass
+
+            self._last_response_headers = headers
+
             raise RateLimitError(
-                f"Gemini API rate limit or quota exceeded ({clean_detail})."
+                f"Gemini API rate limit or quota exceeded ({clean_detail}).",
+                retry_after_seconds=retry_after,
+                headers=headers,
             ) from exc
 
         # 3. Model Not Found / Configuration (404, NOT_FOUND)
         if status_code == 404 or "NOT_FOUND" in exc_msg:
             raise ConfigurationError(
-                f"Gemini model '{self.model}' not found or unavailable ({clean_detail})."
+                f"Gemini model '{self.model}' not found or unavailable ({clean_detail}).",
+                is_structural=True,
+            ) from exc
+
+        # 4. Invalid Argument / Schema Violation / Unsupported Role (400, INVALID_ARGUMENT)
+        # Deterministic client/request errors are non-retryable configuration/structural failures.
+        if (
+            status_code in (400, 422)
+            or "INVALID_ARGUMENT" in exc_msg
+            or "invalid argument" in exc_msg.lower()
+            or "bad request" in exc_msg.lower()
+        ):
+            raise ConfigurationError(
+                f"Gemini API invalid argument / configuration error (HTTP {status_code or 400}): {clean_detail}",
+                is_structural=True,
             ) from exc
 
         # 4. HTTP 5xx Server Error (500, 502, 503; 504 handled as timeout)
@@ -1235,6 +1527,7 @@ class GeminiProvider:
         tool_calls: List[Dict[str, Any]] = []
         content_parts: List[str] = []
         finish_reason = "stop"
+        is_truncated = False
 
         candidates = getattr(response, "candidates", None) or []
         if candidates:
@@ -1243,10 +1536,14 @@ class GeminiProvider:
             if raw_fr is not None:
                 fr_str = str(raw_fr.value if hasattr(raw_fr, "value") else raw_fr)
                 finish_reason = fr_str.lower()
+                if finish_reason in ("length", "max_tokens"):
+                    is_truncated = True
                 if "safety" in finish_reason or "blocked" in finish_reason:
                     raise ProviderError(f"Gemini generation was blocked by safety filters (finish_reason: {fr_str}).")
 
             content_obj = getattr(cand, "content", None)
+            content_dump = serialize_gemini_content(content_obj)
+
             if content_obj:
                 parts = getattr(content_obj, "parts", None) or []
                 for part in parts:
@@ -1261,7 +1558,7 @@ class GeminiProvider:
                             args_str = raw_args
                         else:
                             args_str = "{}"
-                        tool_calls.append({
+                        tc_entry: Dict[str, Any] = {
                             "id": cid,
                             "call_id": cid,
                             "type": "function",
@@ -1269,7 +1566,10 @@ class GeminiProvider:
                                 "name": fn_name,
                                 "arguments": args_str,
                             },
-                        })
+                        }
+                        if content_dump is not None:
+                            tc_entry["_gemini_content"] = content_dump
+                        tool_calls.append(tc_entry)
                     else:
                         is_thought = getattr(part, "thought", False)
                         text_val = getattr(part, "text", None)
@@ -1324,6 +1624,12 @@ class GeminiProvider:
             raw_meta["response_id"] = req_id
         if hasattr(response, "create_time") and response.create_time:
             raw_meta["create_time"] = str(response.create_time)
+        raw_meta["finish_reason"] = finish_reason
+        raw_meta["is_truncated"] = is_truncated
+        raw_meta["generation_config"] = {
+            "thinking_level": self.thinking_level,
+            "max_output_tokens": self.max_output_tokens,
+        }
 
         return LLMCompletionResult(
             message=msg,
@@ -1665,6 +1971,8 @@ class OpenRouterProvider:
         self._client: Optional[Any] = client
         self.max_output_tokens = max_output_tokens
         self.max_retries = max_retries
+        self.temperature: Optional[float] = None
+        self._last_response_headers: Dict[str, str] = {}
 
     def __repr__(self) -> str:
         """Return safe string representation without exposing API credentials."""
@@ -2008,6 +2316,7 @@ class GroqProvider:
         client: Optional[Any] = None,
         max_output_tokens: Optional[int] = DEFAULT_OUTPUT_TOKEN_CEILING,
         max_retries: int = 0,
+        temperature: Optional[float] = 0.0,
     ) -> None:
         self.model = model
         self.base_url = base_url.rstrip("/")
@@ -2017,6 +2326,7 @@ class GroqProvider:
         self._client: Optional[Any] = client
         self.max_output_tokens = max_output_tokens
         self.max_retries = max_retries
+        self.temperature = temperature
         self._last_response_headers: Dict[str, str] = {}
 
     def __repr__(self) -> str:
@@ -2142,11 +2452,13 @@ class GroqProvider:
         reasoning_effort: str = "low",
         max_output_tokens: Optional[int] = None,
         parallel_tool_calls: Optional[bool] = None,
+        temperature: Optional[float] = None,
         **kwargs: Any,
     ) -> LLMCompletionResult:
         """Execute completion request against Groq Chat Completions API."""
         client = self._get_client()
         effective_max_tokens = max_output_tokens if max_output_tokens is not None else self.max_output_tokens
+        effective_temperature = temperature if temperature is not None else self.temperature
 
         chat_messages = convert_to_chat_completions_messages(messages)
         formatted_tools = convert_to_chat_completions_tools(tools)
@@ -2157,6 +2469,8 @@ class GroqProvider:
         }
         if effective_max_tokens is not None:
             request_kwargs["max_tokens"] = effective_max_tokens
+        if effective_temperature is not None:
+            request_kwargs["temperature"] = effective_temperature
 
         if formatted_tools:
             request_kwargs["tools"] = formatted_tools
@@ -2201,8 +2515,60 @@ class GroqProvider:
         if "Authentication" in exc_type or "Unauthorized" in exc_msg or getattr(exc, "status_code", None) == 401:
             raise AuthenticationError("Authentication failed: invalid or unauthorized Groq API key.") from None
 
+        # Structural payload / ITPM cap error (HTTP 413)
+        if getattr(exc, "status_code", None) == 413 or "413" in exc_msg or "request too large" in exc_msg.lower():
+            import re
+            m_lim = re.search(r"Limit\s+(\d+)", exc_msg, re.IGNORECASE)
+            m_req = re.search(r"Requested\s+(\d+)", exc_msg, re.IGNORECASE)
+            limit_tok = int(m_lim.group(1)) if m_lim else None
+            req_tok = int(m_req.group(1)) if m_req else None
+            clean_detail = exc_msg.split("\n")[0] if exc_msg else exc_type
+            for secret in filter(None, [self._explicit_api_key, os.environ.get("GROQ_API_KEY")]):
+                clean_detail = clean_detail.replace(secret, "[REDACTED_API_KEY]")
+            raise StructuralQuotaExceededError(
+                f"Groq API structural quota/payload error (HTTP 413): {clean_detail}",
+                status_code=413,
+                requested_tokens=req_tok,
+                limit_tokens=limit_tok,
+            ) from None
+
+        # Adaptive Rate Limit / Quota exceeded (HTTP 429)
         if "RateLimit" in exc_type or "429" in exc_msg or getattr(exc, "status_code", None) == 429:
-            raise RateLimitError("Groq API rate limit or quota exceeded.") from None
+            raise RateLimitError(
+                "Groq API rate limit or quota exceeded.",
+                retry_after_seconds=self.retry_after_seconds,
+                reset_tokens_seconds=self.rate_limit_reset_tokens,
+                reset_requests_seconds=self.rate_limit_reset_requests,
+                remaining_tokens=self.rate_limit_remaining_tokens,
+                remaining_requests=self.rate_limit_remaining_requests,
+                headers=self.last_response_headers,
+            ) from None
+
+        # Model tool-call JSON schema validation failure (HTTP 400)
+        if (
+            getattr(exc, "status_code", None) == 400
+            or "BadRequest" in exc_type
+            or "400" in exc_msg
+        ) and (
+            "tool call validation failed" in exc_msg.lower()
+            or "parameters for tool" in exc_msg.lower()
+            or "did not match schema" in exc_msg.lower()
+        ):
+            import re
+            tool_match = re.search(r"parameters for tool\s+([a-zA-Z0-9_-]+)", exc_msg, re.IGNORECASE)
+            if not tool_match:
+                tool_match = re.search(r"tool\s+([a-zA-Z0-9_-]+)", exc_msg, re.IGNORECASE)
+            tool_name = tool_match.group(1) if tool_match else None
+            missing_props = re.findall(r"'([a-zA-Z0-9_-]+)'", exc_msg)
+            clean_detail = exc_msg.split("\n")[0] if exc_msg else exc_type
+            for secret in filter(None, [self._explicit_api_key, os.environ.get("GROQ_API_KEY")]):
+                clean_detail = clean_detail.replace(secret, "[REDACTED_API_KEY]")
+            raise ModelToolCallValidationError(
+                f"Groq API model tool call schema validation failed (HTTP 400): {clean_detail}",
+                tool_name=tool_name,
+                missing_properties=missing_props,
+                status_code=400,
+            ) from None
 
         if "Timeout" in exc_type or "timed out" in exc_msg.lower():
             raise TimeoutError("Groq API request timed out.") from None

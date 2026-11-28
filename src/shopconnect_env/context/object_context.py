@@ -17,7 +17,7 @@ are tracked in an audit log for token and information disclosure measurement.
 """
 
 import copy
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 
 from shopconnect_env.context.base import (
     BaseContextBuilder,
@@ -32,6 +32,7 @@ from shopconnect_env.context.base import (
     serialize_meal,
     serialize_user_preferences,
 )
+from shopconnect_env.protocol import ProtocolVersion
 from shopconnect_env.domain.models import (
     DAYS_OF_WEEK,
     MEAL_TYPES,
@@ -162,7 +163,7 @@ class ObjectContextBuilder(BaseContextBuilder):
     selective disclosure with full disclosure auditing.
     """
 
-    SYSTEM_PROMPT: str = (
+    SYSTEM_PROMPT_V3: str = (
         "You are an AI meal planning assistant operating under Condition C (Object-Centric Progressive Disclosure).\n"
         "Authoritative application state is maintained in persistent Python domain objects.\n"
         "You are provided with compact class signatures, user preferences, and a target slot summary.\n\n"
@@ -179,14 +180,47 @@ class ObjectContextBuilder(BaseContextBuilder):
         "   Propose typed ActionProposals executed atomically through the Stage 3 ActionBroker."
     )
 
+    SYSTEM_PROMPT_V3_1: str = (
+        "You are an AI meal planning assistant operating under Condition C (Object-Centric Progressive Disclosure).\n"
+        "Authoritative application state is maintained in persistent Python domain objects.\n"
+        "You are provided with compact class signatures, user preferences, and a target slot summary.\n\n"
+        "Available Inspection Tools:\n"
+        "1. inspect_slot(day, meal_type): Query meal assigned to a specific schedule slot.\n"
+        "2. inspect_recipe(recipe_id): Query recipe metadata, tags, servings, and costs.\n"
+        "3. inspect_recipe_ingredients(recipe_id): Query ingredient requirements for a recipe.\n"
+        "4. inspect_ingredient(ingredient_id): Query canonical ingredient details and allergen classifications.\n"
+        "5. inspect_plan(): Query active plan ID, version, and meal counts.\n"
+        "6. inspect_preferences(): Query dietary restrictions, household size, and budget.\n\n"
+        "Available Action Proposals:\n"
+        "1. propose_replace_meal(day, meal_type, recipe_id, servings)\n"
+        "2. propose_change_servings(day, meal_type, servings)\n"
+        "3. finalize_clarification(question)\n"
+        "4. finalize_no_action(rejection_category, reason)\n\n"
+        "Instructions:\n"
+        "1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n"
+        "2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n"
+        "3. Do NOT combine inspection queries with action proposals in the same turn.\n"
+        "4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported."
+    )
+
+    # Canonical V3 prompt as class-level default
+    SYSTEM_PROMPT: str = SYSTEM_PROMPT_V3
+
     def __init__(
         self,
         plan: Optional[MealPlan] = None,
         catalog: Optional[Dict[str, Recipe]] = None,
         ingredients: Optional[Dict[str, Ingredient]] = None,
         basket: Optional[GroceryBasket] = None,
+        protocol_version: Union[ProtocolVersion, str] = ProtocolVersion.V3,
     ) -> None:
-        """Initialize the object context builder with optional pre-bound state."""
+        """Initialize the object context builder with optional pre-bound state and protocol version."""
+        self.protocol_version: ProtocolVersion = ProtocolVersion.coerce(protocol_version)
+        self.SYSTEM_PROMPT: str = (
+            self.SYSTEM_PROMPT_V3_1
+            if self.protocol_version.supports_parallel_reads
+            else self.SYSTEM_PROMPT_V3
+        )
         self._plan = copy.deepcopy(plan) if plan is not None else None
         self._catalog = copy.deepcopy(catalog) if catalog is not None else None
         self._ingredients = copy.deepcopy(ingredients) if ingredients is not None else None
@@ -273,6 +307,7 @@ class ObjectContextBuilder(BaseContextBuilder):
             "target_slot_specified": target_slot_summary is not None,
             "disclosure_count": len(self._disclosures),
             "disclosures": copy.deepcopy(self._disclosures),
+            "protocol_version": self.protocol_version.value,
         }
 
         return ContextResult(

@@ -9,7 +9,9 @@ from __future__ import annotations
 import copy
 import json
 from dataclasses import asdict, dataclass
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple, Union
+
+from shopconnect_env.protocol import ProtocolVersion
 
 
 # Canonical Condition C Tool Definitions
@@ -123,8 +125,10 @@ class InteractionBudget:
         query_tool_names: Optional[Set[str]] = None,
         terminal_tool_names: Optional[Set[str]] = None,
         enable_query_cache: bool = True,
+        protocol_version: Union[ProtocolVersion, str] = ProtocolVersion.V3,
     ) -> None:
         """Initialize interaction budget with configurable ceilings and tool categories."""
+        self.protocol_version: ProtocolVersion = ProtocolVersion.coerce(protocol_version)
         self.max_model_response_turns = max_model_response_turns
         self.max_attempted_queries = max_attempted_queries
         self.max_terminal_actions = max_terminal_actions
@@ -135,6 +139,9 @@ class InteractionBudget:
 
         self.counters = TelemetryCounters()
         self._cache: Dict[Tuple[str, str, int], Dict[str, Any]] = {}
+
+        # Protocol V3.1 batch tracking
+        self.parallel_query_batches: int = 0
 
         # Legacy diagnostic counters for backward compatibility
         self.non_tool_responses: int = 0
@@ -148,6 +155,7 @@ class InteractionBudget:
         max_model_requests: Optional[int] = None,
         max_inspection_calls: Optional[int] = None,
         enable_query_cache: bool = True,
+        protocol_version: Union[ProtocolVersion, str] = ProtocolVersion.V3,
     ) -> InteractionBudget:
         """Factory for Condition C interaction budget."""
         max_turns = max_model_requests if max_model_requests is not None else cls.MAX_MODEL_RESPONSE_TURNS
@@ -161,6 +169,7 @@ class InteractionBudget:
             query_tool_names=set(CONDITION_C_QUERY_TOOLS),
             terminal_tool_names=set(CONDITION_C_TERMINAL_TOOLS),
             enable_query_cache=enable_query_cache,
+            protocol_version=protocol_version,
         )
 
     @classmethod
@@ -169,6 +178,7 @@ class InteractionBudget:
         max_model_requests: Optional[int] = None,
         max_query_calls: Optional[int] = None,
         enable_query_cache: bool = True,
+        protocol_version: Union[ProtocolVersion, str] = ProtocolVersion.V3,
     ) -> InteractionBudget:
         """Factory for Condition B interaction budget."""
         max_turns = max_model_requests if max_model_requests is not None else cls.MAX_MODEL_RESPONSE_TURNS
@@ -182,6 +192,7 @@ class InteractionBudget:
             query_tool_names=set(CONDITION_B_QUERY_TOOLS),
             terminal_tool_names=set(CONDITION_B_TERMINAL_TOOLS),
             enable_query_cache=enable_query_cache,
+            protocol_version=protocol_version,
         )
 
     def is_query_tool(self, tool_name: str) -> bool:
@@ -279,6 +290,145 @@ class InteractionBudget:
             elif self.is_terminal_tool(fn_name):
                 self.counters.terminal_action_attempts += 1
 
+    def validate_tool_batch(
+        self, tool_calls: List[Dict[str, Any]]
+    ) -> Tuple[bool, Optional[str], Optional[str]]:
+        """Validate a batch of tool calls against active protocol safety and budget invariants.
+
+        Under Protocol V3 (and prior), multiple tool calls in a single response are
+        strictly prohibited and fail immediately as 'unsupported_multiple_tool_calls'.
+
+        Under Protocol V3.1, multiple read-only queries are accepted within the remaining
+        5-query budget, while multi-mutations and mixed batches fail closed.
+
+        Returns:
+            Tuple of (is_valid, error_status, error_rationale).
+            If valid, returns (True, None, None).
+            If invalid, returns (False, status_code, explanatory_message).
+        """
+        if not tool_calls:
+            return True, None, None
+
+        # V3 enforcement: Strict atomic single-tool invocation contract
+        if len(tool_calls) > 1 and not self.protocol_version.supports_parallel_reads:
+            return (
+                False,
+                "unsupported_multiple_tool_calls",
+                f"Multiple tool calls ({len(tool_calls)}) emitted in single model response; "
+                f"Multi-action responses are unsupported under Protocol {self.protocol_version.value.upper()}; "
+                f"atomic single-tool invocation contract enforced.",
+            )
+
+        if len(tool_calls) <= 1:
+            return True, None, None
+
+        # 1. Duplicate call ID detection
+        seen_ids: Set[str] = set()
+        for tc in tool_calls:
+            cid = tc.get("call_id") or tc.get("id") or ""
+            if cid:
+                if cid in seen_ids:
+                    return (
+                        False,
+                        "duplicate_tool_call_id",
+                        f"Duplicate tool call ID {cid!r} detected in tool-call batch.",
+                    )
+                seen_ids.add(cid)
+            else:
+                if len(tool_calls) > 1:
+                    return (
+                        False,
+                        "duplicate_tool_call_id",
+                        "Missing tool call ID in multi-call batch.",
+                    )
+
+        # 2. Capability registry validation (unknown tools)
+        if len(tool_calls) > 1:
+            for tc in tool_calls:
+                fn = tc.get("function", {}) if isinstance(tc.get("function"), dict) else tc
+                fn_name = fn.get("name") or tc.get("name", "")
+                if not fn_name:
+                    return (
+                        False,
+                        "unknown_tool_call",
+                        "Tool call missing function name.",
+                    )
+                if not self.is_query_tool(fn_name) and not self.is_terminal_tool(fn_name):
+                    return (
+                        False,
+                        "unknown_tool_call",
+                        f"Tool {fn_name!r} is not recognized in capability registry.",
+                    )
+
+        # 3. Categorize tools into queries and mutations
+        terminal_calls: List[str] = []
+        query_calls: List[str] = []
+        for tc in tool_calls:
+            fn = tc.get("function", {}) if isinstance(tc.get("function"), dict) else tc
+            fn_name = fn.get("name") or tc.get("name", "")
+            if self.is_terminal_tool(fn_name):
+                terminal_calls.append(fn_name)
+            elif self.is_query_tool(fn_name):
+                query_calls.append(fn_name)
+
+        # 4. Multi-mutation ban: >= 2 mutations in a turn
+        if len(terminal_calls) >= 2:
+            return (
+                False,
+                "unsupported_multiple_mutations",
+                f"Multiple mutations ({len(terminal_calls)}) emitted in a single turn {terminal_calls!r}. "
+                "Multi-action responses are unsupported under the atomic ActionBroker contract; "
+                "terminal actions must be emitted as sole calls.",
+            )
+
+        # 5. Mixed read/mutate ban: queries and mutations combined
+        if len(terminal_calls) >= 1 and len(query_calls) >= 1:
+            return (
+                False,
+                "unsupported_mixed_tool_batch",
+                f"Mixed read-only query {query_calls!r} and mutating action {terminal_calls!r} "
+                "emitted in the same turn. Non-atomic mixed invocations violate deliberative "
+                "reasoning and are unsupported.",
+            )
+
+        # 6. Query budget ceiling enforcement
+        if len(query_calls) > 0:
+            remaining_queries = self.queries_remaining()
+            if len(query_calls) > remaining_queries:
+                return (
+                    False,
+                    "query_budget_exceeded",
+                    f"Parallel query batch of {len(query_calls)} queries exceeds remaining "
+                    f"task query budget of {remaining_queries} (ceiling: {self.max_attempted_queries}).",
+                )
+
+        return True, None, None
+
+    def record_batch_rejection(self, tool_calls: List[Dict[str, Any]], category: str) -> None:
+        """Record rejection of an invalid tool call batch failing validation.
+
+        Every emitted tool invocation consumes model_issued_tool_calls and
+        increments invalid_tool_calls. Rejection reason category is debited
+        to the appropriate counter without partial dispatch.
+        """
+        m = len(tool_calls)
+        self.counters.model_issued_tool_calls += m
+        self.counters.invalid_tool_calls += m
+        self.invalid_tool_responses += 1
+
+        for tc in tool_calls:
+            fn = tc.get("function", {}) if isinstance(tc.get("function"), dict) else tc
+            fn_name = fn.get("name") or tc.get("name", "")
+            if self.is_query_tool(fn_name):
+                self.counters.model_issued_queries += 1
+                self.rejected_inspection_calls += 1
+            elif self.is_terminal_tool(fn_name):
+                self.counters.terminal_action_attempts += 1
+
+    def record_parallel_query_batch(self, count: int) -> None:
+        """Record accepted parallel read query batch."""
+        self.parallel_query_batches += 1
+
     def record_unknown_tool_call(self, tool_name: str) -> None:
         """Record tool call targeting an unregistered function."""
         self.counters.model_issued_tool_calls += 1
@@ -298,6 +448,7 @@ class InteractionBudget:
         self.counters.model_issued_tool_calls += 1
         self.counters.model_issued_queries += 1
         self.counters.invalid_tool_calls += 1
+        self.malformed_inspection_calls += 1
         self.invalid_tool_responses += 1
 
     def record_forbidden_or_exceeded_query(self, tool_name: str) -> None:
@@ -398,6 +549,8 @@ class InteractionBudget:
             "cache_hits": self.counters.cache_hits,
             "invalid_tool_calls": self.counters.invalid_tool_calls,
             "terminal_action_attempts": self.counters.terminal_action_attempts,
+            "parallel_query_batches": self.parallel_query_batches,
+            "protocol_version": self.protocol_version.value,
             # Backward-Compatible Diagnostic Aliases
             "total_model_requests": self.counters.provider_api_attempts,
             "provider_requests": self.counters.provider_api_attempts,

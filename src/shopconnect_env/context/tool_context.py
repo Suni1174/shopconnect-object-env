@@ -8,7 +8,7 @@ The agent in Condition B interacts with the system by invoking one of the declar
 (e.g., `replace_meal` or `change_servings`) rather than regenerating the complete document.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 
 from shopconnect_env.context.base import (
     BaseContextBuilder,
@@ -23,6 +23,7 @@ from shopconnect_env.context.base import (
 )
 from shopconnect_env.domain.models import DAYS_OF_WEEK, MEAL_TYPES, RejectionCategory
 from shopconnect_env.domain.query_service import DomainQueryService
+from shopconnect_env.protocol import ProtocolVersion
 from shopconnect_env.validation.schemas import ChangeServingsArgs, ReplaceMealArgs
 
 
@@ -215,7 +216,7 @@ class ToolContextBuilder(BaseContextBuilder):
     Also implements FlatQueryAccessor, delegating read queries to DomainQueryService.
     """
 
-    SYSTEM_PROMPT: str = (
+    SYSTEM_PROMPT_V3: str = (
         "You are an AI meal planning assistant operating under Condition B (Conventional Tool Agent).\n"
         "You have access to defined read tools to inspect plan and catalog details, and terminal action tools to modify the weekly meal plan.\n\n"
         "Available Read / Query Tools:\n"
@@ -241,8 +242,43 @@ class ToolContextBuilder(BaseContextBuilder):
         "5. Do NOT attempt to rewrite the entire meal plan."
     )
 
-    def __init__(self) -> None:
-        """Initialize ToolContextBuilder with a bound DomainQueryService."""
+    SYSTEM_PROMPT_V3_1: str = (
+        "You are an AI meal planning assistant operating under Condition B (Conventional Tool Agent).\n"
+        "You have access to defined read tools to inspect plan and catalog details, and terminal action tools to modify the weekly meal plan.\n\n"
+        "Available Read / Query Tools:\n"
+        "1. get_schedule_slot(day, meal_type)\n"
+        "2. get_recipe_details(recipe_id)\n"
+        "3. get_recipe_ingredients(recipe_id)\n"
+        "4. get_ingredient_details(ingredient_id)\n"
+        "5. get_full_plan()\n"
+        "6. get_user_preferences()\n\n"
+        "Available Terminal Action Tools:\n"
+        "1. replace_meal(day, meal_type, recipe_id, servings)\n"
+        "2. change_servings(day, meal_type, servings)\n"
+        "3. request_clarification(question)\n"
+        "4. decline_request(rejection_category, reason)\n\n"
+        "Instructions:\n"
+        "1. Inspect the provided state snapshot or use read tools to retrieve needed schedule, recipe, ingredient, or preference details.\n"
+        "2. You may emit multiple read/query tool calls in a single turn if complementary details are needed (up to your remaining query budget of 5 total).\n"
+        "3. Do NOT combine read queries with terminal action tools in the same turn.\n"
+        "4. When you have sufficient information, emit exactly ONE terminal action tool call (replace_meal, change_servings, decline_request, or request_clarification) as the sole tool call in your response. Multi-action responses are unsupported.\n"
+        "5. Do NOT attempt to rewrite the entire meal plan."
+    )
+
+    # Canonical V3 prompt as class-level default
+    SYSTEM_PROMPT: str = SYSTEM_PROMPT_V3
+
+    def __init__(
+        self,
+        protocol_version: Union[ProtocolVersion, str] = ProtocolVersion.V3,
+    ) -> None:
+        """Initialize ToolContextBuilder with a bound DomainQueryService and protocol version."""
+        self.protocol_version: ProtocolVersion = ProtocolVersion.coerce(protocol_version)
+        self.SYSTEM_PROMPT: str = (
+            self.SYSTEM_PROMPT_V3_1
+            if self.protocol_version.supports_parallel_reads
+            else self.SYSTEM_PROMPT_V3
+        )
         self._query_service = DomainQueryService()
 
     def get_schedule_slot(self, day: str, meal_type: str) -> Dict[str, Any]:
@@ -293,6 +329,7 @@ class ToolContextBuilder(BaseContextBuilder):
             "context_character_count": len(serialized_context),
             "context_line_count": len(serialized_context.splitlines()),
             "disclosure_count": 0,
+            "protocol_version": self.protocol_version.value,
         }
 
         return ContextResult(

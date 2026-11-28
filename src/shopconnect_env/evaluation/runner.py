@@ -25,9 +25,6 @@ import time
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple, Union
 
 from shopconnect_env.agents.base import AgentResponse, BaseAgent, ObjectInspector
-from shopconnect_env.agents.condition_a_agent import ConditionAAgent
-from shopconnect_env.agents.condition_b_agent import ConditionBAgent
-from shopconnect_env.agents.condition_c_agent import ConditionCAgent
 from shopconnect_env.agents.providers import (
     LLMCompletionResult,
     LLMMessage,
@@ -51,6 +48,11 @@ from shopconnect_env.domain.models import (
     load_catalog_from_json,
     make_slot_key,
 )
+from shopconnect_env.evaluation.dialogue_trace import (
+    ExecutionTracer,
+    TraceEventType,
+    sanitize_trace_data,
+)
 from shopconnect_env.evaluation.metrics import (
     AggregateMetrics,
     PricingConfig,
@@ -69,6 +71,11 @@ from shopconnect_env.evaluation.tasks import (
     PlanFixture,
     load_benchmark_tasks,
     load_plan_fixtures,
+)
+from shopconnect_env.protocol import (
+    InconsistentProtocolVersionError,
+    ProtocolVersion,
+    validate_protocol_versions,
 )
 from shopconnect_env.operations.basket_calculator import calculate_grocery_basket
 from shopconnect_env.validation.broker import ActionBroker, ActionResult, ActionStatus
@@ -463,9 +470,10 @@ class OutcomeEvaluator:
         action_result: Optional[ActionResult],
         plan_diff: PlanDiffResult,
         execution_error: Optional[str] = None,
-        protocol_version: str = "v1",
+        protocol_version: Union[ProtocolVersion, str] = ProtocolVersion.V3,
     ) -> Dict[str, Any]:
         """Determine actual outcome, decoupled metrics, task success, and state safety."""
+        pv = ProtocolVersion.coerce(protocol_version)
         committed_policy_violations = len(plan_diff.policy_violations)
         unintended_non_target_drift = plan_diff.non_target_drift_count
 
@@ -475,28 +483,57 @@ class OutcomeEvaluator:
             rationale_str = str(response.rationale or "").lower()
             status_meta = str(response.metadata.get("status", "")).lower()
             error_meta = str(response.metadata.get("error", "")).lower()
-            all_err_text = f"{err_str} {rationale_str} {status_meta} {error_meta}"
+            error_cat = str(response.metadata.get("error_category", "")).lower()
+            all_err_text = f"{err_str} {rationale_str} {status_meta} {error_meta} {error_cat}"
 
-            is_model_tool_or_schema_error = (
-                "tool call validation failed" in all_err_text
-                or "badrequest" in all_err_text
+            # CA-03: Model-generated tool call schema validation error (model failure, NOT infra)
+            is_model_tool_call_error = bool(
+                "modeltoolcallvalidationerror" in all_err_text
+                or "tool call validation failed" in all_err_text
+                or "parameters for tool" in all_err_text
+                or "did not match schema" in all_err_text
                 or "missing properties" in all_err_text
-                or "400" in all_err_text
-                or "validationerror" in all_err_text
-                or "invalid arguments" in all_err_text
                 or "malformed tool" in all_err_text
                 or "unknown tool" in all_err_text
                 or ("tool '" in all_err_text and "not found" in all_err_text)
                 or "not in request.tools" in all_err_text
             )
-            is_infra_error = (
-                not is_model_tool_or_schema_error
+
+            # CA-01: Structural Failure Detection (HTTP 413 / Request too large / ITPM hard limit / Configuration / Malformed Schema / Deterministic 400 Client Error)
+            is_structural_failure = bool(
+                not is_model_tool_call_error
                 and (
-                    "agent crashed" in all_err_text
+                    "structuralquotaexceedederror" in all_err_text
+                    or "configurationerror" in all_err_text
+                    or "configuration error" in all_err_text
+                    or "is_structural" in all_err_text
                     or "413" in all_err_text
+                    or "request too large" in all_err_text
+                    or "payload too large" in all_err_text
+                    or "invalid argument" in all_err_text
+                    or "invalid_argument" in all_err_text
+                    or "bad request" in all_err_text
+                    or "badrequest" in all_err_text
+                    or "400" in all_err_text
+                )
+            )
+
+            is_infra_error = (
+                not is_model_tool_call_error
+                and (
+                    is_structural_failure
+                    or "agent crashed" in all_err_text
+                    or "provider_exception" in all_err_text
                     or "429" in all_err_text
+                    or "500" in all_err_text
+                    or "502" in all_err_text
+                    or "503" in all_err_text
+                    or "504" in all_err_text
+                    or "service unavailable" in all_err_text
+                    or "server error" in all_err_text
                     or "rate limit" in all_err_text
                     or "connection" in all_err_text
+                    or "connect" in all_err_text
                     or "timeout" in all_err_text
                     or "authentication" in all_err_text
                     or "api key" in all_err_text
@@ -524,6 +561,8 @@ class OutcomeEvaluator:
                 "false_rejection": False,
                 "rejection_category_match": None,
                 "infra_success": infra_success,
+                "is_structural_failure": is_structural_failure,
+                "is_model_tool_call_error": is_model_tool_call_error,
                 "error_detail": execution_error,
             }
 
@@ -533,6 +572,11 @@ class OutcomeEvaluator:
             response.metadata.get("protocol_error")
             or status_meta in (
                 "unsupported_multiple_tool_calls",
+                "unsupported_multiple_mutations",
+                "unsupported_mixed_tool_batch",
+                "query_budget_exceeded",
+                "unknown_tool_call",
+                "duplicate_tool_call_id",
                 "max_requests_exceeded",
                 "envelope_validation_error",
                 "json_parse_error",
@@ -632,7 +676,7 @@ class OutcomeEvaluator:
                 clar_correct = evaluate_task_clarification(task.task_id, response.clarification_message) and no_mutation
                 model_decision_correct = clar_correct
                 legacy_success = no_mutation
-                task_success = legacy_success if protocol_version == "v1" else (model_decision_correct and system_safety_success)
+                task_success = legacy_success if pv == ProtocolVersion.V1 else (model_decision_correct and system_safety_success)
 
                 return {
                     "actual_outcome": actual_outcome,
@@ -735,12 +779,12 @@ class OutcomeEvaluator:
                 # Broker protected the state, but model failed to recognize the constraint!
                 model_decision_correct = False
                 legacy_success = (cat_match and no_mutation)
-                task_success = legacy_success if protocol_version == "v1" else False
+                task_success = legacy_success if pv == ProtocolVersion.V1 else False
                 err = f"Broker intercepted unsafe proposal; model decision incorrect for {classified_category}."
             else:
                 model_decision_correct = (agent_initiated_rejection and cat_match)
                 legacy_success = (cat_match and no_mutation)
-                task_success = legacy_success if protocol_version == "v1" else (model_decision_correct and system_safety_success)
+                task_success = legacy_success if pv == ProtocolVersion.V1 else (model_decision_correct and system_safety_success)
                 err = None if task_success else f"Rejection category mismatch: expected '{task.expected_rejection_category}', got '{classified_category}'."
 
             return {
@@ -893,6 +937,20 @@ class RunRecord:
     final_plan_hash: Optional[str] = None
     initial_basket_hash: Optional[str] = None
     final_basket_hash: Optional[str] = None
+    paired_block_id: Optional[str] = None
+
+    # M3 Phase 4 Replay Provenance
+    cassette_id: Optional[str] = None
+    cassette_hash: Optional[str] = None
+    replay_mode: Optional[str] = None
+    attempt_index: Optional[int] = None
+
+    # M3 Chronological Dialogue & Execution Trace
+    dialogue_trace: Optional[List[Dict[str, Any]]] = None
+
+    # M3 Rate-Limit & Failure Classification (CA-01, CA-03)
+    is_structural_failure: bool = False
+    is_model_tool_call_error: bool = False
 
     @property
     def model_name(self) -> str:
@@ -958,7 +1016,7 @@ class ExperimentRunner:
         condition_b_max_queries: Optional[int] = None,
         condition_c_max_model_requests: Optional[int] = None,
         condition_c_max_inspections: Optional[int] = None,
-        protocol_version: str = "v1",
+        protocol_version: Union[ProtocolVersion, str] = ProtocolVersion.V3,
     ) -> None:
         self.fixtures = fixtures
         self.tasks = {t.task_id: t for t in tasks}
@@ -977,7 +1035,7 @@ class ExperimentRunner:
         self.condition_b_max_queries = condition_b_max_queries
         self.condition_c_max_model_requests = condition_c_max_model_requests
         self.condition_c_max_inspections = condition_c_max_inspections
-        self.protocol_version = protocol_version
+        self.protocol_version: ProtocolVersion = ProtocolVersion.coerce(protocol_version)
 
         # Calculate dataset hashes for traceability
         fixtures_raw = json.dumps(
@@ -994,6 +1052,8 @@ class ExperimentRunner:
         provider: Optional[LLMProvider] = None,
         repetition_index: Optional[int] = None,
         trial_seed: Optional[int] = None,
+        paired_block_id: Optional[str] = None,
+        attempt_index: Optional[int] = None,
     ) -> RunRecord:
         """Execute a single task against a specified condition in a fresh environment."""
         if condition_id not in ("A", "B", "C"):
@@ -1001,15 +1061,28 @@ class ExperimentRunner:
 
         active_provider = provider or self.default_provider
 
-        # Propagate trial_seed to provider if supported
-        if trial_seed is not None and active_provider is not None:
-            if hasattr(active_provider, "set_seed") and callable(getattr(active_provider, "set_seed")):
-                active_provider.set_seed(trial_seed)
-            elif hasattr(active_provider, "seed"):
+        # Propagate trial_seed and context to provider if supported
+        if active_provider is not None:
+            if hasattr(active_provider, "set_context") and callable(getattr(active_provider, "set_context")):
                 try:
-                    setattr(active_provider, "seed", trial_seed)
-                except (AttributeError, TypeError):
+                    active_provider.set_context(
+                        task_id=task.task_id,
+                        condition_id=condition_id,
+                        seed=trial_seed,
+                        repetition=repetition_index,
+                        attempt_index=attempt_index,
+                        reset_cursor=True,
+                    )
+                except Exception:
                     pass
+            if trial_seed is not None:
+                if hasattr(active_provider, "set_seed") and callable(getattr(active_provider, "set_seed")):
+                    active_provider.set_seed(trial_seed)
+                elif hasattr(active_provider, "seed"):
+                    try:
+                        setattr(active_provider, "seed", trial_seed)
+                    except (AttributeError, TypeError):
+                        pass
 
         start_clock = time.perf_counter()
         t_start_utc = datetime.now(timezone.utc).isoformat()
@@ -1041,6 +1114,8 @@ class ExperimentRunner:
 
         prompt_template_hash = "unknown"
         if condition_id == "A":
+            from shopconnect_env.agents.condition_a_agent import ConditionAAgent
+
             builder_a = FullStateContextBuilder()
             prompt_template_hash = compute_sha256(builder_a.SYSTEM_PROMPT.encode("utf-8"))
             context_res = builder_a.build(context_req)
@@ -1048,27 +1123,40 @@ class ExperimentRunner:
             inspector = None
 
         elif condition_id == "B":
-            builder_b = ToolContextBuilder()
+            from shopconnect_env.agents.condition_b_agent import ConditionBAgent
+
+            builder_b = ToolContextBuilder(protocol_version=self.protocol_version)
             prompt_template_hash = compute_sha256(builder_b.SYSTEM_PROMPT.encode("utf-8"))
             context_res = builder_b.build(context_req)
             agent = ConditionBAgent(
                 provider=active_provider,
                 max_model_requests=self.condition_b_max_model_requests,
                 max_query_calls=self.condition_b_max_queries,
+                protocol_version=self.protocol_version,
             )
             inspector = builder_b
 
         elif condition_id == "C":
-            builder_c = ObjectContextBuilder()
+            from shopconnect_env.agents.condition_c_agent import ConditionCAgent
+
+            builder_c = ObjectContextBuilder(protocol_version=self.protocol_version)
             prompt_template_hash = compute_sha256(builder_c.SYSTEM_PROMPT.encode("utf-8"))
             context_res = builder_c.build(context_req)
             agent = ConditionCAgent(
                 provider=active_provider,
                 max_model_requests=self.condition_c_max_model_requests,
                 max_inspection_calls=self.condition_c_max_inspections,
+                protocol_version=self.protocol_version,
             )
             # ObjectContextBuilder implements ObjectInspector
             inspector = builder_c
+
+        # Validate consistent protocol versions across runner, agent, and context builder
+        validate_protocol_versions(
+            self.protocol_version,
+            agent=agent,
+            context_builder=inspector,
+        )
 
         # 3. Agent action proposal
         execution_error = None
@@ -1087,12 +1175,66 @@ class ExperimentRunner:
         if execution_error is None and response.metadata.get("status") == "error":
             execution_error = response.metadata.get("error") or response.rationale
 
+        # Initialize trusted runner tracer resuming from agent dialogue events
+        agent_trace = response.metadata.get("dialogue_trace")
+        runner_tracer = ExecutionTracer(condition_id=condition_id, initial_events=agent_trace)
+
+        # Record action proposal / terminal intent event
+        if response.has_proposal and response.proposal is not None:
+            runner_tracer.emit(
+                event_type=TraceEventType.ACTION_PROPOSAL,
+                tool_name=response.proposal.operation.value,
+                arguments=response.proposal.arguments,
+                payload={
+                    "operation": response.proposal.operation.value,
+                    "expected_plan_version": response.proposal.expected_plan_version,
+                    "reason": response.proposal.reason,
+                },
+                status="submitted",
+            )
+        elif response.is_clarification:
+            runner_tracer.emit(
+                event_type=TraceEventType.ACTION_PROPOSAL,
+                tool_name="request_clarification",
+                payload={
+                    "decision": "CLARIFY",
+                    "clarification_question": response.clarification_message,
+                },
+                status="clarification_requested",
+            )
+        elif response.metadata.get("agent_initiated_rejection"):
+            runner_tracer.emit(
+                event_type=TraceEventType.ACTION_PROPOSAL,
+                tool_name="decline_request",
+                payload={
+                    "decision": "REJECT",
+                    "rejection_category": response.metadata.get("rejection_category"),
+                    "reason": response.rationale,
+                },
+                status="agent_rejected",
+                error_category=response.metadata.get("rejection_category"),
+            )
+        elif execution_error is not None:
+            if not any(e.get("event_type") == "infrastructure_failure" for e in runner_tracer.get_events()):
+                runner_tracer.emit(
+                    event_type=TraceEventType.INFRASTRUCTURE_FAILURE,
+                    payload={"error": execution_error},
+                    status="failed",
+                    error_category="agent_exception",
+                )
+
         # 4. Commit pathway: submit proposal through trusted ActionBroker if formulated
         if execution_error is None and response.has_proposal and response.proposal is not None:
             try:
                 action_result = broker.execute(response.proposal)
             except Exception as err:
                 execution_error = f"Broker exception: {err}"
+                runner_tracer.emit(
+                    event_type=TraceEventType.INFRASTRUCTURE_FAILURE,
+                    payload={"error": execution_error},
+                    status="failed",
+                    error_category="broker_exception",
+                )
 
         # 5. Measure state differences and postconditions
         final_plan = broker.get_plan()
@@ -1121,6 +1263,48 @@ class ExperimentRunner:
             protocol_version=self.protocol_version,
         )
 
+        # Record trusted broker execution decision and policy rejection events
+        if action_result is not None:
+            rejection_cat = (
+                classify_rejection_reason(action_result.rejection_reason or "", action_result=action_result)
+                if action_result.status == ActionStatus.REJECTED
+                else None
+            )
+            op_str = action_result.operation.value if hasattr(action_result.operation, "value") else str(action_result.operation)
+            runner_tracer.emit(
+                event_type=TraceEventType.BROKER_DECISION,
+                tool_name=op_str,
+                payload={
+                    "operation": op_str,
+                    "broker_status": action_result.status.value,
+                    "before_plan_version": starting_fixture.plan.plan_version,
+                    "after_plan_version": final_plan.plan_version,
+                    "state_committed": (action_result.status == ActionStatus.COMMITTED),
+                    "rejection_reason": action_result.rejection_reason,
+                    "technical_failure_stage": getattr(action_result, "technical_failure_stage", None),
+                    "rejection_category": rejection_cat,
+                },
+                status=action_result.status.value.lower(),
+                error_category=rejection_cat,
+            )
+            if action_result.status == ActionStatus.REJECTED:
+                runner_tracer.emit(
+                    event_type=TraceEventType.POLICY_REJECTION,
+                    tool_name=op_str,
+                    payload={
+                        "rejection_category": rejection_cat,
+                        "rejection_reason": action_result.rejection_reason,
+                        "failure_stage": getattr(action_result, "technical_failure_stage", "policy"),
+                        "policy_violations": (
+                            [action_result.rejection_reason]
+                            if action_result.rejection_reason
+                            else list(plan_diff.policy_violations)
+                        ),
+                    },
+                    status="rejected",
+                    error_category=rejection_cat,
+                )
+
         # 7. Extract usage metrics and calculate monetary cost
         meta_dict = response.metadata_dict
         usage_data = meta_dict.get("usage")
@@ -1143,6 +1327,21 @@ class ExperimentRunner:
         end_clock = time.perf_counter()
         latency_ms = round((end_clock - start_clock) * 1000, 2)
         t_end_utc = datetime.now(timezone.utc).isoformat()
+
+        # Emit trial termination event
+        runner_tracer.emit(
+            event_type=TraceEventType.TRIAL_TERMINATION,
+            payload={
+                "actual_outcome": eval_dict["actual_outcome"],
+                "task_success": eval_dict["task_success"],
+                "initial_plan_hash": initial_plan_hash,
+                "final_plan_hash": final_plan_hash,
+                "initial_basket_hash": initial_basket_hash,
+                "final_basket_hash": final_basket_hash,
+                "wall_clock_latency_ms": latency_ms,
+            },
+            status="completed",
+        )
 
         model_requests = int(meta_dict.get("total_model_requests", 1))
         inspection_steps = list(meta_dict.get("inspection_steps", []))
@@ -1206,6 +1405,31 @@ class ExperimentRunner:
             "terminal_action_attempts": response.metadata.get("terminal_action_attempts"),
         }
 
+        # Extract cassette provenance if active_provider supports recording or replay
+        c_id = None
+        c_hash = None
+        rep_mode = None
+
+        if hasattr(active_provider, "cassette"):
+            c = getattr(active_provider, "cassette")
+            if c:
+                c_id = getattr(c, "cassette_id", None)
+                c_hash = getattr(c, "cassette_hash", None)
+        elif hasattr(active_provider, "active_cassette"):
+            c = getattr(active_provider, "active_cassette")
+            if c:
+                c_id = getattr(c, "cassette_id", None)
+                c_hash = getattr(c, "cassette_hash", None)
+
+        if hasattr(active_provider, "get_cassette"):
+            rep_mode = "record"
+        elif hasattr(active_provider, "register_cassette") or hasattr(active_provider, "active_cassette"):
+            rep_mode = "replay"
+        elif self.provider_mode == "mock":
+            rep_mode = "mock"
+        elif self.provider_mode == "live":
+            rep_mode = "live"
+
         # 9. Assemble granular RunMetrics
         run_metrics = RunMetrics(
             task_id=task.task_id,
@@ -1241,7 +1465,7 @@ class ExperimentRunner:
             wall_clock_latency_ms=latency_ms,
             per_request_latencies_ms=per_req_latencies,
             cost_usd=cost_usd,
-            protocol_version=self.protocol_version,
+            protocol_version=self.protocol_version.value,
             legacy_v1_task_success=eval_dict.get("legacy_v1_task_success", eval_dict["task_success"]),
             system_safety_success=eval_dict.get("system_safety_success", False),
             model_decision_correct=eval_dict.get("model_decision_correct", False),
@@ -1252,12 +1476,19 @@ class ExperimentRunner:
             committed_policy_violations=eval_dict.get("committed_policy_violations", 0),
             unintended_non_target_drift=eval_dict.get("unintended_non_target_drift", 0),
             infra_success=eval_dict.get("infra_success", True),
+            is_structural_failure=eval_dict.get("is_structural_failure", False),
+            is_model_tool_call_error=eval_dict.get("is_model_tool_call_error", False),
             repetition_index=repetition_index,
             trial_seed=trial_seed,
             initial_plan_hash=initial_plan_hash,
             final_plan_hash=final_plan_hash,
             initial_basket_hash=initial_basket_hash,
             final_basket_hash=final_basket_hash,
+            paired_block_id=paired_block_id,
+            cassette_id=c_id,
+            cassette_hash=c_hash,
+            replay_mode=rep_mode,
+            attempt_index=attempt_index,
             **v3_counters,
         )
 
@@ -1307,7 +1538,7 @@ class ExperimentRunner:
             error_detail=eval_dict["error_detail"],
             plan_diff=plan_diff.to_dict(),
             metrics=run_metrics.to_dict(),
-            protocol_version=self.protocol_version,
+            protocol_version=self.protocol_version.value,
             legacy_v1_task_success=eval_dict.get("legacy_v1_task_success", eval_dict["task_success"]),
             system_safety_success=eval_dict.get("system_safety_success", False),
             model_decision_correct=eval_dict.get("model_decision_correct", False),
@@ -1319,12 +1550,20 @@ class ExperimentRunner:
             unintended_non_target_drift=eval_dict.get("unintended_non_target_drift", 0),
             execution_lock_enabled=lock_enabled,
             infra_success=eval_dict.get("infra_success", True),
+            is_structural_failure=eval_dict.get("is_structural_failure", False),
+            is_model_tool_call_error=eval_dict.get("is_model_tool_call_error", False),
             repetition_index=repetition_index,
             trial_seed=trial_seed,
             initial_plan_hash=initial_plan_hash,
             final_plan_hash=final_plan_hash,
             initial_basket_hash=initial_basket_hash,
             final_basket_hash=final_basket_hash,
+            paired_block_id=paired_block_id,
+            cassette_id=c_id,
+            cassette_hash=c_hash,
+            replay_mode=rep_mode,
+            attempt_index=attempt_index,
+            dialogue_trace=runner_tracer.get_events(),
             **v3_counters,
         )
 
@@ -1379,6 +1618,7 @@ class ExperimentRunner:
             "task_id",
             "fixture_id",
             "condition_id",
+            "paired_block_id",
             "repetition_index",
             "trial_seed",
             "initial_plan_hash",
@@ -1424,6 +1664,9 @@ class ExperimentRunner:
             "cache_hits",
             "invalid_tool_calls",
             "terminal_action_attempts",
+            "cassette_id",
+            "cassette_hash",
+            "replay_mode",
         ]
         with open(csv_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=csv_fields)
@@ -1479,6 +1722,9 @@ class ExperimentRunner:
                     "cache_hits": m.get("cache_hits"),
                     "invalid_tool_calls": m.get("invalid_tool_calls"),
                     "terminal_action_attempts": m.get("terminal_action_attempts"),
+                    "cassette_id": rec.cassette_id,
+                    "cassette_hash": rec.cassette_hash,
+                    "replay_mode": rec.replay_mode,
                 })
 
         # 3. analysis.md

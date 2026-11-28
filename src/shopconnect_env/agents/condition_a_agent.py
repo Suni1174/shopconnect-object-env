@@ -28,6 +28,12 @@ from shopconnect_env.agents.base import AgentResponse, BaseAgent, ObjectInspecto
 from shopconnect_env.agents.providers import LLMMessage, LLMProvider, usage_to_dict
 from shopconnect_env.context.base import ContextResult
 from shopconnect_env.domain.models import DAYS_OF_WEEK, MEAL_TYPES, RejectionCategory, make_slot_key
+from shopconnect_env.evaluation.dialogue_trace import (
+    ExecutionTracer,
+    TraceEventType,
+    extract_token_usage_dict,
+    normalize_trace_message,
+)
 from shopconnect_env.validation.broker import ActionBroker, ActionResult, ActionStatus
 from shopconnect_env.validation.schemas import ActionProposal, OperationType
 
@@ -325,6 +331,8 @@ class ConditionAAgent(BaseAgent):
         inspector: Optional[ObjectInspector] = None,
     ) -> AgentResponse:
         """Execute full-state prompt, parse 21-slot schedule, detect drift, and formulate ActionProposal."""
+        tracer = ExecutionTracer(condition_id="A")
+
         # 1. Validate plan version
         plan_version = _extract_plan_version(context.serialized_context)
         if plan_version is None:
@@ -332,7 +340,11 @@ class ConditionAAgent(BaseAgent):
                 proposal=None,
                 rationale="Invalid or missing plan_version in context.",
                 raw_output="",
-                metadata={"status": "invalid_plan_version", "condition_id": "A"},
+                metadata={
+                    "status": "invalid_plan_version",
+                    "condition_id": "A",
+                    "dialogue_trace": tracer.get_events(),
+                },
             )
 
         orig_schedule = _extract_original_schedule(context.serialized_context)
@@ -357,9 +369,26 @@ class ConditionAAgent(BaseAgent):
             ),
         ]
 
+        tracer.emit(
+            event_type=TraceEventType.MODEL_REQUEST,
+            turn_index=1,
+            payload={
+                "messages": [normalize_trace_message(m) for m in messages],
+                "tools": [],
+            },
+            status="sent",
+        )
+
         try:
             completion = self.provider.complete(messages=messages)
         except Exception as exc:
+            tracer.emit(
+                event_type=TraceEventType.INFRASTRUCTURE_FAILURE,
+                turn_index=1,
+                payload={"error": str(exc)},
+                status="failed",
+                error_category="agent_exception",
+            )
             return AgentResponse(
                 proposal=None,
                 rationale=f"Agent exception during completion: {exc}",
@@ -370,9 +399,26 @@ class ConditionAAgent(BaseAgent):
                     "status": "error",
                     "error": str(exc),
                     "total_model_requests": 1,
+                    "dialogue_trace": tracer.get_events(),
                 },
             )
         raw_text = completion.message.content or ""
+
+        tokens = extract_token_usage_dict(completion.usage)
+        tracer.emit(
+            event_type=TraceEventType.MODEL_RESPONSE,
+            turn_index=1,
+            latency_ms=completion.latency_ms,
+            payload={
+                "content": completion.message.content,
+                "tool_calls_count": len(completion.message.tool_calls or []),
+                "tokens": tokens,
+                "model_identifier": completion.model_identifier,
+                "system_fingerprint": completion.system_fingerprint,
+                "provider_request_id": completion.provider_request_id,
+            },
+            status="received",
+        )
 
         base_meta: Dict[str, Any] = {
             "condition_id": "A",
@@ -382,6 +428,7 @@ class ConditionAAgent(BaseAgent):
             "system_fingerprint": completion.system_fingerprint,
             "provider_request_ids": (completion.provider_request_id,) if completion.provider_request_id else (),
             "per_request_latencies_ms": (completion.latency_ms,) if completion.latency_ms else (),
+            "dialogue_trace": tracer.get_events(),
         }
 
         # 3. Clean raw output and parse JSON

@@ -501,6 +501,8 @@ class RunMetrics:
     committed_policy_violations: int = 0
     unintended_non_target_drift: int = 0
     infra_success: bool = True
+    is_structural_failure: bool = False
+    is_model_tool_call_error: bool = False
 
     # State Safety
     non_target_drift_count: int = 0
@@ -548,6 +550,13 @@ class RunMetrics:
     final_plan_hash: Optional[str] = None
     initial_basket_hash: Optional[str] = None
     final_basket_hash: Optional[str] = None
+    paired_block_id: Optional[str] = None
+
+    # M3 Phase 4 Replay Provenance
+    cassette_id: Optional[str] = None
+    cassette_hash: Optional[str] = None
+    replay_mode: Optional[str] = None
+    attempt_index: Optional[int] = None
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert metrics to a clean, JSON-serializable dictionary."""

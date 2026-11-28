@@ -19,12 +19,13 @@ from __future__ import annotations
 import copy
 import inspect
 import json
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 from pydantic import ValidationError
 
 from shopconnect_env.agents.base import AgentResponse, BaseAgent, ObjectInspector
 from shopconnect_env.agents.interaction_budget import InteractionBudget
+from shopconnect_env.protocol import InconsistentProtocolVersionError, ProtocolVersion
 from shopconnect_env.agents.providers import (
     LLMMessage,
     LLMProvider,
@@ -34,6 +35,12 @@ from shopconnect_env.agents.providers import (
 )
 from shopconnect_env.context.base import ContextResult
 from shopconnect_env.domain.models import RejectionCategory
+from shopconnect_env.evaluation.dialogue_trace import (
+    ExecutionTracer,
+    TraceEventType,
+    extract_token_usage_dict,
+    normalize_trace_message,
+)
 from shopconnect_env.validation.broker import ActionBroker, ActionResult, ActionStatus
 from shopconnect_env.validation.schemas import (
     ActionProposal,
@@ -266,9 +273,11 @@ class ConditionCAgent(BaseAgent):
         provider: LLMProvider,
         max_model_requests: Optional[int] = None,
         max_inspection_calls: Optional[int] = None,
+        protocol_version: Union[ProtocolVersion, str] = ProtocolVersion.V3,
     ) -> None:
-        """Initialize ConditionCAgent with an LLMProvider and optional custom limits."""
+        """Initialize ConditionCAgent with an LLMProvider, optional custom limits, and protocol version."""
         self.provider = provider
+        self.protocol_version: ProtocolVersion = ProtocolVersion.coerce(protocol_version)
         self.max_model_requests: int = (
             max_model_requests if max_model_requests is not None else self.MAX_MODEL_REQUESTS
         )
@@ -282,14 +291,47 @@ class ConditionCAgent(BaseAgent):
         inspector: Optional[ObjectInspector] = None,
     ) -> AgentResponse:
         """Execute multi-turn inspection dialogue terminating in an ActionProposal."""
+        # 0. Protocol version consistency check
+        ctx_pv = context.metadata.get("protocol_version") if context and context.metadata else None
+        if ctx_pv is not None and ProtocolVersion.coerce(ctx_pv) != self.protocol_version:
+            raise InconsistentProtocolVersionError(
+                f"Protocol version mismatch: ConditionCAgent is configured for {self.protocol_version.value!r}, "
+                f"but ContextResult has protocol_version={ctx_pv!r}."
+            )
+
         # 1. Validate plan version
+        tracer = ExecutionTracer(condition_id="C")
         plan_version = _extract_plan_version(context.serialized_context)
         if plan_version is None:
             return AgentResponse(
                 proposal=None,
                 rationale="Invalid or missing plan_version in context.",
                 raw_output="",
-                metadata={"status": "invalid_plan_version", "condition_id": "C"},
+                metadata={
+                    "status": "invalid_plan_version",
+                    "condition_id": "C",
+                    "protocol_version": self.protocol_version.value,
+                    "dialogue_trace": tracer.get_events(),
+                },
+            )
+
+        # Version-specific initial turn instructions
+        if self.protocol_version.supports_parallel_reads:
+            instructions = (
+                "Instructions:\n"
+                "1. Application state is maintained in persistent domain objects. Query details on demand using inspection tools.\n"
+                "2. You may emit multiple inspection tool calls in a single turn if complementary object details are needed (up to your remaining query budget of 5 total).\n"
+                "3. Do NOT combine inspection queries with action proposals in the same turn.\n"
+                "4. When ready to commit or decline, emit exactly ONE terminal proposal tool call (propose_replace_meal, propose_change_servings, finalize_no_action, or finalize_clarification) as the sole tool call in your response. Multi-action responses are unsupported."
+            )
+        else:
+            instructions = (
+                "Instructions:\n"
+                "1. Use inspection tools to query specific slots, recipes, or preferences on demand (e.g. inspect_recipe requires 'recipe_id').\n"
+                "2. When proposing a meal replacement, call propose_replace_meal with 'day', 'meal_type', 'recipe_id', and explicit 'servings'.\n"
+                "3. When changing servings, call propose_change_servings with 'day', 'meal_type', and 'servings'.\n"
+                "4. If the task cannot be accomplished or violates rules/allergies, call finalize_no_action with BOTH 'rejection_category' (e.g. 'allergen_conflict') and 'reason'.\n"
+                "5. If the task is ambiguous or missing required parameters, call finalize_clarification with 'question'."
             )
 
         messages: List[LLMMessage] = [
@@ -299,12 +341,7 @@ class ConditionCAgent(BaseAgent):
                 content=(
                     f"User Request:\n{context.task_prompt}\n\n"
                     f"Context Signatures & Initial Summary:\n{context.serialized_context}\n\n"
-                    "Instructions:\n"
-                    "1. Use inspection tools to query specific slots, recipes, or preferences on demand (e.g. inspect_recipe requires 'recipe_id').\n"
-                    "2. When proposing a meal replacement, call propose_replace_meal with 'day', 'meal_type', 'recipe_id', and explicit 'servings'.\n"
-                    "3. When changing servings, call propose_change_servings with 'day', 'meal_type', and 'servings'.\n"
-                    "4. If the task cannot be accomplished or violates rules/allergies, call finalize_no_action with BOTH 'rejection_category' (e.g. 'allergen_conflict') and 'reason'.\n"
-                    "5. If the task is ambiguous or missing required parameters, call finalize_clarification with 'question'."
+                    f"{instructions}"
                 ),
             ),
         ]
@@ -312,6 +349,7 @@ class ConditionCAgent(BaseAgent):
         budget = InteractionBudget.for_condition_c(
             max_model_requests=self.max_model_requests,
             max_inspection_calls=self.max_inspection_calls,
+            protocol_version=self.protocol_version,
         )
         inspection_steps: List[Dict[str, Any]] = []
 
@@ -343,10 +381,27 @@ class ConditionCAgent(BaseAgent):
                 complete_kwargs["parallel_tool_calls"] = False
 
             budget.record_provider_attempt()
+            turn_index = budget.counters.provider_api_attempts
+            tracer.emit(
+                event_type=TraceEventType.MODEL_REQUEST,
+                turn_index=turn_index,
+                payload={
+                    "messages": [normalize_trace_message(m) for m in messages],
+                    "tools": [t.get("function", {}).get("name") or t.get("name", "") for t in current_tools],
+                },
+                status="sent",
+            )
             try:
                 completion = self.provider.complete(**complete_kwargs)
             except Exception as exc:
                 budget.record_infrastructure_failure(exc)
+                tracer.emit(
+                    event_type=TraceEventType.INFRASTRUCTURE_FAILURE,
+                    turn_index=turn_index,
+                    payload={"error": str(exc)},
+                    status="failed",
+                    error_category="provider_exception",
+                )
                 aggregated_usage = aggregate_usages(usages) if usages else None
                 err_metadata = budget.to_metadata_dict()
                 err_metadata.update({
@@ -360,6 +415,7 @@ class ConditionCAgent(BaseAgent):
                     "provider_request_ids": tuple(request_ids),
                     "per_request_latencies_ms": tuple(latencies),
                     "inspection_steps": tuple(inspection_steps),
+                    "dialogue_trace": tracer.get_events(),
                 })
                 return AgentResponse(
                     proposal=None,
@@ -370,6 +426,21 @@ class ConditionCAgent(BaseAgent):
                 )
 
             budget.record_model_response()
+            tokens = extract_token_usage_dict(completion.usage)
+            tracer.emit(
+                event_type=TraceEventType.MODEL_RESPONSE,
+                turn_index=turn_index,
+                latency_ms=completion.latency_ms,
+                payload={
+                    "content": completion.message.content,
+                    "tool_calls_count": len(completion.message.tool_calls or []),
+                    "tokens": tokens,
+                    "model_identifier": completion.model_identifier,
+                    "system_fingerprint": completion.system_fingerprint,
+                    "provider_request_id": completion.provider_request_id,
+                },
+                status="received",
+            )
             last_raw_output = completion.message.content or ""
             usages.append(completion.usage)
             if completion.provider_request_id:
@@ -387,16 +458,214 @@ class ConditionCAgent(BaseAgent):
                 final_rationale = last_raw_output or "Model finished interaction without proposing an action."
                 break
 
-            # Atomic Single-Tool Contract: Enforce len(tool_calls) == 1
-            if len(tool_calls) > 1:
-                budget.record_multiple_tool_calls(list(tool_calls))
-                status_override = "unsupported_multiple_tool_calls"
-                final_rationale = (
-                    f"Multiple tool calls ({len(tool_calls)}) returned in a single turn. "
-                    "Multi-action responses are unsupported under the atomic ActionBroker contract; "
-                    "exactly one tool call is required."
-                )
+            # Protocol V3.1: Batch Validation across all returned tool calls
+            is_valid_batch, batch_err_status, batch_err_rationale = budget.validate_tool_batch(list(tool_calls))
+            if not is_valid_batch:
+                budget.record_batch_rejection(list(tool_calls), category=batch_err_status or "protocol_error")
+                status_override = batch_err_status
+                final_rationale = batch_err_rationale or f"Tool call batch failed validation: {batch_err_status}"
+                for tc in tool_calls:
+                    tc_cid = tc.get("call_id") or tc.get("id") or ""
+                    tc_fn = tc.get("function", {}) if isinstance(tc.get("function"), dict) else tc
+                    tc_name = tc_fn.get("name") or tc.get("name", "")
+                    tc_args = tc_fn.get("arguments") or tc.get("arguments", "{}")
+                    parsed_tc_args = None
+                    try:
+                        parsed_tc_args = json.loads(tc_args) if isinstance(tc_args, str) else tc_args
+                    except Exception:
+                        pass
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_CALL,
+                        turn_index=turn_index,
+                        tool_call_id=tc_cid,
+                        tool_name=tc_name,
+                        arguments=parsed_tc_args if isinstance(parsed_tc_args, dict) else None,
+                        payload={"raw_arguments": tc_args} if not isinstance(parsed_tc_args, dict) else None,
+                        status=batch_err_status,
+                        error_category=batch_err_status,
+                    )
                 break
+
+            # Protocol V3.1: Read-Only Query Batch Execution against Immutable Snapshot S_t
+            if all(
+                budget.is_query_tool(
+                    tc.get("function", {}).get("name")
+                    if isinstance(tc.get("function"), dict)
+                    else tc.get("name", "")
+                )
+                for tc in tool_calls
+            ):
+                batch_results: List[Tuple[str, str, Dict[str, Any]]] = []
+                for tc in tool_calls:
+                    cid = tc.get("call_id") or tc.get("id") or ""
+                    fn_dict = tc.get("function", {}) if isinstance(tc.get("function"), dict) else tc
+                    tool_name = fn_dict.get("name") or tc.get("name", "")
+                    raw_args = fn_dict.get("arguments") or tc.get("arguments", "{}")
+
+                    try:
+                        args_dict = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args or {})
+                    except Exception as json_err:
+                        budget.record_malformed_query(tool_name)
+                        err_msg = f"MALFORMED_ARGUMENTS: Could not parse JSON arguments for inspection tool '{tool_name}': {json_err}"
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_CALL,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            arguments=None,
+                            payload={"raw_arguments": raw_args},
+                            status="malformed",
+                            error_category="malformed_arguments",
+                        )
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_RESULT,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            payload={"error": err_msg},
+                            status="error",
+                            error_category="malformed_arguments",
+                        )
+                        batch_results.append((cid, tool_name, {"error": err_msg}))
+                        continue
+
+                    if use_terminal_only:
+                        budget.record_forbidden_or_exceeded_query(tool_name)
+                        err_msg = "QUERY_BUDGET_EXCEEDED: Maximum inspection calls reached. You must submit a final proposal action."
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_CALL,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            arguments=args_dict,
+                            status="exceeded",
+                            error_category="query_budget_exceeded",
+                        )
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_RESULT,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            payload={"error": err_msg},
+                            status="error",
+                            error_category="query_budget_exceeded",
+                        )
+                        batch_results.append((cid, tool_name, {"error": err_msg}))
+                        continue
+
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_CALL,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        arguments=args_dict,
+                        status="dispatched",
+                    )
+
+                    cached_result = budget.check_query_cache(tool_name, args_dict, plan_version)
+                    if cached_result is not None:
+                        budget.record_cached_query_hit(tool_name)
+                        insp_result = cached_result
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_RESULT,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            payload=insp_result,
+                            status="cache_hit",
+                        )
+                    else:
+                        try:
+                            insp_result = self._dispatch_inspection(inspector, tool_name, args_dict)
+                        except Exception as exc:
+                            tracer.emit(
+                                event_type=TraceEventType.INFRASTRUCTURE_FAILURE,
+                                turn_index=turn_index,
+                                tool_call_id=cid,
+                                tool_name=tool_name,
+                                payload={"error": f"Inspection dispatch error: {exc}"},
+                                status="failed",
+                                error_category="inspection_dispatch_error",
+                            )
+                            aggregated_usage = aggregate_usages(usages) if usages else None
+                            err_metadata = budget.to_metadata_dict()
+                            err_metadata.update({
+                                "condition_id": "C",
+                                "plan_version": plan_version,
+                                "status": "error",
+                                "error": f"Inspection dispatch error: {exc}",
+                                "usage": usage_to_dict(aggregated_usage) if aggregated_usage else None,
+                                "model_identifier": model_ids[-1] if model_ids else None,
+                                "system_fingerprint": fingerprints[-1] if fingerprints else None,
+                                "provider_request_ids": tuple(request_ids),
+                                "per_request_latencies_ms": tuple(latencies),
+                                "inspection_steps": tuple(inspection_steps),
+                                "dialogue_trace": tracer.get_events(),
+                            })
+                            return AgentResponse(
+                                proposal=None,
+                                rationale=f"Inspection exception during interaction: {exc}",
+                                raw_output=last_raw_output,
+                                inspection_calls_made=budget.counters.backend_data_retrievals,
+                                metadata=err_metadata,
+                            )
+
+                        is_success = not (isinstance(insp_result, dict) and "error" in insp_result)
+                        budget.record_backend_data_retrieval(
+                            tool_name,
+                            args_dict,
+                            plan_version,
+                            insp_result,
+                            is_success=is_success,
+                        )
+                        disclosure_chars = len(json.dumps(insp_result))
+                        inspection_steps.append({
+                            "step": budget.counters.backend_data_retrievals,
+                            "tool": tool_name,
+                            "arguments": args_dict,
+                            "disclosure_chars": disclosure_chars,
+                        })
+                        tracer.emit(
+                            event_type=TraceEventType.TOOL_RESULT,
+                            turn_index=turn_index,
+                            tool_call_id=cid,
+                            tool_name=tool_name,
+                            payload=insp_result,
+                            status="backend_retrieval" if is_success else "error",
+                            error_category=insp_result.get("error") if not is_success and isinstance(insp_result, dict) else None,
+                        )
+
+                    batch_results.append((cid, tool_name, insp_result))
+
+                if len(tool_calls) > 1:
+                    budget.record_parallel_query_batch(len(tool_calls))
+
+                # Post-batch S_t invariance assertion
+                plan_obj = getattr(inspector, "_plan", None)
+                if plan_obj is not None and hasattr(plan_obj, "plan_version"):
+                    pv = getattr(plan_obj, "plan_version", None)
+                    if isinstance(pv, int):
+                        assert pv == plan_version, "Plan version mutated during inspection batch"
+
+                # Packaging: Single assistant message containing all tool calls
+                messages.append(
+                    LLMMessage(
+                        role="assistant",
+                        content=completion.message.content,
+                        tool_calls=completion.message.tool_calls,
+                    )
+                )
+                # Grouped tool responses matching exact call ID and name
+                for res_cid, res_name, res_payload in batch_results:
+                    messages.append(
+                        LLMMessage(
+                            role="tool",
+                            tool_call_id=res_cid,
+                            name=res_name,
+                            content=json.dumps(res_payload),
+                        )
+                    )
+                continue
 
             primary_tc = tool_calls[0]
             cid = primary_tc.get("call_id") or primary_tc.get("id") or ""
@@ -407,8 +676,28 @@ class ConditionCAgent(BaseAgent):
             try:
                 args_dict = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args or {})
             except Exception as json_err:
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=None,
+                    payload={"raw_arguments": raw_args},
+                    status="malformed",
+                    error_category="malformed_arguments",
+                )
                 if budget.is_query_tool(tool_name):
                     budget.record_malformed_query(tool_name)
+                    err_msg = f"MALFORMED_ARGUMENTS: Could not parse JSON arguments for inspection tool '{tool_name}': {json_err}"
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": err_msg},
+                        status="error",
+                        error_category="malformed_arguments",
+                    )
                     messages.append(
                         LLMMessage(
                             role="assistant",
@@ -420,9 +709,7 @@ class ConditionCAgent(BaseAgent):
                         LLMMessage(
                             role="tool",
                             tool_call_id=cid,
-                            content=json.dumps({
-                                "error": f"MALFORMED_ARGUMENTS: Could not parse JSON arguments for inspection tool '{tool_name}': {json_err}"
-                            }),
+                            content=json.dumps({"error": err_msg}),
                         )
                     )
                     continue
@@ -433,6 +720,16 @@ class ConditionCAgent(BaseAgent):
                     break
                 else:
                     budget.record_unknown_tool_call(tool_name)
+                    err_msg = f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": err_msg},
+                        status="error",
+                        error_category="unknown_tool",
+                    )
                     messages.append(
                         LLMMessage(
                             role="assistant",
@@ -444,9 +741,7 @@ class ConditionCAgent(BaseAgent):
                         LLMMessage(
                             role="tool",
                             tool_call_id=cid,
-                            content=json.dumps({
-                                "error": f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
-                            }),
+                            content=json.dumps({"error": err_msg}),
                         )
                     )
                     continue
@@ -455,12 +750,29 @@ class ConditionCAgent(BaseAgent):
             # Terminal Tools
             # -----------------------------------------------------------------
             if tool_name == "propose_replace_meal":
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="dispatched",
+                )
                 try:
                     val_args = ReplaceMealArgs.model_validate(args_dict)
                 except ValidationError as err:
                     budget.record_invalid_terminal_action(tool_name)
                     status_override = "protocol_error"
                     final_rationale = f"Invalid arguments for propose_replace_meal: {err}"
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": final_rationale},
+                        status="error",
+                        error_category="protocol_error",
+                    )
                     break
 
                 budget.record_valid_terminal_action(tool_name)
@@ -479,12 +791,29 @@ class ConditionCAgent(BaseAgent):
                 break
 
             elif tool_name == "propose_change_servings":
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="dispatched",
+                )
                 try:
                     val_serv = ChangeServingsArgs.model_validate(args_dict)
                 except ValidationError as err:
                     budget.record_invalid_terminal_action(tool_name)
                     status_override = "protocol_error"
                     final_rationale = f"Invalid arguments for propose_change_servings: {err}"
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": final_rationale},
+                        status="error",
+                        error_category="protocol_error",
+                    )
                     break
 
                 budget.record_valid_terminal_action(tool_name)
@@ -502,6 +831,14 @@ class ConditionCAgent(BaseAgent):
                 break
 
             elif tool_name == "finalize_no_action":
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="dispatched",
+                )
                 reason = str(args_dict.get("reason", "")).strip()
                 cat_raw = args_dict.get("rejection_category")
                 if not reason or not cat_raw:
@@ -509,6 +846,15 @@ class ConditionCAgent(BaseAgent):
                     status_override = "protocol_error"
                     final_rationale = (
                         "Invalid finalize_no_action invocation: 'rejection_category' and 'reason' are required."
+                    )
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": final_rationale},
+                        status="error",
+                        error_category="protocol_error",
                     )
                     break
                 try:
@@ -519,6 +865,15 @@ class ConditionCAgent(BaseAgent):
                     final_rationale = (
                         f"Invalid rejection_category: '{cat_raw}'. Must be one of {[c.value for c in RejectionCategory]}."
                     )
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": final_rationale},
+                        status="error",
+                        error_category="protocol_error",
+                    )
                     break
                 budget.record_valid_terminal_action(tool_name)
                 agent_initiated_rejection = True
@@ -526,6 +881,14 @@ class ConditionCAgent(BaseAgent):
                 break
 
             elif tool_name in ("finalize_clarification", "request_clarification"):
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="dispatched",
+                )
                 q = (
                     args_dict.get("question")
                     or args_dict.get("clarification")
@@ -536,6 +899,15 @@ class ConditionCAgent(BaseAgent):
                     budget.record_invalid_terminal_action(tool_name)
                     status_override = "protocol_error"
                     final_rationale = f"Invalid {tool_name}: 'question' is required and must not be empty."
+                    tracer.emit(
+                        event_type=TraceEventType.TOOL_RESULT,
+                        turn_index=turn_index,
+                        tool_call_id=cid,
+                        tool_name=tool_name,
+                        payload={"error": final_rationale},
+                        status="error",
+                        error_category="protocol_error",
+                    )
                     break
 
                 final_clarification = q_clean
@@ -543,121 +915,27 @@ class ConditionCAgent(BaseAgent):
                 final_rationale = f"Clarification requested: {final_clarification}"
                 break
 
-            # -----------------------------------------------------------------
-            # Inspection Tools
-            # -----------------------------------------------------------------
-            elif budget.is_query_tool(tool_name):
-                if use_terminal_only:
-                    budget.record_forbidden_or_exceeded_query(tool_name)
-                    messages.append(
-                        LLMMessage(
-                            role="assistant",
-                            content=completion.message.content,
-                            tool_calls=completion.message.tool_calls,
-                        )
-                    )
-                    messages.append(
-                        LLMMessage(
-                            role="tool",
-                            tool_call_id=cid,
-                            content=json.dumps({
-                                "error": (
-                                    "INSPECTION_FORBIDDEN: Inspection limit reached or final turn active. "
-                                    "You must call a terminal tool (propose_replace_meal, propose_change_servings, "
-                                    "finalize_no_action, finalize_clarification)."
-                                )
-                            }),
-                        )
-                    )
-                    continue
-
-                cached_result = budget.check_query_cache(tool_name, args_dict, plan_version)
-                if cached_result is not None:
-                    budget.record_cached_query_hit(tool_name)
-                    insp_result = cached_result
-                else:
-                    if budget.counters.backend_data_retrievals >= self.max_inspection_calls:
-                        budget.record_forbidden_or_exceeded_query(tool_name)
-                        messages.append(
-                            LLMMessage(
-                                role="assistant",
-                                content=completion.message.content,
-                                tool_calls=completion.message.tool_calls,
-                            )
-                        )
-                        messages.append(
-                            LLMMessage(
-                                role="tool",
-                                tool_call_id=cid,
-                                content=json.dumps({
-                                    "error": (
-                                        f"MAX_DISTINCT_INSPECTIONS_EXCEEDED: Reached maximum of {self.max_inspection_calls} "
-                                        "distinct inspections. You must call a terminal action."
-                                    )
-                                }),
-                            )
-                        )
-                        continue
-
-                    try:
-                        insp_result = self._dispatch_inspection(inspector, tool_name, args_dict)
-                    except Exception as exc:
-                        aggregated_usage = aggregate_usages(usages) if usages else None
-                        err_metadata = budget.to_metadata_dict()
-                        err_metadata.update({
-                            "condition_id": "C",
-                            "plan_version": plan_version,
-                            "status": "error",
-                            "error": f"Inspection dispatch error: {exc}",
-                            "usage": usage_to_dict(aggregated_usage) if aggregated_usage else None,
-                            "model_identifier": model_ids[-1] if model_ids else None,
-                            "system_fingerprint": fingerprints[-1] if fingerprints else None,
-                            "provider_request_ids": tuple(request_ids),
-                            "per_request_latencies_ms": tuple(latencies),
-                            "inspection_steps": tuple(inspection_steps),
-                        })
-                        return AgentResponse(
-                            proposal=None,
-                            rationale=f"Inspection exception during interaction: {exc}",
-                            raw_output=last_raw_output,
-                            inspection_calls_made=budget.counters.backend_data_retrievals,
-                            metadata=err_metadata,
-                        )
-
-                    is_success = not (isinstance(insp_result, dict) and "error" in insp_result)
-                    budget.record_backend_data_retrieval(
-                        tool_name,
-                        args_dict,
-                        plan_version,
-                        insp_result,
-                        is_success=is_success,
-                    )
-                    disclosure_chars = len(json.dumps(insp_result))
-                    inspection_steps.append({
-                        "step": budget.counters.backend_data_retrievals,
-                        "tool": tool_name,
-                        "arguments": args_dict,
-                        "disclosure_chars": disclosure_chars,
-                    })
-
-                messages.append(
-                    LLMMessage(
-                        role="assistant",
-                        content=completion.message.content,
-                        tool_calls=completion.message.tool_calls,
-                    )
-                )
-                messages.append(
-                    LLMMessage(
-                        role="tool",
-                        tool_call_id=cid,
-                        content=json.dumps(insp_result),
-                    )
-                )
-                continue
-
             else:
                 budget.record_unknown_tool_call(tool_name)
+                err_msg = f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_CALL,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    arguments=args_dict,
+                    status="unknown_tool",
+                    error_category="unknown_tool",
+                )
+                tracer.emit(
+                    event_type=TraceEventType.TOOL_RESULT,
+                    turn_index=turn_index,
+                    tool_call_id=cid,
+                    tool_name=tool_name,
+                    payload={"error": err_msg},
+                    status="error",
+                    error_category="unknown_tool",
+                )
                 messages.append(
                     LLMMessage(
                         role="assistant",
@@ -669,9 +947,8 @@ class ConditionCAgent(BaseAgent):
                     LLMMessage(
                         role="tool",
                         tool_call_id=cid,
-                        content=json.dumps({
-                            "error": f"UNKNOWN_TOOL: Tool '{tool_name}' is not recognized."
-                        }),
+                        name=tool_name,
+                        content=json.dumps({"error": err_msg}),
                     )
                 )
                 continue
@@ -721,7 +998,17 @@ class ConditionCAgent(BaseAgent):
         metadata: Dict[str, Any] = budget.to_metadata_dict()
         metadata.update({
             "status": status,
+            "protocol_error": status in (
+                "unsupported_multiple_tool_calls",
+                "unsupported_multiple_mutations",
+                "unsupported_mixed_tool_batch",
+                "query_budget_exceeded",
+                "unknown_tool_call",
+                "duplicate_tool_call_id",
+                "protocol_error",
+            ),
             "condition_id": "C",
+            "protocol_version": self.protocol_version.value,
             "inspection_steps": tuple(inspection_steps),
             "rejection_category": rejection_category,
             "agent_initiated_rejection": agent_initiated_rejection,
@@ -731,6 +1018,7 @@ class ConditionCAgent(BaseAgent):
             "system_fingerprint": fingerprints[-1] if fingerprints else None,
             "provider_request_ids": tuple(request_ids),
             "per_request_latencies_ms": tuple(latencies),
+            "dialogue_trace": tracer.get_events(),
         })
 
         return AgentResponse(
