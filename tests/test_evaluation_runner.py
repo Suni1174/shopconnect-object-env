@@ -68,6 +68,7 @@ from shopconnect_env.evaluation import (
     load_plan_fixtures,
     run_offline_smoke_test,
 )
+from shopconnect_env.protocol import ProtocolVersion
 from shopconnect_env.validation.broker import ActionResult, ActionStatus
 from shopconnect_env.validation.schemas import ActionProposal, OperationType
 
@@ -141,6 +142,7 @@ def runner(plan_fixtures, benchmark_tasks, catalog_data):
         experiment_run_id="test_exp_01",
         provider_mode="simulated",
         model_name="mock-test-model",
+        protocol_version=ProtocolVersion.V1,
     )
 
 
@@ -361,7 +363,7 @@ def test_execution_errors_distinct_from_valid_rejections(runner, benchmark_tasks
     ])
 
     rec = runner.run_task(task, "B", provider=provider)
-    assert rec.actual_outcome in ("REJECT", "ERROR")
+    assert rec.actual_outcome in ("REJECT", "ERROR", "PROTOCOL_ERROR")
     assert rec.task_success is False
 
 
