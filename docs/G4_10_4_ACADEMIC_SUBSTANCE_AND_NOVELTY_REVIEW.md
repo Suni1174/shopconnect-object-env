@@ -1,29 +1,41 @@
-# G4.10.4 / G4.10.4.1 — Independent Academic Substance, Novelty, and Identification Review (Calibrated)
+# G4.10.4 / G4.10.4.1 / G4.10.4.2 — Independent Academic Substance, Novelty, and Identification Review (Calibrated & Corrected)
 
 **Review Target:** First Academic Research Paper Draft (`paper/manuscript.md`)  
-**Baseline Commit:** `cb52d7d`  
-**Milestones:** G4.10.4 (Initial Assessment) & G4.10.4.1 (Calibration and Novelty Reassessment)  
+**Baseline Commit:** `54a08f1`  
+**Milestones:** G4.10.4 (Initial Assessment), G4.10.4.1 (Novelty Reassessment), G4.10.4.2 (Factual & Inferential Correction Pass)  
 **Date:** November 30, 2026  
 **Review Type:** Independent Academic Substance, Novelty, and Identification Audit  
 **Reviewer Role:** Senior Academic Peer Reviewer / Systems & Empirical AI Specialist  
 
 ---
 
+### G4.10.4.2 Correction History Note
+This document incorporates rigorous factual, numerical, hypothesis-interpretation, and related-work corrections:
+1. **Numerical Reconciliation (Table 5):** Replaced preliminary mean values with authoritative manuscript Table 5 continuous metrics on clean blocks ($N=119$): Condition B prompt tokens mean is $6,607.0$ ($SD=2,088.3$), Condition C prompt tokens mean is $6,957.4$ ($SD=1,851.2$), preserving the exact paired contrast of $+350.37$ prompt tokens ($+5.3\%$, $p = 0.07558$).
+2. **Tool Inventory Alignment (§5.1):** Reconciled Condition C's five read accessors with the authoritative manuscript: `inspect_recipe`, `inspect_ingredient`, `search_catalog`, `get_current_budget`, and `get_active_meal_plan` (removing mislabeled accessor references).
+3. **Hypothesis Evaluation (H1–H4):** Re-evaluated all four exploratory hypotheses against their exact formulations in manuscript §3. Reclassified H2 as **not supported for the evaluated C implementation** (due to 0 drift cases for A and B vs. 2 in C, while noting rare-event inferential limits); distinguished deterministic invariant guarantees from observed intercepted proposals in H3; and updated H4 to reflect that Protocol V3.1 turn batching altered the sequential latency mechanism.
+4. **Clarification Tasks & Speculative Mutation Disambiguation:** Disambiguated Condition C's 11 unsuccessful clarification-task trials from the 6 recorded speculative mutation actions (2 actions in Task 22, 4 actions in Task 25).
+5. **Statistical Calibration:** Removed unsupported `rho ≈ 1.0` notation, describing observed within-task concordance directly (21 of 24 tasks exhibited 100% concordance across all 5 seeds); strictly scoped the $p = 0.2500$ bound to exact task-level sign/sign-flip analysis across $n=3$ non-tied discordant clusters; and distinguished fixed-benchmark estimands from superpopulation generalization.
+6. **Contemporary Related-Work Alignment:** Corrected comparisons for Steiner et al. (WWW 2026), Open Agent Specification (CAIS 2026), AgentArch (2025), and Mak et al. (2026) using primary source specifications.
+7. **Tone and Scope Calibration:** Removed promotional phrases, narrowed the central novelty claim to "comparing three bundled interaction configurations", and calibrated the central thesis to avoid unmeasured model-intelligence parity assertions.
+
+---
+
 ## A. Overall Academic Assessment
 
-The manuscript *"A Controlled Comparison of Full-State Regeneration, Reactive Tool Calling, and Object-Centric Interaction for Stateful LLM Agents"* addresses an essential, timely, and under-theorized problem in applied AI systems: how the architectural boundary between a Large Language Model (LLM) and persistent, structured application state governs multi-turn planning, resource consumption, state integrity, and conversational failure dynamics.
+The manuscript *"A Controlled Comparison of Full-State Regeneration, Reactive Tool Calling, and Object-Centric Interaction for Stateful LLM Agents"* investigates an important architectural problem in applied AI systems: how the interface boundary between a Large Language Model (LLM) and persistent, structured application state affects multi-turn execution, resource consumption, state preservation, and conversational failure dynamics.
 
 ### 1. Core Academic Strengths
-1. **Rare Empirical Candor on Negative and Null Findings:** Unlike the predominant literature in agent benchmarking—which frequently overclaims architectural superiority based on uncalibrated aggregate metrics—this manuscript transparently documents the failure of its primary exploratory hypothesis (H1, token efficiency). It reports that object-centric progressive disclosure consumed $+350.37$ more prompt tokens than reactive flat tool calling on average across clean blocks ($6,971.07$ vs. $6,620.70$), and it establishes that primary operational comparisons are statistically inconclusive after familywise error rate correction ($p_{\text{adj}} \ge 0.0645$).
-2. **Exemplary Decomposition of Divergence:** The hierarchical dissection presented in Section 7.3 and Section 8 is methodologically outstanding. Demonstrating that 100% of non-infrastructure discordance across a 24-task benchmark is concentrated in exactly three ambiguous clarification tasks (Tasks 22, 24, and 25)—while 21 tasks exhibit 100% clean concordance across all three architectures—is a textbook demonstration of rigorous empirical forensics.
-3. **Statistical Self-Correction on Cluster Dependence:** The paper’s frank confrontation of the "fallacy of block-level independence" (§8.1) represents a major contribution to AI benchmarking methodology. Demonstrating that nominal significance ($p = 0.0117$) collapses to non-significance under task-cluster permutation exposes a widespread inferential flaw in contemporary LLM evaluation papers that treat repeated-seed runs as independent trials.
-4. **Substantive Architectural Insight:** The conceptual distinction between **deterministic policy invariant enforcement** and **user-intent authorization** (§10.1, §11.1) is a profound systems takeaway: deterministic runtime guards prevent *illegal* mutations, but cannot prevent *unauthorized* mutations when rich discovery tools encourage autonomous speculative guessing under semantic ambiguity.
+1. **Empirical Reporting of Negative and Null Findings:** In contrast to agent benchmarking studies that emphasize positive claims based on uncalibrated aggregate metrics, this manuscript reports the empirical outcome of its primary exploratory hypothesis (H1, token efficiency): object-centric progressive disclosure consumed $+350.37$ more prompt tokens than reactive flat tool calling on average across clean blocks ($6,957.4$ vs. $6,607.0$, a $+5.3\%$ increase). Furthermore, the paper transparently establishes that primary operational comparisons are statistically inconclusive after familywise error rate correction ($p_{\text{adj}} \ge 0.0645$).
+2. **Detailed Decomposition of Divergence:** The hierarchical decomposition presented in Section 7.3 and Section 8 clearly localizes performance differences: 100% of non-infrastructure discordance across the 24-task benchmark is concentrated in exactly three ambiguous clarification tasks (Tasks 22, 24, and 25), while the remaining 21 tasks exhibit 100% concordance across all three architectures on clean blocks.
+3. **Statistical Addressing of Cluster Dependence:** The paper directly addresses the inferential limitation of block-level independence (§8.1), demonstrating that nominal block-level significance ($p = 0.0117$) does not survive task-cluster permutation analysis ($p \ge 0.2500$ in exact sign/sign-flip tests over discordant tasks), highlighting the necessity of cluster-aware statistical controls in multi-seed LLM evaluations.
+4. **Conceptual Distinction Between Invariants and Authorization:** The analysis establishes a clear conceptual distinction between deterministic policy invariant enforcement and user-intent authorization (§10.1, §11.1): deterministic runtime validation guarantees that committed mutations are structurally and economically legal, but cannot prevent unauthorized mutations when an agent attempts to guess user intent under ambiguity.
 
 ### 2. Primary Academic Vulnerabilities
-1. **Confounded Architectural Identification:** The three evaluated conditions vary simultaneously across system prompt instructions, tool schemas, read affordances (inspection accessors), and turn-batching mechanics. As a result, observed behavioral differences cannot be strictly causally attributed to "object encapsulation" or "progressive disclosure" in isolation (§13 item 1). Specifically, Condition B receives a high-level summary of active plan slots and budget status, while Condition C additionally receives 5 on-demand inspection accessors; both possess `clarify_intent`, but their prompts and affordances differ substantially.
-2. **Narrative Over-Complication in Front Matter:** The Abstract and Introduction expend disproportionate sentence budget reporting granular inferential statistics and p-values rather than delivering a sharp, compelling conceptual synthesis of the central architectural trade-offs.
-3. **Missing Theoretical Grounding in Related Work:** Section 2 operates primarily as an annotated bibliography of recent LLM benchmarks and preprints, lacking deep integration with foundational literature in software engineering (information hiding, encapsulation), database transactions (ACID, saga patterns, Unit of Work), and mixed-initiative dialogue systems (conversational grounding and repair).
-4. **Framing Ambiguity Regarding "Object-Centricity":** The paper advocates for the object-centric interaction paradigm while reporting that its specific benchmark implementation (C0) underperformed Condition B on clarification tasks and failed to save tokens. The manuscript must balance its theoretical advocacy with its empirical reality by sharpening the distinction between the abstract paradigm and the concrete C0 design choices.
+1. **Confounded Architectural Identification:** The three evaluated conditions vary simultaneously across system prompt instructions, tool schemas, read affordances (inspection accessors), and turn-batching mechanics. As a result, observed behavioral differences cannot be causally attributed to "object encapsulation" or "progressive disclosure" in isolation (§13 item 1). Specifically, Condition B receives a high-level summary of active plan slots and budget status, while Condition C additionally receives 5 on-demand inspection accessors (`inspect_recipe`, `inspect_ingredient`, `search_catalog`, `get_current_budget`, `get_active_meal_plan`); both possess `clarify_intent`, but their prompts, schemas, and affordances differ simultaneously.
+2. **Dense Front-Matter Statistics:** The Abstract and Introduction expend substantial sentence budget reciting granular inferential statistics and p-values rather than delivering a concise conceptual synthesis of the central architectural trade-offs.
+3. **Theoretical Grounding in Related Work:** Section 2 operates primarily as an annotated survey of recent LLM benchmarks and preprints, with limited integration of foundational literature in software engineering (information hiding, encapsulation), database transactions (ACID, saga patterns, Unit of Work), and mixed-initiative dialogue systems (conversational grounding and repair).
+4. **Distinction Between Paradigm and Implementation:** The paper advocates for the object-centric interaction paradigm while reporting that its specific benchmark implementation (C0) underperformed Condition B on clarification tasks and failed to save tokens. The manuscript must balance its theoretical discussion with its empirical findings by consistently distinguishing the abstract paradigm from the concrete C0 design choices.
 
 ---
 
@@ -31,30 +43,30 @@ The manuscript *"A Controlled Comparison of Full-State Regeneration, Reactive To
 
 ### 1. Positioning Against Prior Art and Contemporary 2026 Literature
 
-To establish genuine scholarly defensibility, the manuscript's claims must be rigorously positioned against both historical benchmarks and major 2025–2026 contributions:
+The manuscript's contributions must be positioned accurately against both foundational literature and recent 2025–2026 studies:
 
-- **Steiner, Peeters, and Bizer (WWW 2026, DOI: `10.1145/3774904.3792893`):** *MCP vs RAG vs NLWeb vs HTML: A Comparison of the Effectiveness and Efficiency of Different Agent Interfaces to the Web*. Steiner et al. conduct a rigorous empirical comparison of agent interfaces (Model Context Protocol, RAG, Natural Language Web APIs, and raw HTML) for web agents. While Steiner et al. evaluate token and latency efficiency across interface representations, their domain is open web navigation, document QA, and read-heavy retrieval. ShopConnect differs critically by investigating *persistent, transaction-mediated domain state*, where state mutations must satisfy relational constraints, monotonic budget counters, pre-commit invariants, and post-commit state integrity across multi-turn workflows.
-- **Open Agent Specification (CAIS 2026, DOI: `10.1145/3786335.3813130`):** *Enabling Cross-Framework Comparison of AI Agents*. OAS standardizes schemas, execution traces, and messaging interfaces to enable cross-framework evaluations (e.g., across LangChain, AutoGen, and CrewAI). OAS provides the standardization layer for cross-framework portability, whereas ShopConnect conducts an in-depth *within-framework micro-architectural ablation* comparing holistic state regeneration, flat tool calling, and progressive disclosure against an identical Python domain engine.
-- **AgentArch (arXiv:2509.10769):** *A Comprehensive Benchmark to Evaluate Agent Architectures in Enterprise*. AgentArch benchmarks diverse enterprise organizational architectures (single-agent, hierarchical, swarms) across multi-turn business workflows and multiple model families. However, AgentArch treats the agent-environment interface as fixed procedural function calls; it does not isolate or ablate the underlying state presentation paradigm (full-state vs. procedural vs. progressive object disclosure), nor does it evaluate deterministic pre-commit invariant gates vs. conversational clarification.
-- **Mak et al. (arXiv:2609.11999):** *Is Bash All You Need? An Empirical Study of Tool Interfaces for Enterprise Digital Worker Agents*. Mak et al. compare tool interface paradigms for enterprise digital workers, evaluating Bash CLI execution, Python REPLs, and structured REST APIs. While Mak et al. compare interaction modalities, their focus is on general computing execution environments rather than structured, persistent enterprise application state machines governed by domain-specific business policies and relational invariants.
-- **Foundational Tool and Interactive Benchmarks (ReAct, API-Bank, ToolLLM, WebArena, SWE-bench):** ReAct (Yao et al., 2023) and Toolformer (Schick et al., 2023) evaluate loosely coupled, stateless API invocations. ToolLLM (Qin et al., 2023) and API-Bank (Li et al., 2023) evaluate API selection across massive catalogs but lack persistent state machines or pre-commit rollbacks. WebArena (Zhou et al., 2023) and SWE-bench (Jimenez et al., 2024) fix the interface modality (DOM actions, raw Bash) and measure model reasoning over external software environments, without ablating alternative state management architectures.
-- **Agent Memory and Object Preprints (MemGPT, Scroll, CaveAgent, OCM, NOOA):** MemGPT (Packer et al., 2023) and Scroll (2024) focus on context-window paging and memory retrieval rather than transactional business domains. Recent preprints exploring object-oriented agency (CaveAgent, OCM, NOOA) propose Python-based execution or object representations, but lack controlled, sandboxed comparative experiments isolating state presentation paradigms under identical task fixtures, random seeds, and cluster-aware statistical controls.
+- **Steiner, Peeters, and Bizer (WWW 2026, DOI: `10.1145/3774904.3792893`):** *MCP vs RAG vs NLWeb vs HTML: A Comparison of the Effectiveness and Efficiency of Different Agent Interfaces to the Web*. Steiner et al. compare four agent interfaces (HTML, RAG, Model Context Protocol [MCP], and Natural Language Web [NLWeb]) across two LLMs on a shared WebMall e-commerce platform encompassing 91 tasks. Their evaluation includes 15 transactional tasks (such as product selection, cart addition, and checkout) alongside information retrieval tasks, measuring task success, token consumption, latency, and interaction steps. ShopConnect differs from Steiner et al. in its focus: while Steiner et al. investigate web browsing representations and multi-shop e-commerce workflows, ShopConnect evaluates state presentation and mutation architectures within a structured, persistent in-memory application state machine governed by deterministic domain policies (pre-commit invariant validation for budget, nutrition, and allergens).
+- **Open Agent Specification (CAIS 2026, DOI: `10.1145/3786335.3813130`):** *Enabling Cross-Framework Comparison of AI Agents*. OAS defines a standardized agent specification and evaluates four runtime implementations across three shared evaluation benchmarks, comparing cross-framework execution behavior, accuracy, and latency. OAS provides a standardization layer for cross-framework portability, whereas ShopConnect conducts an in-depth within-runtime comparative evaluation comparing full-state regeneration, flat procedural calling, and progressive object disclosure against an identical persistent Python domain engine.
+- **AgentArch (arXiv:2509.10769):** *A Comprehensive Benchmark to Evaluate Agent Architectures in Enterprise*. AgentArch benchmarks 18 configurations across four orthogonal architectural dimensions: (1) single-agent vs. multi-agent orchestration; (2) ReAct vs. function-calling prompting; (3) complete vs. summary conversational memory; and (4) thinking-tool integration across enterprise workflows. AgentArch examines organizational and conversational architectures across diverse models; it does not evaluate the specific micro-architectural boundary between full-state regeneration, flat procedural tools, and progressive object disclosure within an in-memory transactional state machine with deterministic pre-commit invariant enforcement.
+- **Mak et al. (arXiv:2609.11999):** *Is Bash All You Need? An Empirical Study of Tool Interfaces for Enterprise Digital Worker Agents*. Mak et al. compare five interaction interfaces—Tool-only, Bash+Tool, Bash, Bash+Synthesis, and Programmatic Tool Calling (PTC, a restricted Python execution interface over a typed catalog)—across two enterprise benchmarks and two model families. While Mak et al. examine general tool execution styles in enterprise OS and container environments, ShopConnect investigates state presentation paradigms and transactional mutation proposals within a domain-specific persistent state machine under pre-commit invariant enforcement and clarification under ambiguity.
+- **Foundational Tool and Interactive Benchmarks (ReAct, API-Bank, ToolLLM, WebArena, SWE-bench):** ReAct (Yao et al., 2023) and Toolformer (Schick et al., 2023) evaluate loosely coupled, stateless API invocations. ToolLLM (Qin et al., 2023) and API-Bank (Li et al., 2023) evaluate API selection across massive catalogs but lack persistent state machines or pre-commit rollbacks. WebArena (Zhou et al., 2023) and SWE-bench (Jimenez et al., 2024) fix the interface modality (DOM actions, raw Bash) and measure model reasoning over external software environments, without evaluating alternative state management architectures.
+- **Agent Memory and Object Preprints (MemGPT, Scroll, CaveAgent, OCM, NOOA):** MemGPT (Packer et al., 2023) and Scroll (2024) focus on context-window paging and memory retrieval rather than transactional business domains. Recent preprints exploring object-oriented agency (CaveAgent, OCM, NOOA) propose Python-based execution or object representations, but lack controlled comparative experiments evaluating state presentation paradigms under identical task fixtures, random seeds, and cluster-aware statistical controls.
 
-### 2. Reassessing and Removing Unsupported Priority Claims
+### 2. Narrowing the Novelty Claim
 
-The manuscript must avoid sweeping priority declarations such as *"the first controlled comparison of agent interfaces"* or *"the first systematic evaluation of object-oriented agency"*. Such broad claims are unsupportable given recent work by Steiner et al. (WWW 2026) and Mak et al. (2026), which also compare interface paradigms.
+The manuscript must avoid unsupported priority declarations such as *"the first controlled comparison of agent interfaces"* or *"the first systematic evaluation of object-oriented agency"*, which are inaccurate given recent literature (e.g., Steiner et al., WWW 2026; Mak et al., 2026). Furthermore, because the experimental design varies prompt directives, tool schemas, read affordances, and interaction mechanics simultaneously, the study compares bundled configurations rather than isolating the pure causal effect of object encapsulation.
 
-The **narrowest, most rigorous, and fully defensible novelty claim** for ShopConnect is:
+The **defensible, calibrated novelty claim** for ShopConnect is:
 
-> *"A controlled comparative evaluation isolating the performance, token consumption dynamics, and state-integrity failure modes of full-state regeneration, flat procedural tool calling, and object-centric progressive disclosure within a deterministic, transaction-mediated persistent application state machine under pre-commit invariant enforcement and cluster-aware statistical controls."*
+> *"A controlled empirical study comparing three bundled interaction configurations—full-state regeneration, flat procedural tool calling, and object-centric progressive disclosure—within a deterministic, transaction-mediated persistent application state machine under pre-commit invariant enforcement and cluster-aware statistical controls."*
 
 ### 3. Claims That Must Be Narrowed or Avoided
 
 1. **Avoid:** Any claim that object-centric interaction is "superior" or "non-inferior" in operational success (Condition C achieved 90.83% vs Condition B's 96.67%; non-inferiority was not formally established, and primary ITT comparisons are statistically inconclusive at $p_{\text{adj}} \ge 0.0645$).
-2. **Avoid:** Any claim that progressive disclosure inherently saves tokens. The exploratory hypothesis (H1) was **not supported** by the observed data; Condition C consumed $+350.37$ more prompt tokens than Condition B on clean blocks ($+5.3\%$) due to multi-turn inspection payload accumulation. While this descriptive finding does not statistically refute progressive disclosure across all conceivable implementations, it directly refutes the predicted savings for the evaluated runtime.
+2. **Avoid:** Any claim that progressive disclosure inherently saves tokens. Exploratory hypothesis H1 was **not supported** by the observed point estimates; Condition C consumed $+350.37$ more prompt tokens than Condition B on clean blocks ($6,957.4$ vs. $6,607.0$, a $+5.3\%$ difference) due to multi-turn inspection payload accumulation. While this descriptive finding does not statistically refute progressive disclosure across all conceivable implementations, it directly refutes predicted savings for the evaluated runtime.
 3. **Avoid:** Any causal claim that object encapsulation reduces operational latency by 22.9%. This reduction was an associational byproduct of allowing parallel read query batching in Protocol V3.1, not an isolated effect of encapsulation.
-4. **Avoid:** Asserting that Condition B's 20/20 clarification success proves that "tool poverty forced clarification". This is an observed empirical association confounded by prompt directives and interface affordances.
-5. **Avoid:** Claiming that object-centric interaction eliminates state corruption without qualifying that Condition C exhibited 2 non-target drift events (vs. 0 in Conditions A and B) and 6 unauthorized speculative mutations.
+4. **Avoid:** Asserting that Condition B's 20/20 clarification calls prove that "tool poverty forced clarification". This is an observed empirical association confounded by prompt directives and interface affordances.
+5. **Avoid:** Claiming that object-centric interaction eliminates state corruption without qualifying that Condition C exhibited 2 non-target drift events (vs. 0 in Conditions A and B) and 6 unauthorized speculative mutation actions.
 
 ---
 
@@ -62,7 +74,7 @@ The **narrowest, most rigorous, and fully defensible novelty claim** for ShopCon
 
 ### 1. Structured Related-Work Comparison Table
 
-The following comparison table positions ShopConnect against the state-of-the-art across seven rigorous dimensions:
+The following comparison table positions ShopConnect against related literature across seven key dimensions:
 
 ```
 +------------------------------------------------------------------------------------------------------------------------------------+
@@ -71,17 +83,17 @@ The following comparison table positions ShopConnect against the state-of-the-ar
 | Study / Benchmark        | Interfaces Compared   | Shared Env | Persistent | Transactional | Ambiguity /   | Model     | Cluster   |
 |                          |                       | Across Mod | State Mach | Invariants    | Clarification | Diversity | Statistics|
 +--------------------------+-----------------------+------------+------------+---------------+---------------+-----------+-----------+
-| Steiner et al. (WWW 2026)| MCP vs RAG vs         | Yes (Web)  | No (Read/  | No            | No            | Yes (3)   | Task-level|
-|                          | NLWeb vs HTML         |            | Stateless) |               |               |           | ANOVA     |
+| Steiner et al. (WWW 2026)| 4: HTML, RAG, MCP,    | Yes (Web-  | Partial    | Partial (Cart | No            | Yes (2    | Task-level|
+|                          | NLWeb                 | Mall, 91)  | (Cart/sess)| add/checkout) |               | models)   | evaluation|
 +--------------------------+-----------------------+------------+------------+---------------+---------------+-----------+-----------+
-| Open Agent Spec (2026)   | Framework schemas     | No (Cross- | Variable   | No            | No            | Yes       | N/A (Spec |
-|                          | (LangChain/AutoGen)   | framework) | by harness |               |               |           | benchmark)|
+| Open Agent Spec (2026)   | Uniform specification | Yes (3     | Variable   | No            | No            | Yes       | Cross-    |
+|                          | across 4 runtimes     | benchmarks)| by harness |               |               |           | framework |
 +--------------------------+-----------------------+------------+------------+---------------+---------------+-----------+-----------+
-| AgentArch (2025)         | Single vs Multi-agent | Yes        | Partial    | No (Standard  | No            | Yes (4)   | Aggregate |
-|                          | vs Hierarchical/Swarm | (Workflow) | (App logs) | API returns)  |               |           | mean/std  |
+| AgentArch (2025)         | 18 configs across 4   | Yes (Enter-| Partial    | No (Standard  | No            | Yes (Mul- | Aggregate |
+|                          | dims (Single/Multi/Mem| prise apps)| (App logs) | API returns)  |               | tiple)    | mean/std  |
 +--------------------------+-----------------------+------------+------------+---------------+---------------+-----------+-----------+
-| Mak et al. (2026)        | Bash CLI vs Python    | Yes (OS/   | Yes (OS/   | No (Standard  | No            | Yes (3)   | Aggregate |
-|                          | REPL vs REST API      | Container) | Filesystem)| OS permissions|               |           | pass rates|
+| Mak et al. (2026)        | 5: Tool, Bash+Tool,   | Yes (2     | Yes (OS /  | No (Standard  | No            | Yes (2    | Task pass |
+|                          | Bash, Bash+Syn, PTC   | benchmarks)| filesystem)| OS execution) |               | families) | rate dist |
 +--------------------------+-----------------------+------------+------------+---------------+---------------+-----------+-----------+
 | ToolLLM / API-Bank (2023)| Tool schema retrieval | No (Static | No (Single | No            | Partial (API- | Yes       | Pass@k    |
 |                          | & function calling    | endpoints) | turn calls)|               | Bank Level-2) |           |           |
@@ -89,15 +101,15 @@ The following comparison table positions ShopConnect against the state-of-the-ar
 | WebArena / SWE-bench     | Single fixed modality | Yes (Web / | Yes (Repo/ | Partial (Test | No            | Yes       | Pass rate |
 | (2023-2024)              | (DOM / Bash)          | Linux OS)  | Git state) | assertions)   |               |           | per issue |
 +--------------------------+-----------------------+------------+------------+---------------+---------------+-----------+-----------+
-| ShopConnect (This Work)  | Full-State (A) vs     | Yes (Pure  | Yes (Relat-| Yes (Deterministic| Yes (Explicit | Single    | Exact 24- |
-|                          | Flat Procedural (B) vs| Python 3.14| ional/Meal | pre-commit    | clarify_intent| freeze    | cluster   |
-|                          | Progressive OO (C)    | sandboxed) | Plan store)| PolicyEngine) | vs Speculation| (Gemini)  | permutation|
+| ShopConnect (This Work)  | 3 bundled configs     | Yes (Pure  | Yes (Relat-| Yes (Deterministic| Yes (Explicit | Single    | Exact 24- |
+|                          | (Full-State A, Flat B,| Python 3.14| ional/Meal | pre-commit    | clarify_intent| freeze    | cluster   |
+|                          | Progressive Object C) | sandboxed) | Plan store)| PolicyEngine) | vs Speculation| (Gemini)  | permutation|
 +--------------------------+-----------------------+------------+------------+---------------+---------------+-----------+-----------+
 ```
 
 ### 2. Missing Theoretical Foundations
 
-To elevate the manuscript from an empirical report to an enduring systems contribution, Section 2 must integrate three classical theoretical foundations:
+Section 2 would benefit from deeper integration with three classical theoretical foundations:
 
 ```
 +----------------------------------------------------------------------------------------------------+
@@ -138,14 +150,14 @@ A rigorous identification analysis reveals that the evaluated conditions differ 
 | Dimension            | Condition A (Full-State) | Condition B (Reactive) | Condition C (C0 Object) |
 +----------------------+--------------------------+------------------------+-------------------------+
 | Initial State In     | Complete JSON snapshot of| High-level text summary| Compact object outline  |
-| Prompt Context       | full 7-day meal plan     | of active plan slots   | of active plan & budget |
-|                      | and budget status        | and budget status      | summary                 |
+| Prompt Context       | full 21-slot meal plan   | of active plan slots   | of plan status and      |
+|                      | and budget status        | and budget status      | current budget          |
 +----------------------+--------------------------+------------------------+-------------------------+
 | Read / Inspection    | Monolithic upfront;      | No on-demand read-only | 5 On-demand read-only   |
-| Affordances          | no query tools           | inspection accessors   | inspection accessors    |
+| Affordances          | no query tools           | inspection accessors   | inspection accessors*   |
 +----------------------+--------------------------+------------------------+-------------------------+
 | Mutation Affordances | Single holistic state    | 2 Procedural tools     | 2 Mutation proposal     |
-|                      | replacement patch        | (replace, remove)      | tools (replace, remove) |
+|                      | replacement patch        | (replace, change)      | tools (replace, change) |
 +----------------------+--------------------------+------------------------+-------------------------+
 | Clarification Tool   | Implicit via text output | Explicit tool call     | Explicit tool call      |
 |                      |                          | (`clarify_intent`)     | (`clarify_intent`)     |
@@ -157,27 +169,38 @@ A rigorous identification analysis reveals that the evaluated conditions differ 
 |                      |                          | clarify if ambiguous"  | discover and propose"   |
 +----------------------+--------------------------+------------------------+-------------------------+
 ```
+*\*Condition C read accessors (§5.1): `inspect_recipe`, `inspect_ingredient`, `search_catalog`, `get_current_budget`, `get_active_meal_plan`.*
 
 ### 2. Confounding of Clarification Dynamics (Tasks 22–25)
-- **Nuanced Description:** Condition B does **not** lack all state visibility: it receives a high-level text summary showing the current active plan slots and budget status in its initial prompt context. What Condition B lacks is *on-demand read-only inspection accessors* into deep catalog objects (e.g., querying unassigned recipes, ingredient lists, or nutritional attributes). In contrast, Condition C receives both the initial high-level outline and 5 on-demand inspection tools (`get_active_meal_plan`, `inspect_recipe`, `inspect_ingredient`, `estimate_plan_cost`, `validate_plan_draft`).
-- **Observed Behavior vs. Causal Attribution:** In ambiguous tasks (Tasks 22–25, e.g., *"Replace Wednesday dinner"* with multiple candidate recipes or unspecified targets), Condition B invoked `clarify_intent` in 20/20 trials (100% adherence on executed blocks), whereas Condition C attempted autonomous speculative mutations in 11 trials (achieving only 45.0% adherence).
-- **The Confounder:** Condition B calling `clarify_intent` 20/20 times is an **observed empirical behavior**, not definitive proof that "tool poverty forced clarification". Condition B's prompt explicitly directed it to clarify ambiguous requests, and because it lacked inspection accessors, it could not forage. Condition C's prompt instructed it to inspect attributes and explore options, and its rich inspection tools enabled autonomous foraging. Therefore, **prompt framing and interface affordances are confounded candidate explanations** that cannot be cleanly decoupled without a factorial ablation experiment.
+- **Nuanced Description:** Condition B does **not** lack all state visibility: it receives a high-level text summary showing active plan slots and budget status in its initial prompt context. What Condition B lacks is *on-demand read-only inspection accessors* into deep catalog objects (e.g., querying unassigned recipes, ingredient lists, or searching catalogs). In contrast, Condition C receives both the initial high-level outline and 5 on-demand inspection tools (`inspect_recipe`, `inspect_ingredient`, `search_catalog`, `get_current_budget`, `get_active_meal_plan`).
+- **Disambiguating Trial Counts and Action Counts:**
+  - Condition B achieved 17/20 clarification task success (85.0%), calling `clarify_intent` in 20/20 trials. Its 3 unsuccessful trials occurred on Task 24, where the model failed to clarify on 3 seeds.
+  - Condition C achieved 9/20 clarification task success (45.0%), resulting in **11 unsuccessful clarification trials**:
+    - Task 22: 2 unsuccessful trials (`task_22_C_s42` and `task_22_C_s101112`), in which **2 speculative mutation actions** and **2 unintended non-target drift events** occurred.
+    - Task 24: 5 unsuccessful trials (seeds 42, 123, 456, 789, 101112), where Condition C failed to clarify, but 0 speculative mutation actions were recorded.
+    - Task 25: 4 unsuccessful trials (seeds 123, 456, 789, 101112), in which **4 speculative mutation actions** occurred.
+  - Across all tasks, Condition C recorded **6 speculative mutation actions** (2 in Task 22, 4 in Task 25) across its 11 unsuccessful clarification trials.
+- **Confounded Explanations:** Condition B calling `clarify_intent` in 20/20 trials is an **observed empirical behavior**, not definitive proof that "tool poverty forced clarification". Condition B's prompt explicitly instructed it to clarify ambiguous requests, and its lack of inspection accessors prevented catalog foraging. Condition C's prompt instructed it to inspect attributes and explore options, and its rich inspection tools enabled foraging. Therefore, **prompt framing and interface affordances are confounded candidate explanations** that cannot be decoupled without a factorial ablation experiment.
 
 ### 3. Confounding of Latency Reductions (Table 5) & Altered Premise (H4)
-- **The Confounder:** The original exploratory premise of H4 posited that sequential multi-turn tool calling would introduce substantial round-trip latency overhead. However, under Protocol V3.1, Condition C was permitted parallel query batching (emitting 3–5 read tool calls in a single network turn), whereas Condition B operated sequentially.
-- **Consequence:** Condition C’s observed 22.9% latency reduction ($6,098.6\text{ ms}$ vs. $7,905.9\text{ ms}$) cannot be causally attributed to object-centric progressive disclosure. It is an associational consequence of turn consolidation and parallel network batching.
+- **The Confounder:** The original exploratory premise of H4 posited that sequential multi-turn tool calling would introduce round-trip latency overhead. However, under Protocol V3.1, Condition C was permitted parallel query batching (emitting 3–5 read tool calls in a single network turn), whereas Condition B operated sequentially.
+- **Consequence:** Condition C’s observed 22.9% latency reduction ($6,098.6\text{ ms}$ vs. $7,905.9\text{ ms}$) cannot be causally attributed to object-centric progressive disclosure. It is an associational consequence of turn consolidation and parallel network batching under the V3.1 protocol.
 - **Scientific Status:** The causal effect of batching versus progressive disclosure on latency was **not isolated**.
 
-### 4. Confounding of Token Inflation (Table 5) & Recalibrated Hypothesis (H1)
-- **The Confounder:** While Condition C saved prompt tokens on initial turn presentation by omitting full state JSON dumps, its 5 inspection tools returned rich, verbose JSON payloads (including full ingredient descriptions, aisle metadata, and nutritional breakdowns). Under standard multi-turn conversation accumulation, these inspection responses remained in the conversational context window across subsequent turns.
-- **Consequence:** In multi-turn workflows, cumulative prompt tokens expanded rapidly ($6,971.07$ vs. $6,620.70$ on clean blocks, a $+5.3\%$ inflation).
-- **Scientific Status:** Exploratory hypothesis H1 (predicting token savings for progressive disclosure) was **not supported** by the observed point estimates. This finding reflects the specific implementation's payload retention policy; it disconfirms the naive assumption that progressive disclosure automatically reduces token consumption, but does not constitute a statistically conclusive refutation of all progressive disclosure architectures (e.g., those equipped with active scratchpad eviction).
+### 4. Token Consumption Dynamics (Table 5) & Recalibrated Hypothesis (H1)
+- **Authoritative Table 5 Data:** On clean blocks ($N=119$), Condition B consumed an average of $6,607.0$ prompt tokens ($SD=2,088.3$), while Condition C consumed $6,957.4$ prompt tokens ($SD=1,851.2$).
+- **Paired Contrast:** Condition C consumed **$+350.37$ more prompt tokens** on average ($+5.3\%$, $p = 0.07558$) and **$+309.27$ more total reported tokens** ($7,115.7$ vs. $6,806.5$, $+4.5\%$, $p = 0.13431$).
+- **Mechanism:** While Condition C avoided serializing the full 21-slot schedule upfront, its inspection tools (`inspect_recipe`, `inspect_ingredient`) returned detailed JSON payloads that accumulated across turns in conversational history.
+- **Scientific Status:** Exploratory hypothesis H1 was **not supported** by the observed point estimates. This finding reflects the evaluated implementation's payload retention policy; it disconfirms the assumption that progressive disclosure automatically reduces token consumption, but does not constitute a statistically conclusive refutation of all progressive disclosure architectures (e.g., those equipped with active scratchpad eviction).
 
-### 5. State Integrity Dynamics & Non-Target Drift (H2 & H3)
-- **Non-Target Drift in Condition C (H2):** In Table 6, Condition C exhibited **2 non-target drift events** (specifically modifying unrequested meal plan slots on non-target days during multi-turn drafting), whereas Conditions A and B recorded 0 drift events.
-  - *What this establishes:* Demonstrates that interactive multi-turn mutation drafting with inspection affordances creates surface area for unrequested modifications that satisfy schema and budget checks but diverge from user intent.
-  - *What this does NOT establish:* Does not prove that object-centricity inherently causes state drift. The 2 drift events are an observational finding in a sample of $N=120$ runs, confounded by multi-turn drafting prompts and LLM attention drift.
-- **Hard Invariant Enforcement vs. Intent Authorization (H3):** Condition C successfully prevented 100% of invalid mutation proposals (allergens, budget overruns, invalid foreign keys) through the deterministic `PolicyEngine`. However, it permitted 6 unauthorized speculative mutations on ambiguous tasks because those mutations were syntactically and economically legal. This confirms hypothesis H3 regarding invariant enforcement while illustrating the critical boundary between policy invariants and intent authorization.
+### 5. State Integrity Dynamics, Invariants, and Non-Target Drift (H2 & H3)
+- **Non-Target Drift in Condition C (H2):** In Table 6, Condition C exhibited **2 non-target drift events** (modifying unrequested meal plan slots on non-target days during multi-turn drafting on `task_22_C_s42` and `task_22_C_s101112`), whereas Conditions A and B recorded 0 drift events.
+  - *Evaluation:* Hypothesis H2 predicted lower unintended non-target mutation rates for B and C than A. Because Condition B tied Condition A (both 0) and Condition C recorded 2 drift events, H2 is **not supported for the evaluated C implementation**.
+  - *Inferential Qualification:* Non-target drift was an extremely rare event across the benchmark (0, 0, and 2 events across 120 blocks per condition), which limits broader statistical generalization.
+- **Hard Invariant Enforcement vs. Intent Authorization (H3):**
+  - *Deterministic PolicyEngine Guarantee:* The fail-closed `PolicyEngine` provides an architectural guarantee that invalid transactions (budget overruns, allergen violations, invalid foreign keys) are intercepted and rolled back.
+  - *Empirical Trial Observations:* Across all 360 trial identities, exactly 0 accepted hard policy violations were committed. When invalid proposals were attempted in specific trials (e.g., budget overruns in Task 14, allergen conflicts in Task 21), the validation boundary intercepted them.
+  - *Authorization Distinction:* However, deterministic policy validation does not guarantee user-intent authorization: Condition C executed 6 unauthorized speculative mutation actions on ambiguous tasks that satisfied all structural and budget rules but lacked user authorization.
 
 ### 6. Calibrated Scientific Classification of Manuscript Claims
 
@@ -187,8 +210,8 @@ A rigorous identification analysis reveals that the evaluated conditions differ 
 +-----------------------------+--------------+-------------------+-----------------------------------+
 | Finding / Conclusion        | Manuscript § | Epistemic Status  | Calibrated Interpretation         |
 +-----------------------------+--------------+-------------------+-----------------------------------+
-| Deterministic Invariant     | §10, Table 6 | Causal / Verified | Guaranteed by trusted deterministic|
-| Enforcement (H3)            |              |                   | PolicyEngine runtime boundary.    |
+| Deterministic Invariant     | §10, Table 6 | Verified in trials| Guaranteed by fail-closed         |
+| Enforcement (H3)            |              |                   | PolicyEngine; 0 violations in 360.|
 +-----------------------------+--------------+-------------------+-----------------------------------+
 | Operational Equivalence /   | §7.2, §15    | Inconclusive /    | Primary ITT comparison is statis- |
 | Non-Inferiority             |              | Unsupported       | tically inconclusive (p_adj>=0.06)|
@@ -203,7 +226,7 @@ A rigorous identification analysis reveals that the evaluated conditions differ 
 | on Tasks 22–25              |              | Observational     | asymmetric inspection accessors.  |
 +-----------------------------+--------------+-------------------+-----------------------------------+
 | Non-Target Drift Events (H2)| §10, Table 6 | Observational /   | 2 drift events observed in C (vs  |
-|                             |              | Partially Support | 0 in A/B); risk during drafting.  |
+|                             |              | Not Supported     | 0 in A/B); rare event limitation. |
 +-----------------------------+--------------+-------------------+-----------------------------------+
 ```
 
@@ -212,23 +235,25 @@ A rigorous identification analysis reveals that the evaluated conditions differ 
 ## E. Statistical Interpretation Concerns
 
 ### 1. Paired Blocks ($N=120$) vs. Task Clusters ($K=24$)
-- **The Methodological Flaw of Block-Level Independence:** The confirmatory benchmark consists of 24 distinct task definitions, each evaluated across 5 randomized seed initializations ($24 \times 5 = 120$ paired blocks). 
-- **Inferential Correction:** Five randomized initializations of the same task do **not** represent five independent task definitions. In 21 of 24 tasks, all three conditions achieved 100% concordance across all 5 seeds. As a result, the within-task variance is near zero ($\rho \approx 1.0$), and the effective sample size for comparing condition performance is fundamentally determined by the number of task clusters ($K=24$), not the number of executed blocks ($N=120$).
-- **Recommendation:** Table 2 must explicitly label block-level tests as *"Unadjusted for Task Clustering (Subject to Cluster Bias)"*.
+- **Task Clustering and Within-Task Concordance:** The confirmatory benchmark consists of 24 distinct task definitions, each evaluated across 5 randomized seed initializations ($24 \times 5 = 120$ paired blocks). In 21 of the 24 tasks, all three conditions achieved 100% concordance across all 5 seed executions.
+- **Distinguishing Estimands:** 
+  - For the **fixed-benchmark estimand** (evaluating performance on this specific suite of 120 block runs across 5 seeds), block-level paired statistics and descriptive figures reflect the empirical record of these executions.
+  - However, for **generalization to a broader superpopulation of tasks**, the 5 seeds per task definition share identical task prompts and constraints. Outcome clustering across seeds means that task definitions, rather than seeds, represent the primary unit of variation for superpopulation inference.
+- **Recommendation:** Table 2 should label block-level tests as *"Unadjusted for Task Clustering"* to distinguish the fixed-benchmark sample from cluster-adjusted superpopulation inference.
 
 ### 2. Precise Scoping of the Permutation Bound ($p = 0.2500$)
 - **Mathematical Scoping:** In Section 8.2 (§319), the minimum achievable two-tailed permutation p-value is calculated as:
   $$p_{\min} = 2 \times \left(\frac{1}{2}\right)^3 = \mathbf{0.2500}$$
-- **Clarification:** This bound must be strictly scoped: it applies specifically to an **exact task-level sign/sign-flip analysis across $n=3$ non-tied discordant clusters**. 
-- **Inferential Context:** Because 21 of 24 task clusters exhibit identical performance across conditions ($\Delta_k = 0$), these 21 tied clusters contribute zero discordant information under conditioning. With only 3 informative discordant clusters, the discrete probability space contains only $2^3 = 8$ equally likely sign permutations, yielding an exact two-tailed minimum p-value of $2/8 = 0.2500$. The manuscript must not generalize this bound to assert that "no non-parametric test can achieve significance"; rather, it is an exact mathematical property of conditioned sign tests on $n=3$ discordant observations.
+- **Clarification:** This bound applies specifically to an **exact task-level sign/sign-flip analysis across $n=3$ non-tied discordant clusters**. 
+- **Inferential Context:** Because 21 of 24 task clusters exhibit identical performance across conditions ($\Delta_k = 0$), these 21 tied clusters contribute zero discordant information under conditioning. With only 3 informative discordant clusters (Tasks 22, 24, 25), the discrete probability space contains only $2^3 = 8$ equally likely sign permutations, yielding an exact two-tailed minimum p-value of $2/8 = 0.2500$. The manuscript should scope this bound specifically to conditioned exact sign tests on $n=3$ discordant clusters rather than generalizing it to every conceivable non-parametric test.
 
 ### 3. Estimands Behind Bootstrap Stratification
 Section 8.3 reports two distinct bootstrap confidence intervals for the Condition B vs. Condition C success rate difference:
-1. **Unstratified Bootstrap ($[-0.83\%, +15.83\%]$, crosses zero):**
+1. **Unstratified Bootstrap ($[-0.83\%, +15.83\%]$, spans zero):**
    - *Estimand:* Resamples 24 task clusters with replacement without constraints. This models an unconstrained superpopulation of tasks where the proportion of ambiguous clarification tasks is treated as a random variable drawn from the empirical task distribution. Because resampling can select zero clarification tasks, the interval spans zero.
 2. **Construct-Stratified Bootstrap ($[+1.67\%, +11.67\%]$, excludes zero):**
    - *Estimand:* Resamples tasks with replacement *within* each task construct layer, strictly conditioning on the benchmark’s fixed 16.7% clarification ratio (4 clarification tasks / 24 total tasks).
-- **Substantive Interpretation:** Neither bootstrap proves intrinsic architectural superiority. Condition B’s positive advantage in the stratified bootstrap is entirely a mechanical consequence of conditioning on a benchmark that contains a fixed 16.7% clarification workload where Condition B's prompt/affordance combination outperformed Condition C0.
+- **Substantive Interpretation:** Both estimands address valid questions: the unstratified bootstrap reflects uncertainty under task mixture variation, while the construct-stratified bootstrap estimates performance conditioned specifically on the benchmark's pre-defined construct mixture.
 
 ---
 
@@ -240,31 +265,40 @@ Section 8.3 reports two distinct bootstrap confidence intervals for the Conditio
 +----------------------------------------------------------------------------------------------------+
 |                                    HYPOTHESIS OUTCOMES SUMMARY                                     |
 +--------------------+----------------------------+--------------------------------------------------+
-| Hypothesis         | Formal Prediction          | Empirical Outcome & Calibrated Classification    |
+| Hypothesis         | Exact Manuscript §3        | Empirical Outcome & Calibrated Classification    |
+|                    | Formulation                |                                                  |
 +--------------------+----------------------------+--------------------------------------------------+
-| H1: Token          | Progressive disclosure     | NOT SUPPORTED. C consumed +350.37 prompt tokens  |
-| Efficiency         | saves prompt tokens vs B.  | (+5.3%) on clean blocks. Payload accumulation    |
-|                    |                            | offset initial turn savings.                     |
+| H1: Token          | "Condition C will consume  | NOT SUPPORTED. Clean blocks: C consumed +350.37  |
+| Efficiency via     | significantly fewer input  | prompt tokens (+5.3%, 6,957.4 vs 6,607.0) and    |
+| Progressive        | prompt tokens and total    | +309.27 total tokens (+4.5%, 7,115.7 vs 6,806.5) |
+| Disclosure         | tokens than Condition A and| vs B. Payload accumulation offset turn savings.  |
+|                    | Condition B..."            |                                                  |
 +--------------------+----------------------------+--------------------------------------------------+
-| H2: State          | Object encapsulation       | PARTIALLY SUPPORTED / QUALIFIED. C avoided blind |
-| Integrity & Drift  | prevents non-target drift. | target overwrites, but recorded 2 non-target     |
-|                    |                            | drift events (vs 0 in A/B) during drafting.      |
+| H2: State Drift    | "Condition C and Condition | NOT SUPPORTED FOR EVALUATED C. B tied A at 0    |
+| Mitigation         | B will exhibit signifi-    | drift events. C recorded 2 non-target drift      |
+|                    | cantly lower unintended    | events during drafting. Rare event count (0, 0,  |
+|                    | non-target state mutation  | 2) limits broader statistical generalization.    |
+|                    | rates than Condition A..." |                                                  |
 +--------------------+----------------------------+--------------------------------------------------+
-| H3: Invariant      | Deterministic policy gates | FULLY SUPPORTED. 100% of invalid mutation        |
-| Enforcement        | block illegal mutations.   | proposals intercepted; highlights distinction    |
-|                    |                            | between invariant enforcement and authorization. |
+| H3: Deterministic  | "A fail-closed, pre-commit | SUPPORTED IN EVALUATED TRIALS. 0 accepted hard   |
+| Invariant          | validation layer will      | violations in 360 trials. Attempted invalid      |
+| Preservation       | enforce business rules...  | proposals intercepted; highlights distinction    |
+|                    | maintaining zero accepted  | between policy legality and user authorization.  |
+|                    | hard policy violations..." |                                                  |
 +--------------------+----------------------------+--------------------------------------------------+
-| H4: Operational    | Progressive disclosure     | ALTERED PREMISE / NOT ISOLATED. C was 22.9%      |
-| Latency            | reduces execution latency. | faster, but associational with V3.1 turn-level   |
-|                    |                            | parallel query batching. Causal effect unisolated|
+| H4: Latency        | "Any token savings         | MECHANISM ALTERED / NOT ISOLATED. Protocol V3.1  |
+| Trade-Off          | achieved by Condition C's  | parallel batching altered sequential premise.    |
+|                    | progressive disclosure will| C was 22.9% faster (6,098.6 vs 7,905.9 ms), but  |
+|                    | be offset by higher wall-  | this is an empirical association, not an         |
+|                    | clock latency..."          | isolated effect of progressive disclosure.       |
 +--------------------+----------------------------+--------------------------------------------------+
 ```
 
 ### 2. Reframing Condition C2 as a Testable Architectural Proposal
 
-Rather than presenting Condition C2 as an already-proven universal standard, the manuscript should present it as a **testable architectural proposal** directly motivated by C0's observed empirical failure modes.
+Rather than presenting Condition C2 as an already-proven universal architecture, the manuscript should present it as a **testable architectural proposal** motivated by C0's observed empirical failure modes.
 
-To isolate causal mechanisms, a future C2 evaluation must systematically manipulate and isolate six distinct architectural factors:
+To isolate causal mechanisms, future evaluations should systematically manipulate six distinct architectural factors:
 
 ```
 +----------------------------------------------------------------------------------------------------+
@@ -292,62 +326,62 @@ To isolate causal mechanisms, a future C2 evaluation must systematically manipul
 
 ## G. Section-by-Section Manuscript Review
 
-Granular, line-by-line critical commentary across every section of `paper/manuscript.md`:
+Granular commentary across sections of `paper/manuscript.md`:
 
 ### 1. Title and Metadata (Lines 1–9)
-- **Critique:** The title *"A Controlled Comparison of Full-State Regeneration, Reactive Tool Calling, and Object-Centric Interaction for Stateful LLM Agents"* is descriptive, precise, and completely appropriate. It avoids sensationalism or premature victory declarations.
+- **Review:** The title *"A Controlled Comparison of Full-State Regeneration, Reactive Tool Calling, and Object-Centric Interaction for Stateful LLM Agents"* is descriptive, precise, and appropriate.
 - **Action:** Retain title unchanged. Maintain author and affiliation placeholders as required by governance.
 
 ### 2. Abstract (Lines 12–21)
-- **Critique:** Lines 18–19 are heavily congested with raw numerical p-values ($p_{\text{adj}} = 0.0645$, $0.0781$, $1.0000$, $0.0117$, $0.0156$, $0.2500$, $0.0952$). This dense recitation of statistical test statistics obscures the main scientific narrative.
-- **Action:** Streamline lines 18–19. State high-level findings clearly: primary operational comparisons were inconclusive; nominal clean-block differences were driven entirely by 3 clarification tasks; and significance collapses under task-cluster aggregation. Elevate the conceptual lessons regarding token accumulation and speculative autonomy.
+- **Review:** Lines 18–19 contain a dense recitation of raw p-values ($p_{\text{adj}} = 0.0645$, $0.0781$, $1.0000$, $0.0117$, $0.0156$, $0.2500$, $0.0952$) that obscures the primary conceptual narrative.
+- **Action:** Streamline lines 18–19. Summarize high-level findings clearly: primary operational comparisons were statistically inconclusive after correction; nominal clean-block differences were concentrated in 3 clarification tasks; and significance collapses under task-cluster permutation. Elevate the conceptual lessons regarding token accumulation and speculative actions.
 
 ### 3. Section 1: Introduction & Contributions (Lines 30–58)
-- **Critique (Line 41):** Asserts that full-state regeneration scales quadratically ($O(S \cdot T^2)$). While mathematically true under naive prompt accumulation where entire state snapshots remain in conversational history across turns, state-of-the-art enterprise implementations can replace previous state snapshots in prompt templates. The assumption of naive retention must be explicitly qualified.
-- **Critique (Line 56, Contribution 5):** The heading *"Associational Latency and Token Evaluation"* is intellectually honest, but reads weakly as a major scientific contribution.
-- **Action:** Re-frame Contribution 5 as *"Empirical Evaluation of Efficiency and Disconfirmation of Token Savings"*, emphasizing the empirical failure to support H1 as a high-value negative finding for systems architects.
+- **Review (Line 41):** States that full-state regeneration scales quadratically ($O(S \cdot T^2)$). While true under naive prompt accumulation where entire state snapshots remain in conversational history across turns, implementations can replace previous state snapshots in prompt templates. This assumption of naive retention should be qualified.
+- **Review (Line 56, Contribution 5):** Re-frame Contribution 5 as *"Empirical Evaluation of Efficiency and Disconfirmation of Predicted Token Savings"*, emphasizing the empirical finding that H1 was not supported as an informative systems outcome.
 
 ### 4. Section 2: Background and Related Work (Lines 61–85)
-- **Critique (Lines 63–85):** Lacks theoretical depth and misses key 2025–2026 literature (Steiner et al., Open Agent Spec, AgentArch, Mak et al.).
-- **Action:** Incorporate the 2026 related-work comparison table and integrate the three theoretical foundations (Transactional Systems, Classical Software Engineering, Mixed-Initiative Dialogue).
+- **Review (Lines 63–85):** Would benefit from positioning against Steiner et al. (WWW 2026), Open Agent Spec (CAIS 2026), AgentArch (2025), and Mak et al. (2026), alongside the three theoretical foundations (Transactional Systems, Classical Software Engineering, Mixed-Initiative Dialogue).
+- **Action:** Integrate the structured comparison table and theoretical subsections.
 
 ### 5. Section 3: Research Questions and Hypotheses (Lines 88–106)
-- **Critique (Lines 100–105):** The exploratory hypotheses are clearly stated, but the manuscript does not systematically report which hypotheses were supported vs. not supported.
-- **Action:** Explicitly indicate that H1 was not supported by observed point estimates, H2 was partially supported with qualifications regarding drift, H3 was fully supported, and H4 was unisolated due to parallel query batching.
+- **Review (Lines 100–105):** Ensure the subsequent text systematically reports that H1 was not supported by observed point estimates, H2 was not supported for the evaluated C implementation due to 2 drift events, H3 was supported in evaluated trials, and H4's sequential latency mechanism was altered by V3.1 parallel query batching.
 
 ### 6. Section 4: System Architecture & Trust Boundary (Lines 109–163)
-- **Critique (Line 111):** Pure Python 3.14.7 implementation without external dependencies is a major reproducibility asset.
-- **Critique (Line 158–163):** In-memory deepcopy provides isolated candidate staging, but distributed enterprise deployments require distributed transaction logs or snapshot isolation. Add a brief qualification.
+- **Review (Line 111):** Pure Python 3.14.7 implementation without external dependencies is a notable asset for reproducible offline evaluation.
+- **Review (Line 158–163):** In-memory deepcopy provides isolated candidate staging; enterprise deployments require distributed transaction logs or snapshot isolation. Add a brief qualification.
 
 ### 7. Section 5: Experimental Methodology & Evaluated Conditions (Lines 166–208)
-- **Critique (Lines 180–190):** Ensure Condition B is accurately described as receiving a high-level summary of active plan slots and budget status, while lacking on-demand inspection accessors. Note that both B and C possess `clarify_intent`.
-- **Critique (Lines 194–198):** Note the confounding impact of parallel query batching on latency.
+- **Review (Lines 180–190):** Ensure Condition B is accurately described as receiving a high-level summary of active plan slots and budget status, while lacking on-demand inspection accessors. Note that both B and C possess `clarify_intent`. Accurately list Condition C's 5 read accessors (`inspect_recipe`, `inspect_ingredient`, `search_catalog`, `get_current_budget`, `get_active_meal_plan`).
+- **Review (Lines 194–198):** Note the confounding impact of parallel query batching on latency.
 
 ### 8. Section 6: Benchmark Suite & Dataset Architecture (Lines 211–235)
-- **Critique (Line 224):** Clarify that Pilot Task 02 exclusion occurred prior to confirmatory execution, preventing suspicion of post hoc cherry-picking.
+- **Review (Line 224):** Clarify that Pilot Task 02 exclusion occurred prior to confirmatory execution, preventing suspicion of post hoc data selection.
 
 ### 9. Section 7: Primary Results (Lines 238–296)
-- **Critique (Table 2, Line 258):** Clean-block McNemar contrasts must be clearly labeled as unadjusted for task clustering.
-- **Critique (Table 4, Line 286):** Excellent table isolating discordance in Tasks 22, 24, and 25.
+- **Review (Table 2, Line 258):** Label clean-block McNemar contrasts as unadjusted for task clustering.
+- **Review (Table 4, Line 286):** Clearly distinguish the 11 unsuccessful clarification trials in Condition C from the 6 recorded speculative mutation actions.
 
 ### 10. Section 8: Statistical Analysis & Inferential Limitations (Lines 299–348)
-- **Critique (Lines 301–326):** Clarify that the $p=0.2500$ bound is specific to exact sign/sign-flip analysis over $n=3$ non-tied discordant clusters.
-- **Critique (Lines 329–347):** Sharpen the explanation of unstratified vs. construct-stratified bootstrap estimands.
+- **Review (Lines 301–326):** Scope the $p=0.2500$ bound specifically to exact task-level sign/sign-flip analysis over $n=3$ non-tied discordant clusters.
+- **Review (Lines 329–347):** Provide balanced descriptions of unstratified vs. construct-stratified bootstrap estimands.
 
 ### 11. Section 9: Computational Efficiency & Resource Profiling (Lines 351–378)
-- **Critique (Lines 368–372):** Explain the mechanism of H1 failure: unpruned JSON inspection payloads accumulating in multi-turn history.
+- **Review (Table 5, Line 355):** Ensure all references use authoritative Table 5 means: B prompt tokens $6,607.0$, C prompt tokens $6,957.4$, difference $+350.37$ ($+5.3\%$).
+- **Review (Lines 368–372):** Explain the mechanism behind H1's lack of support: unpruned JSON inspection payloads accumulating in multi-turn history.
 
 ### 12. Section 10: State Integrity & Safety Dynamics (Lines 381–397)
-- **Critique (Table 6, Line 385):** Address the 2 C non-target drift cases explicitly. Frame as an observational finding highlighting drafting surface area.
+- **Review (Table 6, Line 385):** Address the 2 C non-target drift cases explicitly, explaining that H2 is not supported for C while noting rare-event limits.
+- **Review (Line 394):** Maintain the clear distinction between deterministic invariant enforcement and user-intent authorization.
 
 ### 13. Section 11: Discussion (Lines 400–438)
-- **Critique (Lines 402–432):** Preview Section 11.1's core insight (paradigm vs implementation) earlier in the Introduction.
+- **Review (Lines 402–432):** Preview Section 11.1's core insight (paradigm vs implementation) earlier in the Introduction.
 
 ### 14. Section 12–14: Threats to Validity, Limitations, and Future Work (Lines 441–469)
-- **Critique (Line 466):** Reframe Condition C2 as a testable architectural hypothesis and detail the six factors required for causal isolation.
+- **Review (Line 466):** Reframe Condition C2 as a testable architectural proposal with the six isolated factors.
 
 ### 15. Section 15: Conclusion (Lines 472–481)
-- **Critique (Lines 474–480):** Conclude by emphasizing that interface architecture and conversational intent validation are as critical to agent reliability as model reasoning capabilities.
+- **Review (Lines 474–480):** Conclude by emphasizing that interface design and conversational intent validation are critical factors in stateful agent reliability.
 
 ---
 
@@ -358,9 +392,9 @@ Granular, line-by-line critical commentary across every section of `paper/manusc
 |                                PRIORITIZED REVISION ROADMAP                                        |
 +----------------------------------------------------------------------------------------------------+
 | Tier 1: Conceptual Reframing & Central Thesis Realignment [ESSENTIAL]                              |
-| - Elevate the failure to support H1 (token savings) and the discovery-affordance trap to core      |
-|   theoretical contributions.                                                                       |
-| - Explicitly frame the paper as an architectural critique of discovery heuristics under ambiguity.|
+| - Elevate the empirical finding on H1 (lack of token savings) and the affordance-foraging trade-off|
+|   to core findings.                                                                                |
+| - Frame the paper as an evaluation of interaction affordances under ambiguity.                     |
 |                                                                                                    |
 | Tier 2: Methodological Clarification of Confounders [ESSENTIAL]                                   |
 | - Accurately describe Condition B's high-level state visibility and lack of inspection accessors.   |
@@ -368,7 +402,7 @@ Granular, line-by-line critical commentary across every section of `paper/manusc
 | - Clearly designate findings as Causal, Associational, Descriptive, or Observational.             |
 |                                                                                                    |
 | Tier 3: Statistical Realignment in Front Matter [ESSENTIAL]                                        |
-| - Scrub dense p-value recitations from Abstract and Introduction.                                  |
+| - Streamline dense p-value recitations in Abstract and Introduction.                              |
 | - Distinguish 120 paired blocks from 24 task clusters; scope p=0.2500 to exact sign-flip test.    |
 | - Explain unstratified vs construct-stratified bootstrap estimands clearly.                        |
 |                                                                                                    |
@@ -388,27 +422,26 @@ Granular, line-by-line critical commentary across every section of `paper/manusc
 
 ## I. Proposed Revised Central Thesis
 
-The manuscript should be unified around the following **calibrated, authoritative central thesis**:
+The manuscript should be unified around the following **calibrated central thesis**:
 
 > **Proposed Central Thesis:**  
-> *"In stateful multi-turn LLM agent workflows, an agent's operational reliability and state integrity are governed as much by its interaction interface architecture as by its underlying model intelligence. While deterministic policy validation gates can reliably guarantee that hard business invariants are never breached, object-centric progressive disclosure affordances paradoxically incentivize unauthorized speculative mutations under semantic ambiguity unless paired with an explicit conversational clarification gate. Furthermore, progressive disclosure fails to deliver anticipated token efficiencies when detailed inspection payloads accumulate in conversational history, demonstrating that viable stateful agent architectures require a hybrid design combining strict conversational intent validation with aggressive multi-turn payload pruning."*
+> *"In stateful multi-turn LLM agent workflows, an agent's operational reliability and state integrity depend critically on the design of its interaction interface. While deterministic pre-commit validation gates reliably enforce hard business policies and prevent illegal state transitions, interaction affordances that facilitate multi-turn discovery can be associated with unauthorized speculative mutations under semantic ambiguity unless guided by explicit conversational intent validation. Furthermore, progressive object disclosure does not automatically confer token savings when unpruned inspection payloads accumulate in conversational history, indicating that robust stateful agent runtimes should explore hybrid designs pairing upfront intent clarification with active context payload pruning."*
 
 ---
 
 ## J. Clear Distinction Between Essential and Optional Revisions
 
 ### 1. Essential Revisions (Mandatory Prior to Peer-Reviewed Submission)
-1. **Abstract Streamlining:** Remove the dense catalog of p-values in lines 18–19 of `paper/manuscript.md`. Replace with clear conceptual prose summarizing primary operational inconclusiveness, task-cluster concentration, and the collapse of significance under cluster-level aggregation.
+1. **Abstract Streamlining:** Remove the dense catalog of p-values in lines 18–19 of `paper/manuscript.md`. Replace with concise conceptual prose summarizing primary operational inconclusiveness, task-cluster concentration, and the collapse of significance under cluster-level aggregation.
 2. **Identification Caveats in Methodology:** Accurately state in Section 5.1 that Condition B possessed high-level state visibility (active plan summary and budget) but lacked on-demand inspection accessors, while Condition C possessed 5 inspection accessors; both possessed `clarify_intent`. Formally document prompt framing and affordances as confounded candidate explanations.
 3. **Table 2 Inference Column Realignment:** Add an explicit qualifier to the Clean-Block rows in Table 2 stating that McNemar significance assumes block-level independence and does not survive task-cluster aggregation.
-4. **Calibrated Hypothesis Language:** Ensure Section 1, Section 3, Section 9.1, and Section 15 state that the token efficiency hypothesis (H1) was **not supported by observed point estimates**, latency reduction (H4) was **associational with turn batching and not isolated**, and state integrity (H2) must account for 2 observed non-target drift cases.
-5. **Separation of Policy Invariants from Intent Authorization:** Emphasize throughout the Abstract, Section 1, and Section 10 that achieving 0 accepted hard policy violations does *not* equal zero safety failures, due to the 6 unauthorized speculative mutations and 2 non-target drift occurrences in Condition C.
+4. **Calibrated Hypothesis Language:** Ensure Section 1, Section 3, Section 9.1, Section 10, and Section 15 accurately state that the token efficiency hypothesis (H1) was **not supported by observed point estimates** ($6,957.4$ vs. $6,607.0$, $+350.37$ prompt tokens, $+5.3\%$), state drift mitigation (H2) was **not supported for the evaluated C implementation** (2 drift events in C vs. 0 in A and B), and latency reduction (H4) was **associational with Protocol V3.1 turn batching and not isolated**.
+5. **Separation of Policy Invariants from Intent Authorization:** Emphasize throughout the Abstract, Section 1, and Section 10 that achieving 0 accepted hard policy violations across 360 trial identities confirms deterministic invariant enforcement, but does *not* equal zero safety failures due to the 6 unauthorized speculative mutation actions and 2 non-target drift occurrences in Condition C.
 
 ### 2. Optional Revisions (Recommended for Archival Journal Extension)
 1. **Related Work Expansion:** Incorporate full bibliographic subsections dedicated to Unit-of-Work patterns, distributed Saga architectures, and classical information hiding theory (Parnas, 1972).
-2. **Visual Concrete Trace Comparison:** Add a side-by-side execution trace snippet in Section 11 contrasting Condition B’s immediate `clarify_intent` call with Condition C’s multi-turn `inspect_recipe` -> speculative `replace_meal` sequence on Task 22.
-3. **Design Effect (VIF) and ICC Calculations:** Compute and tabulate formal Intra-Cluster Correlation coefficients ($\rho$) across task clusters in Section 8.1.
-4. **Formalization of Condition C2 Architecture:** Include a complete Pydantic schema and algorithmic flowchart in Section 14 detailing the proposed *Clarification-First Gate* for next-generation agent runtimes.
+2. **Visual Concrete Trace Comparison:** Add a side-by-side execution trace snippet in Section 11 contrasting Condition B’s immediate `clarify_intent` call with Condition C’s multi-turn `inspect_recipe` -> speculative mutation sequence on Task 22.
+3. **Formalization of Condition C2 Architecture:** Include a complete Pydantic schema and algorithmic flowchart in Section 14 detailing the proposed *Clarification-First Gate* for next-generation agent runtimes.
 
 ---
 
