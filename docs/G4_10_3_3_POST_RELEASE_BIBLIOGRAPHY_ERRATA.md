@@ -130,6 +130,16 @@ Each landing page was confirmed to display the exact intended paper title and au
   - Documented authoritatively in `docs/G4_10_1_8_TEST_INVENTORY.md`, `README.md`, `docs/REPRODUCING_EXPERIMENTS.md`, and `docs/G4_10_2_1_DOCUMENTATION_FACTUAL_CONSISTENCY_AUDIT.md`.
 - **Clarification:** The execution of the 727 software test cases verifies the technical integrity and reproducibility of the repository codebase, but does not constitute proof of bibliographic veracity.
 
+### 3.7 ToolLLM Author Name-Order Micro-Erratum (G4.10.3.4)
+
+- **Discrepancy:** In `paper/manuscript.md` reference 15 (ToolLLM), the fifth author was formatted as "Lan, Y." instead of "Yan, L.". The author's name is Lan Yan (family name Yan, given name Lan). In "Lastname, Initials" bibliographic formatting, this must be rendered as "Yan, L.".
+- **Authoritative Source:** Official arXiv record [arXiv:2307.16789](https://arxiv.org/abs/2307.16789) and ICLR 2024 proceedings ([OpenReview dHng2O0Jjr](https://openreview.net/forum?id=dHng2O0Jjr)).
+- **Corrections Applied:**
+  - `paper/manuscript.md` (ref 15): Corrected `Lan, Y.` to `Yan, L.`.
+  - `docs/G4_10_3_FIRST_ACADEMIC_RESEARCH_PAPER_DRAFT.md` (ref 15): Mirrored exact correction, maintaining 100% byte-identical SHA-256 parity.
+  - Confirmed `paper/references.bib` already correctly recorded `{Yan, Lan}` and `docs/G4_10_3_MANUSCRIPT_SOURCE_REGISTER.md` already recorded `Lan Yan`, requiring no modification.
+  - Exhaustive search confirmed zero remaining occurrences of the incorrect "Lan, Y." form across all active bibliography representations.
+
 ---
 
 ## 4. BibTeX Preflight and Validation Scope
@@ -182,8 +192,8 @@ Complete 1-to-1 agreement has been verified across the manuscript bibliography, 
 ## 6. Verification and Invariance Summary
 
 - **Manuscript Dual-Copy Parity:**
-  - `paper/manuscript.md` SHA-256: `f836011c5351ead14041add0f961281c66d7b37d1f9a957249220edd5908e64a`
-  - `docs/G4_10_3_FIRST_ACADEMIC_RESEARCH_PAPER_DRAFT.md` SHA-256: `f836011c5351ead14041add0f961281c66d7b37d1f9a957249220edd5908e64a`
+  - `paper/manuscript.md` SHA-256: `a9facd5b9e087d27278eb2d80f485ea1a4bca9b3314fafb984653d02ee9cb926`
+  - `docs/G4_10_3_FIRST_ACADEMIC_RESEARCH_PAPER_DRAFT.md` SHA-256: `a9facd5b9e087d27278eb2d80f485ea1a4bca9b3314fafb984653d02ee9cb926`
   - Parity: 100% Exact Match (0 bytes difference).
 - **Runtime Source Freeze Tree (43 files):**
   - Path: `src/shopconnect_env/`
