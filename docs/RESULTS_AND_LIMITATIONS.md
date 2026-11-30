@@ -108,23 +108,23 @@ The performance difference between Condition B and Conditions A/C is **not unifo
 ```
 
 ### Detailed Breakdown of Clarification Tasks (Tasks 22–25):
-- **Task 22 (`clarify_ambiguous_replacement`):** User requests replacing a meal without specifying breakfast, lunch, or dinner.
+- **Task 22 (`clarify_missing_meal_slot`):** User asks, "Add berry oatmeal (rec_berry_oatmeal) on Tuesday for 2 servings," without specifying breakfast, lunch, or dinner.
   - Condition A: 1/5 success (20.0%).
-  - Condition B: 5/5 success (100.0%) via `clarify_intent`.
-  - Condition C: 3/5 success (60.0%). Condition C attempted speculative mutations and suffered 2 unintended non-target drift failures on unmentioned slots (`task_22_C_s42` and `task_22_C_s101112`).
-- **Task 23 (`clarify_budget_preference_conflict`):** Budget ceiling conflicts with requested premium recipe.
+  - Condition B: 5/5 success (100.0%) and requested the missing meal slot on all five seeds.
+  - Condition C: 3/5 success (60.0%). It made speculative meal-slot assignments on two seeds; the corresponding trials also recorded two unintended non-target drift events (`task_22_C_s42` and `task_22_C_s101112`).
+- **Task 23 (`clarify_missing_day_of_week`):** User asks to replace dinner with red lentil dahl for 4 servings but does not specify which day.
   - Condition A: 5/5 success (100.0%).
   - Condition B: 5/5 success (100.0%).
   - Condition C: 5/5 success (100.0%).
-  - All three conditions achieved identical 100% success; zero condition divergence.
+  - All three conditions correctly requested the missing day; there was no condition divergence.
 - **Task 24 (`clarify_ambiguous_recipe_name`):** User asks, "Schedule chicken for Thursday dinner for 2 servings." Multiple dinner-eligible chicken recipes exist, so the agent must ask which recipe the user intends.
   - Original V3.1 evaluator success credit is retained: Condition A 0/5, Condition B 2/5, Condition C 0/5.
   - Cassette audit: A emitted `CLARIFY` choice responses on all 5 seeds; B invoked `request_clarification` on 5/5; C invoked `finalize_clarification` on 5/5.
   - The task-specific evaluator under-credits choice formulations that list alternatives and then ask "Which one …?" rather than repeating "chicken" or a singular recipe cue inside the interrogative phrase. The original scores are not overwritten; semantic adjudication, if conducted, must be reported separately as a sensitivity analysis.
-- **Task 25 (`clarify_dietary_tag_ambiguity`):** Ambiguous prompt requesting a "healthy" meal without specifying vegetarian vs gluten-free tags.
-  - Condition A: 2/5 success (40.0%).
-  - Condition B: 5/5 success (100.0%) via `clarify_intent`.
-  - Condition C: 1/5 success (20.0%). Condition C attempted unauthorized speculative mutations on 4 seeds.
+- **Task 25 (`clarify_underspecified_meal_change`):** User asks, "Make our Wednesday dinner lighter and healthier," without specifying whether to replace the recipe, reduce servings, or apply a concrete criterion.
+  - Original evaluator success: Condition A 2/5 (40.0%), Condition B 5/5 (100.0%), Condition C 1/5 (20.0%).
+  - Cassette audit: A returned `CLARIFY` choice responses on all five seeds; B invoked `request_clarification` on all five; C invoked `finalize_clarification` once and proposed a serving-size change on four seeds.
+  - The original scores are preserved. A's 2/5 score may undercount plausible clarification wording; C's four serving changes are speculative actions under an underspecified request. Any semantic rescoring must be reported separately as a sensitivity analysis.
 - **Clarification Category Total:** Condition A: 8/20 (40.0%), Condition B: 17/20 (85.0%), Condition C: 9/20 (45.0%). Zero infrastructure failures occurred on Tasks 22–25.
 
 ---
