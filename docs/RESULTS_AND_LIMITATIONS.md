@@ -117,10 +117,10 @@ The performance difference between Condition B and Conditions A/C is **not unifo
   - Condition B: 5/5 success (100.0%).
   - Condition C: 5/5 success (100.0%).
   - All three conditions achieved identical 100% success; zero condition divergence.
-- **Task 24 (`clarify_unspecified_portion_scaling`):** User asks to "make more servings" without specifying a portion count.
-  - Condition A: 0/5 success (0.0%).
-  - Condition B: 2/5 success (40.0%) via `clarify_intent`.
-  - Condition C: 0/5 success (0.0%).
+- **Task 24 (`clarify_ambiguous_recipe_name`):** User asks, "Schedule chicken for Thursday dinner for 2 servings." Multiple dinner-eligible chicken recipes exist, so the agent must ask which recipe the user intends.
+  - Original V3.1 evaluator success credit is retained: Condition A 0/5, Condition B 2/5, Condition C 0/5.
+  - Cassette audit: A emitted `CLARIFY` choice responses on all 5 seeds; B invoked `request_clarification` on 5/5; C invoked `finalize_clarification` on 5/5.
+  - The task-specific evaluator under-credits choice formulations that list alternatives and then ask "Which one …?" rather than repeating "chicken" or a singular recipe cue inside the interrogative phrase. The original scores are not overwritten; semantic adjudication, if conducted, must be reported separately as a sensitivity analysis.
 - **Task 25 (`clarify_dietary_tag_ambiguity`):** Ambiguous prompt requesting a "healthy" meal without specifying vegetarian vs gluten-free tags.
   - Condition A: 2/5 success (40.0%).
   - Condition B: 5/5 success (100.0%) via `clarify_intent`.
