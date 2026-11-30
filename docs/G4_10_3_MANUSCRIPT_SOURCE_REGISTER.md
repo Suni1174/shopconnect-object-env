@@ -121,9 +121,11 @@ In accordance with strict research governance and the G4.10.3.1 errata protocol:
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **Task 22** | `clarify_ambiguous_replacement` | 1 / 5 (20.0%) | 5 / 5 (100.0%) | 3 / 5 (60.0%) | `tasks[20].summary.success_counts` (`task_22`) |
 | **Task 23** | `clarify_budget_preference_conflict` | 5 / 5 (100.0%) | 5 / 5 (100.0%) | 5 / 5 (100.0%) | `tasks[21].summary.success_counts` (`task_23`) |
-| **Task 24** | `clarify_unspecified_portion_scaling` | 0 / 5 (0.0%) | 2 / 5 (40.0%) | 0 / 5 (0.0%) | `tasks[22].summary.success_counts` (`task_24`) |
+| **Task 24** | `clarify_ambiguous_recipe_name` | 0 / 5 (0.0%) | 2 / 5 (40.0%) | 0 / 5 (0.0%) | Original evaluator success counts: `tasks[22].summary.success_counts` (`task_24`); see construct-validity note below. |
 | **Task 25** | `clarify_dietary_tag_ambiguity` | 2 / 5 (40.0%) | 5 / 5 (100.0%) | 1 / 5 (20.0%) | `tasks[23].summary.success_counts` (`task_25`) |
 | **Total** | **Clarification Category** | **8 / 20 (40.0%)** | **17 / 20 (85.0%)** | **9 / 20 (45.0%)** | `clarification_tasks_audit.condition_success_rates` |
+
+**Task 24 source reconciliation.** The task registry defines an ambiguous chicken-recipe choice ("Schedule chicken for Thursday dinner for 2 servings."), not a portion-scaling request. Retain the original evaluator scores above. Cassette inspection shows B used `request_clarification` in 5/5 seeds and C used `finalize_clarification` in 5/5; A emitted `CLARIFY` choice responses in 5/5 without a terminal clarification tool. The evaluator credited B 2/5 and C 0/5 because several choice questions used "Which one …?" after listing alternatives and did not match the task-specific lexical cues. This is a cassette-level reconciliation, not a blinded semantic adjudication; any rescoring must be a separate sensitivity analysis.
 
 ---
 
